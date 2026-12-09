@@ -17,25 +17,19 @@
         <h1>Commodity</h1>
         <p class="lede">Commodity and precious-metal market data, quote matrices, volatility surfaces, and pricing.</p>
       </header>
-      <section id="user-guide" class="panel"><p class="validity-guide">📘 Full standard documentation (parameter values, error behavior) is in the Markdown version <a href="../DQLIB_DOCUMENTATION.md">DQLIB_DOCUMENTATION.md</a>.</p><h2>User Guide</h2><p>Commodity and precious-metal market data, quote matrices, volatility surfaces, and pricing. This page contains 25 functions. Use the filter to narrow by function name, return type, parameter, or description.</p><p class="validity-guide"><strong>Argument validity:</strong> Each parameter states exact enum labels, selector codes, ranges, positivity, shape, and cross-argument rules. “Wrapper checks” are immediate plugin validation; “business-valid” rules may instead be enforced downstream.</p><p class="validity-guide"><strong>Error behavior:</strong>Every function throws a DolphinDB <code>RuntimeException</code> on failure instead of returning a fallback scalar or partial object. Service calls returning <code>success=false</code> surface the service <code>err_msg</code>; validation, cache-class/handle, parsing, and serialization failures throw as well.</p></section><section class="panel example"><h2>Example</h2><pre><code>loadPlugin(&quot;caplib&quot;)
+      <section id="user-guide" class="panel"><h2>User Guide</h2><p>Commodity and precious-metal market data, quote matrices, volatility surfaces, and pricing. This page contains 25 functions. Use the filter to narrow by function name, return type, parameter, or description.</p><p class="validity-guide"><strong>Argument validity:</strong> Each parameter states exact enum labels, selector codes, ranges, positivity, shape, and cross-argument rules. “Wrapper checks” are immediate plugin validation; “business-valid” rules may instead be enforced downstream.</p><p class="validity-guide"><strong>Error behavior:</strong>Every function throws a DolphinDB <code>RuntimeException</code> on failure instead of returning a fallback scalar or partial object. Service calls returning <code>success=false</code> surface the service <code>err_msg</code>; validation, cache-class/handle, parsing, and serialization failures throw as well.</p></section><section class="panel example"><h2>Example</h2><pre><code>loadPlugin("caplib")
 
-cmQuoteMatrix = caplib::createCmOptionQuoteMatrix(
-    &quot;EUROPEAN&quot;, &quot;FUTURE_UNDERLYING_TYPE&quot;, 2025.01.02,
-    [2025.07.02, 2026.01.02], [[&quot;CALL&quot;, &quot;PUT&quot;], [&quot;CALL&quot;, &quot;PUT&quot;]],
-    [[100.0, 100.0], [105.0, 105.0]], [[7.1, 6.8], [8.4, 8.0]],
-    &quot;AU&quot;, &quot;CM_QUOTES&quot;, true);
-
-pricingResult = caplib::priceCmEuropeanOption(
-    &quot;CM_EUROPEAN&quot;, 2025.01.02, &quot;CM_MKT&quot;, &quot;CM_ANALYTICAL&quot;, &quot;CM_RISK&quot;, &quot;&quot;, &quot;&quot;, true);</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="Filter functions on this page"><span id="count"></span></div>
+cmRisk = caplib::createCmRiskSettings(1, 1, 1, 1, "DOC_CM_RISK", false)
+print(cmRisk)</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="Filter functions on this page"><span id="count"></span></div>
 <section class="api-group"><h2>Commodity and precious-metal analytics</h2>
 
-<article class="api-card" data-search="buildcmvolatilitysurface build and cache a commodity volatility surface. referencedate date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprices double[], discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildcmvolatilitysurface build and cache a commodity volatility surface. date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprices double[], discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildcmvolatilitysurface"></a>
       <h3><code>buildCmVolatilitySurface</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::buildCmVolatilitySurface(asOfDate, underlying, definitionHandle, quoteMatrixHandle, underlyingPrices DOUBLE vector, discountCurveHandle, fwdCurveHandle, buildSettingsHandle, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::buildCmVolatilitySurface(asOfDate, underlying, definitionHandle, quoteMatrixHandle, underlyingPrices, discountCurveHandle, fwdCurveHandle, buildSettingsHandle, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Build and cache a commodity volatility surface. It resolves referenced ObjectCache entries, invokes the relevant build service, and caches the returned <code>VolatilitySurface</code>.</p>
     </div>
@@ -56,10 +50,46 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and curves
+asOfDate = 2020.02.21
+underlying = "CU.SHFE"
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// Option quote matrix: two tenors, nine strikes per tenor
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+
+// Surface definition and build settings
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+
+// One underlying forward price per quote tenor
+underlyingPrices = [66460.0, 66380.0]
+result = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    underlyingPrices, irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", true)
+print(result)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildpmyieldcurve build and cache a precious-metal yield curve. referencedate date, parcurvehandle string, discountcurvehandle string, pmtemplatehandle string, spotprice double, calcjacobian bool, daycount string, interpmethod string, extrapmethod string, curvetype string, curvename string, shift double, method string, mode string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildpmyieldcurve build and cache a precious-metal yield curve. date, parcurvehandle string, discountcurvehandle string, pmtemplatehandle string, spotprice double, calcjacobian bool, daycount string, interpmethod string, extrapmethod string, curvetype string, curvename string, shift double, method string, mode string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildpmyieldcurve"></a>
@@ -81,21 +111,48 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>pmTemplateHandle</code> STRING type. ObjectCache handle for the pm template object.<br><span class="validity-note"><strong>Validity:</strong> Must be non-empty and name an existing ObjectCache entry of the required protobuf type.</span></p>
 <p class="param-item"><code>spotPrice</code> DOUBLE type. Spot price of the underlying or precious metal.<br><span class="validity-note"><strong>Validity:</strong> Must be strictly positive and finite; the wrapper generally checks only type.</span></p>
 <p class="param-item"><code>calcJacobian</code> INT type. Whether to calculate and return calibration Jacobian information.<br><span class="validity-note"><strong>Validity:</strong> Must be an INT scalar; 0 means false and non-zero means true; the plugin rejects BOOL values..</span></p>
-<p class="param-item"><code>dayCountConvention</code> STRING type. Day-count convention used for accrual or rate calculations.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
-<p class="param-item"><code>interpMethod</code> STRING type. Interpolation method used between curve pillars.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>SABR_INTERP</code>, <code>SVI_INTERP</code>, <code>LOG_MONEYNESS_CUBIC_SPLINE_INTERP</code>, <code>SABR_NORMAL_INTERP</code>, <code>QUADRATIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid. <span class="validity-note"><strong>Observed behavior:</strong> The build service accepts only the LINEAR/CUBIC_SPLINE/LEFT_CONTINUOUS_FLAT/QUADRATIC_POLYNOMIAL/CUBIC_HERMITE_SPLINE subset; SABR/SVI/LOG_MONEYNESS/SABR_NORMAL are rejected by the service (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>extrapMethod</code> STRING type. Extrapolation method used outside curve pillar range.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid. <span class="validity-note"><strong>Observed behavior:</strong> The build service accepts only the FLAT/LINEAR/ADJ_FLAT subset; NATURAL is rejected by the service (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>curveType</code> STRING type. Curve value type, such as zero-rate, discount-factor, or spread curve.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>ZERO_RATE</code>, <code>LOG_DISCOUNT</code>, <code>FORWARD_RATE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid. <span class="validity-note"><strong>Observed behavior:</strong> The build service accepts only the ZERO_RATE/LOG_DISCOUNT subset; FORWARD_RATE is rejected by the service (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>curveName</code> STRING type. Business name assigned to the curve.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership. <span class="validity-note"><strong>Observed behavior:</strong> Passing NULL does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>dayCountConvention</code> STRING type. Day-count convention used for accrual or rate calculations.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>.</span></p>
+<p class="param-item"><code>interpMethod</code> STRING type. Interpolation method used between curve pillars.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>SABR_INTERP</code>, <code>SVI_INTERP</code>, <code>LOG_MONEYNESS_CUBIC_SPLINE_INTERP</code>, <code>SABR_NORMAL_INTERP</code>, <code>QUADRATIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>. </span></p>
+<p class="param-item"><code>extrapMethod</code> STRING type. Extrapolation method used outside curve pillar range.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>. </span></p>
+<p class="param-item"><code>curveType</code> STRING type. Curve value type, such as zero-rate, discount-factor, or spread curve.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>ZERO_RATE</code>, <code>LOG_DISCOUNT</code>, <code>FORWARD_RATE</code>. </span></p>
+<p class="param-item"><code>curveName</code> STRING type. Business name assigned to the curve.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership. </span></p>
 <p class="param-item"><code>shift</code> DOUBLE type. Shift size used by curve build or risk calculations.<br><span class="validity-note"><strong>Validity:</strong> Must be a finite DOUBLE; unless stated otherwise it may be negative, zero, or positive, and the wrapper does not reject NaN/infinity.</span></p>
-<p class="param-item"><code>method</code> STRING type. Calculation, calibration, or finite-difference method selector.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>CENTRAL_DIFFERENCE_METHOD</code>, <code>ONE_SIDE_DOWN_METHOD</code>, <code>ONE_SIDE_UP_METHOD</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
-<p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>SINGLE_THREADING_MODE</code>, <code>MULTI_THREADING_MODE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+<p class="param-item"><code>method</code> STRING type. Calculation, calibration, or finite-difference method selector.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>CENTRAL_DIFFERENCE_METHOD</code>, <code>ONE_SIDE_DOWN_METHOD</code>, <code>ONE_SIDE_UP_METHOD</code>.</span></p>
+<p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>SINGLE_THREADING_MODE</code>, <code>MULTI_THREADING_MODE</code>.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2019.09.04
+
+// Business calendar and PM cash template
+caplib::createCalendar("CAL_GBLO", [44623])
+pmCashTemplate = caplib::createPmCashTemplate("XAUUSD", 2, "FOLLOWING", ["CAL_GBLO"], "ACT_360", false)
+
+// USD deposit discount curve
+discountCurve = caplib::createIrYieldCurve(asOfDate,
+    [2019.09.09, 2019.11.06, 2020.06.08, 2021.03.08, 2023.09.06, 2026.09.07, 2034.09.06, 2049.09.06],
+    [0.021594, 0.019103, 0.015248, 0.012617, 0.010018, 0.011028, 0.013473, 0.015525],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO_CURVE", false)
+
+// PM par rate curve with pillar swap rates
+parCurve = caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD",
+    table(
+        ["XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD"] as instrument_name,
+        ["PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP"] as instrument_type,
+        ["1W","2W","1M","2M","3M","6M","9M","12M","2Y"] as instrument_term,
+        [0.025, 0.025, 0.0248, 0.02, 0.0235, 0.0223, 0.0203, 0.0192, 0.0152] as instrument_rate),
+    "PM_PAR_CURVE", false)
+
+result = caplib::buildPmYieldCurve(asOfDate, parCurve, discountCurve, pmCashTemplate, 1544.06, 0,
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "ZERO_RATE", "XAU_XAUUSD", 1.0e-4,
+    "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", "PM_YIELD_CURVE", true)
+print(result)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildpmvolatilitysurface build and cache a precious-metal volatility surface. referencedate date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprice double, discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, marketconventionshandle string, spottemplatehandle string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildpmvolatilitysurface build and cache a precious-metal volatility surface. date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprice double, discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, marketconventionshandle string, spottemplatehandle string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildpmvolatilitysurface"></a>
@@ -124,7 +181,48 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2019.09.04
+underlying = "XAUUSD"
+spotPrice = 1544.06
+
+// Calendar, cash template, USD deposit curve and PM par curve
+caplib::createCalendar("CAL_CFETS")
+caplib::createPmCashTemplate(underlying, 2, "FOLLOWING", ["CAL_CFETS"], "ACT_360", false)
+depoCurve = caplib::createIrYieldCurve(asOfDate, [2019.09.09, 2020.09.08, 2021.09.07],
+    [0.021594, 0.014216, 0.012617], "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "PM_DEPO_CURVE", false)
+caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD",
+    table(["XAUUSD","XAUUSD","XAUUSD"] as instrument_name,
+          ["PM_SWAP","PM_SWAP","PM_SWAP"] as instrument_type,
+          ["1M","6M","12M"] as instrument_term,
+          [0.0248, 0.0223, 0.0192] as instrument_rate), "PM_PAR_CURVE", false)
+fwdCurve = caplib::buildPmYieldCurve(asOfDate, "PM_PAR_CURVE", "PM_DEPO_CURVE", underlying, spotPrice, 0,
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "ZERO_RATE", "XAU_XAUUSD", 0.0001,
+    "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", "PM_FWD_CURVE", false)
+
+// PM option quote matrix, market conventions, surface definition and build settings
+caplib::createPmOptionQuoteMatrix(underlying, asOfDate, ["1M", "6M", "1Y"],
+    [["ATM_STRADDLE", "RISK_REVERSAL", "BUTTERFLY", "RISK_REVERSAL", "BUTTERFLY"],
+     ["ATM_STRADDLE", "RISK_REVERSAL", "BUTTERFLY", "RISK_REVERSAL", "BUTTERFLY"],
+     ["ATM_STRADDLE", "RISK_REVERSAL", "BUTTERFLY", "RISK_REVERSAL", "BUTTERFLY"]],
+    [[0, 0.25, 0.25, 0.10, 0.10],
+     [0, 0.25, 0.25, 0.10, 0.10],
+     [0, 0.25, 0.25, 0.10, 0.10]],
+    [[0.15340, 0.03623, 0.00578, 0.06738, 0.01753],
+     [0.15153, 0.04255, 0.00808, 0.08120, 0.02148],
+     [0.15383, 0.04725, 0.01070, 0.09253, 0.02838]], "PM_QUOTE_MATRIX", false)
+caplib::createPmMktConventions("ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "PIPS_SPOT_DELTA", "RR_CALL_PUT", "BUTTERFLY_QUOTE", underlying, "PM_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD", "FLAT_EXTRAP",
+    "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY", "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -0.0001, 0.0001, "PM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "PM_VOL_BUILD", false)
+
+result = caplib::buildPmVolatilitySurface(asOfDate, underlying, volDef, "PM_QUOTE_MATRIX", spotPrice,
+    "PM_DEPO_CURVE", fwdCurve, volBuildSettings, "PM_MKT_CONV", underlying, "PM_VOL_SURF", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcmmktdataset create and cache a commodity market-data set. asofdate date, underlying string, underlyingprice double, discountcurve string, dividendcurve string, volsurface string, quantodiscountcurve string, quantofxvolcurve string, quantocorrelation double, handle string handle_or_json returnjson bool">
@@ -151,11 +249,53 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>volSurface</code> STRING type. ObjectCache handle for volatility surface.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
 <p class="param-item"><code>quantoDiscountCurve</code> STRING type. ObjectCache handle for quanto discount curve.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
 <p class="param-item"><code>quantoFxVolCurve</code> STRING type. ObjectCache handle for quanto FX volatility curve.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
-<p class="param-item"><code>quantoCorrelation</code> DOUBLE type. Correlation used for quanto adjustment.<br><span class="validity-note"><strong>Validity:</strong> Must be finite and business-valid in <code>[-1,1]</code>; the wrapper checks only type. <span class="validity-note"><strong>Observed behavior:</strong> Values outside [-1,1] (e.g. 1.5, -1.5) do not raise an exception; the wrapper performs no bound check; -1 and 1 are valid (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. <span class="validity-note"><strong>Observed behavior:</strong> Passing NULL does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>quantoCorrelation</code> DOUBLE type. Correlation used for quanto adjustment.<br><span class="validity-note"><strong>Validity:</strong> Must be finite and business-valid in <code>[-1,1]</code>; the wrapper checks only type. </span></p>
+<p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. </span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// Build the volatility surface from a compact option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Explicit zero-rate quanto curves, even with zero correlation
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+
+result = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcmrisksettings create and cache commodity risk settings. irdelta bool, pricedelta bool, volvega bool, theta bool, handle string handle_or_json returnjson bool">
@@ -178,10 +318,12 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>priceDelta</code> INT type. Whether underlying price delta risk should be calculated.<br><span class="validity-note"><strong>Validity:</strong> Must be an INT scalar; 0 means false and non-zero means true; the plugin rejects BOOL values..</span></p>
 <p class="param-item"><code>volVega</code> INT type. Whether volatility vega risk should be calculated.<br><span class="validity-note"><strong>Validity:</strong> Must be an INT scalar; 0 means false and non-zero means true; the plugin rejects BOOL values..</span></p>
 <p class="param-item"><code>theta</code> INT type. Whether theta risk should be calculated.<br><span class="validity-note"><strong>Validity:</strong> Must be an INT scalar; 0 means false and non-zero means true; the plugin rejects BOOL values..</span></p>
-<p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. <span class="validity-note"><strong>Observed behavior:</strong> Passing NULL does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. </span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be an INT scalar; 0 means false and non-zero means true; the plugin rejects BOOL values..</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmeuropeanoption price a commodity european option. cmpricing7(europeanoption) pricing_result returnjson bool">
@@ -209,7 +351,61 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// European call on the copper future
+europeanOption = caplib::createEuropeanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    1000000.0, currency, "FUTURE", currency, underlying, "CM_EUROPEAN", false)
+result = caplib::priceCmEuropeanOption(europeanOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmamericanoption price a commodity american option. cmpricing7(americanoption) pricing_result returnjson bool">
@@ -237,7 +433,61 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// American call on the copper future
+americanOption = caplib::createAmericanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_AMERICAN", false)
+result = caplib::priceCmAmericanOption(americanOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmasianoption price a commodity asian option. cmpricing7(asianoption) pricing_result returnjson bool">
@@ -265,7 +515,66 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Daily average observation schedule and arithmetic average Asian call
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+asianOption = caplib::createAsianOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE", 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_ASIAN", obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmAsianOption(asianOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdigitaloption price a commodity digital option. cmpricing7(digitaloption) pricing_result returnjson bool">
@@ -293,7 +602,61 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Cash-or-nothing digital call paying 1.0 per notional
+digitalOption = caplib::createDigitalOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    0.0, 1.0, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DIGITAL", false)
+result = caplib::priceCmDigitalOption(digitalOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmonetouchoption price a commodity one-touch option. cmpricing7(onetouchoption) pricing_result returnjson bool">
@@ -321,7 +684,62 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Up-and-in one-touch option with continuous observation
+oneTouchOption = caplib::createOneTouchOption(2020.08.19, 2020.08.20, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY", 1.0, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_ONE_TOUCH", false)
+result = caplib::priceCmOneTouchOption(oneTouchOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdoubletouchoption price a commodity double-touch option. cmpricing7(doubletouchoption) pricing_result returnjson bool">
@@ -349,7 +767,63 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Double-touch option with a lower down-in and an upper up-in barrier
+doubleTouchOption = caplib::createDoubleTouchOption(2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY", 1.0, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_DOUBLE_TOUCH", false)
+result = caplib::priceCmDoubleTouchOption(doubleTouchOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmsinglebarrieroption price a commodity single-barrier option. cmpricing7(singlebarrieroption) pricing_result returnjson bool">
@@ -377,7 +851,62 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Up-and-in single barrier call
+singleBarrierOption = caplib::createSingleBarrierOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "UP_IN", underlyingPrice * 1.05, "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_SINGLE_BARRIER", false)
+result = caplib::priceCmSingleBarrierOption(singleBarrierOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdoublebarrieroption price a commodity double-barrier option. cmpricing7(doublebarrieroption) pricing_result returnjson bool">
@@ -405,7 +934,63 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Knock-in double barrier call with lower and upper barriers
+doubleBarrierOption = caplib::createDoubleBarrierOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DOUBLE_BARRIER", false)
+result = caplib::priceCmDoubleBarrierOption(doubleBarrierOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmsinglesharkfinoption price a commodity single shark-fin option. cmpricing7(singlesharkfinoption) pricing_result returnjson bool">
@@ -433,7 +1018,69 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM PDE pricing settings and CM risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and up-and-out single shark fin call
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+singleSharkFinOption = caplib::createSingleSharkFinOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20, 1.0,
+    "RELATIVE_PERFORM_TYPE", "UP_OUT", underlyingPrice * 1.05, "DISCRETE_OBSERVATION_TYPE",
+    "PAY_AT_MATURITY", 0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying,
+    "CM_SINGLE_SHARK_FIN", obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmSingleSharkFinOption(singleSharkFinOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdoublesharkfinoption price a commodity double shark-fin option. cmpricing7(doublesharkfinoption) pricing_result returnjson bool">
@@ -461,7 +1108,71 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM PDE pricing settings and CM risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and double shark fin note
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+doubleSharkFinOption = caplib::createDoubleSharkFinOption(underlyingPrice, underlyingPrice,
+    2020.08.19, 2020.08.20, 1.0, 1.0, "ABSOLUTE_PERFORM_TYPE",
+    underlyingPrice * 0.95, underlyingPrice * 1.05, "DISCRETE_OBSERVATION_TYPE",
+    "PAY_AT_MATURITY", 0.0, 0.0, 0.0, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_DOUBLE_SHARK_FIN",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmDoubleSharkFinOption(doubleSharkFinOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmpingpongoption price a commodity ping-pong option. cmpricing7(pingpongoption) pricing_result returnjson bool">
@@ -489,7 +1200,68 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and ping-pong option
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+pingPongOption = caplib::createPingPongOption(2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY", 0.015, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_PING_PONG",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmPingPongOption(pingPongOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmairbagoption price a commodity airbag option. cmpricing7(airbagoption) pricing_result returnjson bool">
@@ -514,10 +1286,73 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>pricingSettingsHandle</code> STRING type. ObjectCache handle for pricing settings.<br><span class="validity-note"><strong>Validity:</strong> Must be non-empty and name an existing ObjectCache entry of the required protobuf type.</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING type. ObjectCache handle for risk settings.<br><span class="validity-note"><strong>Validity:</strong> Must be non-empty and name an existing ObjectCache entry of the required protobuf type.</span></p>
 <p class="param-item"><code>scnSettingsHandle</code> STRING type. Optional ObjectCache handle for scenario-analysis settings; pass an empty string when unused.<br><span class="validity-note"><strong>Validity:</strong> May be empty to omit the object; otherwise must name an existing ObjectCache entry of the required protobuf type.</span></p>
-<p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range. <span class="validity-note"><strong>Observed behavior:</strong> Passing NULL is likewise treated as the default mode, without raising an exception (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range. </span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM PDE pricing settings and CM risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and airbag option
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+airbagOption = caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.20,
+    underlyingPrice, underlyingPrice * 1.05, 1.0, 1.0, underlyingPrice,
+    "DOWN_IN", underlyingPrice * 0.8, "DISCRETE_OBSERVATION_TYPE",
+    1000000.0, currency, "FUTURE", currency, underlying, "CM_AIRBAG",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmAirbagOption(airbagOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmrangeaccrualoption price a commodity range-accrual option. cmpricing7(rangeaccrualoption) pricing_result returnjson bool">
@@ -545,7 +1380,66 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Daily observation schedule and range accrual option
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+rangeAccrualOption = caplib::createRangeAccrualOption(2020.08.19, 2020.08.20, 0.0, 0.01,
+    underlyingPrice * 0.95, underlyingPrice * 1.05, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_RANGE_ACCRUAL",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmRangeAccrualOption(rangeAccrualOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmphoenixautocallablenote price a commodity phoenix autocallable note. cmpricing7(phoenixautocallablenote) pricing_result returnjson bool">
@@ -573,7 +1467,71 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Coupon and daily observation schedules for the phoenix auto-callable note
+couponDates = [2020.03.23, 2020.04.22, 2020.05.22, 2020.06.22, 2020.07.23, 2020.08.22]
+couponValues = take(0.0, size(couponDates))
+couponWeights = take(1.0, size(couponDates))
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+phoenixNote = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.12, "ACT_365_FIXED",
+    2020.02.22, couponDates, "UP_OUT", underlyingPrice * 1.1, "DOWN_IN", underlyingPrice * 0.9,
+    "SELL", "PUT", underlyingPrice * 0.85, 2020.08.19, 2020.08.20, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_PHOENIX",
+    couponDates, couponValues, couponWeights, obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmPhoenixAutoCallableNote(phoenixNote, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmsnowballautocallablenote price a commodity snowball autocallable note. cmpricing7(snowballautocallablenote) pricing_result returnjson bool">
@@ -601,7 +1559,71 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING type. Optional remote execution mode or endpoint; pass an empty string for default mode.<br><span class="validity-note"><strong>Validity:</strong> May be empty for the default mode; non-empty values are passed verbatim to the downstream service, and the plugin defines no local enum or character range.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Coupon and daily observation schedules for the snowball auto-callable note
+couponDates = [2020.03.23, 2020.04.22, 2020.05.22, 2020.06.22, 2020.07.23, 2020.08.22]
+couponValues = take(0.0, size(couponDates))
+couponWeights = take(1.0, size(couponDates))
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+snowballNote = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates, "ACT_365_FIXED",
+    "UP_OUT", underlyingPrice * 1.05, "DOWN_IN", underlyingPrice * 0.8,
+    "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice, 2020.08.22, 2020.08.22,
+    1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_SNOWBALL",
+    couponDates, couponValues, couponWeights, obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmSnowballAutoCallableNote(snowballNote, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>Credit and commodity market factories</h2>
@@ -612,7 +1634,7 @@ pricingResult = caplib::priceCmEuropeanOption(
       <a id="createpmcashtemplate"></a>
       <h3><code>createPmCashTemplate</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createPmCashTemplate(instName, startDelay, deliveryDayConvention, calendars STRING or STRING vector, dayCountConvention[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createPmCashTemplate(instName, startDelay, deliveryDayConvention, calendars, dayCountConvention[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a precious-metal cash template and register it as <code>SDT_PM_CASH</code> static data. It validates and converts the fields into a <code>PmCashTemplate</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -623,24 +1645,29 @@ pricingResult = caplib::priceCmEuropeanOption(
   <details open>
     <summary>Parameters</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING type. Instrument business name and ObjectCache handle for the created template.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
-<p class="param-item"><code>startDelay</code> INT type. Business-day delay used to derive the start date.<br><span class="validity-note"><strong>Validity:</strong> A non-negative integer (in days). <span class="validity-note"><strong>Observed behavior:</strong> Passing 0 or a negative integer does not raise an exception; the wrapper performs no non-negativity check (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>startDelay</code> INT type. Business-day delay used to derive the start date.<br><span class="validity-note"><strong>Validity:</strong> A non-negative integer (in days). </span></p>
 <p class="param-item"><code>deliveryDayConvention</code> STRING type. Business-day convention used for delivery date adjustment.<br><span class="validity-note"><strong>Validity:</strong> Recognized values: <code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>. Matching is case-insensitive. Any other string falls back to the function's specified default business-day convention.</span></p>
-<p class="param-item"><code>calendars</code> STRING or STRING vector type. Business calendar names used for date adjustment; scalar strings may contain comma- or semicolon-delimited calendar names.<br><span class="validity-note"><strong>Validity:</strong> Every name must be a non-empty registered calendar identifier. <span class="validity-note"><strong>Observed behavior:</strong> Also accepts a single STRING scalar (not a vector) (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>calendars</code> STRING or STRING vector type. Business calendar names used for date adjustment; scalar strings may contain comma- or semicolon-delimited calendar names.<br><span class="validity-note"><strong>Validity:</strong> Every name must be a non-empty registered calendar identifier. </span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING type. Day-count convention used for accrual or rate calculations.<br><span class="validity-note"><strong>Validity:</strong> Recognized values: <code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>. Matching is case-insensitive. Any other string falls back to the function's specified default day count.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Register the business calendar referenced by the template
+caplib::createCalendar("CAL_CFETS")
+result = caplib::createPmCashTemplate("XAUUSD", 2, "FOLLOWING", ["CAL_CFETS"], "ACT_360", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>Domain market data and settings</h2>
 
-<article class="api-card" data-search="createpmparratecurve create and cache a precious-metal par-rate curve input object. asofdate date, currency string, curvename string, pillarstable matrix/table, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createpmparratecurve create and cache a precious-metal par-rate curve input object. asofdate date, currency string, curvename string, pillarstable matrix/table, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createpmparratecurve"></a>
       <h3><code>createPmParRateCurve</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable MATRIX/TABLE, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a precious-metal par-rate curve input object. It validates and converts the fields into a <code>PmParRateCurve</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -651,16 +1678,25 @@ pricingResult = caplib::priceCmEuropeanOption(
   <details open>
     <summary>Parameters</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE type. Market-data as-of date or valuation reference date for the created object.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-null DolphinDB DATE scalar. It must not be later than a related end, expiry, delivery, or settlement date; the wrapper does not enforce this relationship.</span></p>
-<p class="param-item"><code>currency</code> STRING type. Currency code for the instrument, curve, market data, or pricing output.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty currency identifier, normally a three-letter uppercase ISO code; the wrapper does not verify ISO membership.</span></p>
+<p class="param-item"><code>currency</code> STRING type. Currency code for the instrument, curve, market data, or pricing output.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty currency identifier, normally a three-letter uppercase ISO code</span></p>
 <p class="param-item"><code>curveName</code> STRING type. Business name assigned to the curve.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
 <p class="param-item"><code>pillarsTable</code> MATRIX/TABLE type. Table or matrix containing precious-metal par-curve pillars.<br><span class="validity-note"><strong>Validity:</strong> Must have the documented element type and shape; elements must be non-null. Unless stated otherwise, the wrapper does not require a non-empty collection.</span></p>
-<p class="param-item"><code>handle</code> STRING type. ObjectCache key or tag used to retrieve the created object later.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. <span class="validity-note"><strong>Observed behavior:</strong> Passing an empty string does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Should be a BOOL scalar; false and true are the only logical values. <span class="validity-note"><strong>Observed behavior:</strong> Passing a non-BOOL scalar does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p></div>
+<p class="param-item"><code>handle</code> STRING type. ObjectCache key used to retrieve the created object later.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. </span></p>
+<p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Should be a BOOL scalar; false and true are the only logical values. </span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2019.09.04
+pillarsTable = table(
+    ["XAUUSD","XAUUSD","XAUUSD"] as instrument_name,
+    ["PM_SWAP","PM_SWAP","PM_SWAP"] as instrument_type,
+    ["1W","2W","1M"] as instrument_term,
+    [0.025, 0.025, 0.0248] as instrument_rate)
+result = caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD", pillarsTable, "PM_PAR_CURVE", true)
+print(result)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createpmmktconventions create and cache precious-metal market conventions. atmtype string, shortdeltatype string, longdeltatype string, deltacutoff string, riskreversal string, smilequotetype string, underlying string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createpmmktconventions create and cache precious-metal market conventions. atmtype string, shortdeltatype string, longdeltatype string, deltacutoff string, riskreversal string, smilequotetype string, underlying string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createpmmktconventions"></a>
@@ -676,17 +1712,21 @@ pricingResult = caplib::priceCmEuropeanOption(
   <p class="return-description">Created <code>PmMarketConventions</code> object on success. CAPLIB returns its ObjectCache handle; with <code>returnJson=true</code>, it returns <code>[handle, protobufJson]</code>. </p>
   <details open>
     <summary>Parameters</summary>
-    <div class="param-list"><p class="param-item"><code>atmType</code> STRING type. ATM quote convention used by the FX or precious-metal volatility market.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>ATM_FORWARD</code>, <code>ATM_DNS_PIPS</code>, <code>ATM_DNS_PERCENTAGE</code>, <code>ATM_SPOT</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid. <span class="validity-note"><strong>Observed behavior:</strong> unrecognized strings map to the invalid sentinel and do not raise (verified 2026-09-16).</span></span></p>
-<p class="param-item"><code>shortDeltaType</code> STRING type. Short-tenor delta convention used by smile quotes.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
-<p class="param-item"><code>longDeltaType</code> STRING type. Long-tenor delta convention used by smile quotes.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
-<p class="param-item"><code>deltaCutoff</code> STRING type. Delta cutoff convention used by the smile market conventions.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid. <span class="validity-note"><strong>Observed behavior:</strong> Unrecognized strings map to the INVALID sentinel and execution continues; no exception (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>riskReversal</code> STRING type. Risk-reversal quote convention used by smile market conventions.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>RR_CALL_PUT</code>, <code>RR_PUT_CALL</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid. <span class="validity-note"><strong>Observed behavior:</strong> Unrecognized strings map to the INVALID sentinel and execution continues; no exception (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>smileQuoteType</code> STRING type. Smile quote representation used by market conventions.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>BUTTERFLY_QUOTE</code>, <code>MARKET_STRANGLE_QUOTE</code>, <code>WINGS_RATIO_BF_QUOTE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid. <span class="validity-note"><strong>Observed behavior:</strong> Unrecognized strings map to the INVALID sentinel and execution continues; no exception (verified 2026-10-15 in a fresh container).</span></span></p>
+    <div class="param-list"><p class="param-item"><code>atmType</code> STRING type. ATM quote convention used by the FX or precious-metal volatility market.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>ATM_FORWARD</code>, <code>ATM_DNS_PIPS</code>, <code>ATM_DNS_PERCENTAGE</code>, <code>ATM_SPOT</code>. </span></p>
+<p class="param-item"><code>shortDeltaType</code> STRING type. Short-tenor delta convention used by smile quotes.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>.</span></p>
+<p class="param-item"><code>longDeltaType</code> STRING type. Long-tenor delta convention used by smile quotes.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>.</span></p>
+<p class="param-item"><code>deltaCutoff</code> STRING type. Delta cutoff convention used by the smile market conventions.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>. </span></p>
+<p class="param-item"><code>riskReversal</code> STRING type. Risk-reversal quote convention used by smile market conventions.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>RR_CALL_PUT</code>, <code>RR_PUT_CALL</code>. </span></p>
+<p class="param-item"><code>smileQuoteType</code> STRING type. Smile quote representation used by market conventions.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>BUTTERFLY_QUOTE</code>, <code>MARKET_STRANGLE_QUOTE</code>, <code>WINGS_RATIO_BF_QUOTE</code>. </span></p>
 <p class="param-item"><code>underlying</code> STRING type. Underlying asset, index, commodity, or currency-pair identifier.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
-<p class="param-item"><code>handle</code> STRING type. ObjectCache key or tag used to retrieve the created object later.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. <span class="validity-note"><strong>Observed behavior:</strong> Passing an empty string does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p>
-<p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Should be a BOOL scalar; false and true are the only logical values. <span class="validity-note"><strong>Observed behavior:</strong> Passing a non-BOOL scalar does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p></div>
+<p class="param-item"><code>handle</code> STRING type. ObjectCache key used to retrieve the created object later.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. </span></p>
+<p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Should be a BOOL scalar; false and true are the only logical values. </span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+result = caplib::createPmMktConventions("ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "PERCENTAGE_SPOT_DELTA", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "XAUUSD", "PM_MKT_CONV", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpmoptionquotematrix create and cache a precious-metal option quote matrix using volatility, relative term, and delta strike quoting. underlying string, asofdate date, terms string[], payofftypes string matrix/vector, deltas double matrix/vector, quotes double matrix/vector, handle string handle_or_json returnjson bool">
@@ -695,7 +1735,7 @@ pricingResult = caplib::priceCmEuropeanOption(
       <a id="createpmoptionquotematrix"></a>
       <h3><code>createPmOptionQuoteMatrix</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createPmOptionQuoteMatrix(underlying, asOfDate, terms STRING vector, payoffTypes, deltas, quotes, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createPmOptionQuoteMatrix(underlying, asOfDate, terms, payoffTypes, deltas, quotes, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a precious-metal option quote matrix using volatility, relative term, and delta strike quoting. It validates and converts the fields into an <code>OptionQuoteMatrix</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -708,13 +1748,21 @@ pricingResult = caplib::priceCmEuropeanOption(
     <div class="param-list"><p class="param-item"><code>underlying</code> STRING type. Underlying asset, index, commodity, or currency-pair identifier.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
 <p class="param-item"><code>asOfDate</code> DATE type. Market-data as-of date or valuation reference date for the created object.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-null DolphinDB DATE scalar. It must not be later than a related end, expiry, delivery, or settlement date; the wrapper does not enforce this relationship.</span></p>
 <p class="param-item"><code>terms</code> STRING vector type. Relative quote terms aligned with quote rows.<br><span class="validity-note"><strong>Validity:</strong> Each element must use a positive integer plus <code>Y/M/W/D</code> (or a full English unit); decimals are unsupported and string parsing does not preserve a minus sign.</span></p>
-<p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 type. Payoff type matrix or vector aligned with option quote values.<br><span class="validity-note"><strong>Validity:</strong> Each element must be one of these complete protobuf labels: <code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+<p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 type. Payoff type matrix or vector aligned with option quote values.<br><span class="validity-note"><strong>Validity:</strong> Each element must be one of these complete protobuf labels: <code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>.</span></p>
 <p class="param-item"><code>deltas</code> DOUBLE 矩阵/向量 type. Numeric input for deltas.<br><span class="validity-note"><strong>Validity:</strong> All elements must be finite and in <code>[-1,1]</code>, with shape matching the companion quote matrix; the wrapper enforces only shape/type.</span></p>
 <p class="param-item"><code>quotes</code> DOUBLE 矩阵/向量 type. Market quote values aligned with instruments, terms, strikes, or deltas.<br><span class="validity-note"><strong>Validity:</strong> Must have the documented element type and shape; numeric values must be finite; length/dimensions must match the companion argument. Unless stated otherwise, the wrapper does not require a non-empty collection.</span></p>
-<p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. <span class="validity-note"><strong>Observed behavior:</strong> Passing an empty string does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key. </span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+terms = ["1M"]
+payoffTypes = ["CALL"]
+deltas = [0.10]
+quotes = matrix([450.0])
+result = caplib::createPmOptionQuoteMatrix("AU.SHFE", asOfDate, terms, payoffTypes, deltas, quotes, "PM_OPTION_QUOTES", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcmoptionquotematrix create and cache a commodity option quote matrix using price, absolute term, and absolute strike quoting. exercisetype string, underlyingtype string, asofdate date, termdates date[], payofftypes string matrix/vector, strikes double matrix/vector, prices double matrix/vector, underlying string, handle string handle_or_json returnjson bool">
@@ -723,7 +1771,7 @@ pricingResult = caplib::priceCmEuropeanOption(
       <a id="createcmoptionquotematrix"></a>
       <h3><code>createCmOptionQuoteMatrix</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createCmOptionQuoteMatrix(exerciseType, underlyingType, asOfDate, termDates DATE vector, payoffTypes, strikes, prices, underlying, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createCmOptionQuoteMatrix(exerciseType, underlyingType, asOfDate, termDates, payoffTypes, strikes, prices, underlying, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a commodity option quote matrix using price, absolute term, and absolute strike quoting. It validates and converts the fields into an <code>OptionQuoteMatrix</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -733,18 +1781,32 @@ pricingResult = caplib::priceCmEuropeanOption(
   <p class="return-description">Created <code>OptionQuoteMatrix</code> object on success. CAPLIB returns its ObjectCache handle; with <code>returnJson=true</code>, it returns <code>[handle, protobufJson]</code>. </p>
   <details open>
     <summary>Parameters</summary>
-    <div class="param-list"><p class="param-item"><code>exerciseType</code> STRING type. Exercise style of the option, such as European or American.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>EUROPEAN</code>, <code>AMERICAN</code>, <code>BERMUDAN</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
-<p class="param-item"><code>underlyingType</code> STRING type. Underlying type enum used by the option instrument.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>SPOT_UNDERLYING_TYPE</code>, <code>FUTURE_UNDERLYING_TYPE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+    <div class="param-list"><p class="param-item"><code>exerciseType</code> STRING type. Exercise style of the option, such as European or American.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>EUROPEAN</code>, <code>AMERICAN</code>, <code>BERMUDAN</code>.</span></p>
+<p class="param-item"><code>underlyingType</code> STRING type. Underlying type enum used by the option instrument.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>SPOT_UNDERLYING_TYPE</code>, <code>FUTURE_UNDERLYING_TYPE</code>.</span></p>
 <p class="param-item"><code>asOfDate</code> DATE type. Market-data as-of date or valuation reference date for the created object.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-null DolphinDB DATE scalar. It must not be later than a related end, expiry, delivery, or settlement date; the wrapper does not enforce this relationship.</span></p>
 <p class="param-item"><code>termDates</code> DATE vector type. Absolute quote term or expiry dates aligned with quote rows.<br><span class="validity-note"><strong>Validity:</strong> Must be a DATE/INT date vector without nulls; length must match its companion argument. When it represents a schedule or term series it should normally be strictly increasing; the wrapper does not enforce sorting or chronology.</span></p>
-<p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 type. Payoff type matrix or vector aligned with option quote values.<br><span class="validity-note"><strong>Validity:</strong> Each element must be one of these complete protobuf labels: <code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+<p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 type. Payoff type matrix or vector aligned with option quote values.<br><span class="validity-note"><strong>Validity:</strong> Each element must be one of these complete protobuf labels: <code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>.</span></p>
 <p class="param-item"><code>strikes</code> DOUBLE 矩阵/向量 type. Strike levels aligned with option quotes or volatility rows.<br><span class="validity-note"><strong>Validity:</strong> Must be finite; price-underlying strikes are normally non-negative, while rate-underlying strikes may be negative. The wrapper checks only type/shape.</span></p>
 <p class="param-item"><code>prices</code> DOUBLE 矩阵/向量 type. Option prices or market prices aligned with strikes and maturities.<br><span class="validity-note"><strong>Validity:</strong> All elements must be non-negative and finite, with shape matching companion strikes/terms; the wrapper primarily checks type/shape.</span></p>
 <p class="param-item"><code>underlying</code> STRING type. Underlying asset, index, commodity, or currency-pair identifier.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty STRING; the wrapper does not validate identifier character set or membership.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+// Two expiry tenors, nine strikes per tenor
+asOfDate = 2020.02.21
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+result = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, "CU.SHFE", "CM_OPTION_QUOTES", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <script>

@@ -17,13 +17,13 @@
         <h1>Common</h1>
         <p class="lede">Cross-asset utilities, pricing settings, risk settings, scenario settings, and shared protobuf tooling.</p>
       </header>
-      <section id="user-guide" class="panel"><p class="validity-guide">📘 Full standard documentation (parameter values, error behavior) is in the Markdown version <a href="../DQLIB_DOCUMENTATION.md">DQLIB_DOCUMENTATION.md</a>.</p><h2>User Guide</h2><p>Cross-asset utilities, pricing settings, risk settings, scenario settings, and shared protobuf tooling. This page contains 28 functions. Use the filter to narrow by function name, return type, parameter, or description.</p><p>Every function that stores an object in ObjectCache accepts an optional final <code>returnJson BOOL</code> argument. If omitted or <code>false</code>, the function returns only the handle. Pass <code>true</code> to return <code>[handle, protobufJson]</code>.</p><p class="validity-guide"><strong>Argument validity:</strong> Each parameter states exact enum labels, selector codes, ranges, positivity, shape, and cross-argument rules. “Wrapper checks” are immediate plugin validation; “business-valid” rules may instead be enforced downstream.</p><p class="validity-guide"><strong>Error behavior:</strong>Every function throws a DolphinDB <code>RuntimeException</code> on failure instead of returning a fallback scalar or partial object. Service calls returning <code>success=false</code> surface the service <code>err_msg</code>; validation, cache-class/handle, parsing, and serialization failures throw as well.</p></section><section class="panel example"><h2>Example</h2><pre><code>loadPlugin(&quot;caplib&quot;)
+      <section id="user-guide" class="panel"><h2>User Guide</h2><p>Cross-asset utilities, pricing settings, risk settings, scenario settings, and shared protobuf tooling. This page contains 28 functions. Use the filter to narrow by function name, return type, parameter, or description.</p><p>Every function that stores an object in ObjectCache accepts an optional final <code>returnJson BOOL</code> argument. If omitted or <code>false</code>, the function returns only the handle. Pass <code>true</code> to return <code>[handle, protobufJson]</code>.</p><p class="validity-guide"><strong>Argument validity:</strong> Each parameter states exact enum labels, selector codes, ranges, positivity, shape, and cross-argument rules. “Wrapper checks” are immediate plugin validation; “business-valid” rules may instead be enforced downstream.</p><p class="validity-guide"><strong>Error behavior:</strong>Every function throws a DolphinDB <code>RuntimeException</code> on failure instead of returning a fallback scalar or partial object. Service calls returning <code>success=false</code> surface the service <code>err_msg</code>; validation, cache-class/handle, parsing, and serialization failures throw as well.</p></section><section class="panel example"><h2>Example</h2><pre><code>loadPlugin("caplib")
 
 settings = caplib::createPricingSettings(
-    &quot;USD&quot;, &quot;ANALYTICAL&quot;, 0, 0, take(0, 0),
-    &quot;BSM_MODEL&quot;, &quot;&quot;, &quot;&quot;, &quot;BSM_ANALYTICAL&quot;, false);
-
-json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="Filter functions on this page"><span id="count"></span></div>
+    "USD", "ANALYTICAL", 0, 0, take(0, 0),
+    "", "", "", "DOC_PRICING_SETTINGS", false)
+json = caplib::getObjectCacheJson("PricingSettings", settings)
+print(json)</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="Filter functions on this page"><span id="count"></span></div>
 <section class="api-group"><h2>Core and utility</h2>
 
 
@@ -47,7 +47,9 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>endDate</code> DATE type. End date of the schedule, accrual period, or instrument.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-null DolphinDB DATE scalar. It must not precede a related start, issue, or reference date; the wrapper does not enforce this relationship.</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING type. Day-count convention used for accrual or rate calculations.<br><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>. Matching is case-insensitive.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::calcYearFraction(2025.01.01, 2025.12.31, "ACTUAL_360")</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcalendar create and register a calendar static-data object from a name and optional holiday vectors. calname string, holidays date[]|int[], specialbusinessdays date[]|int[] scalar">
@@ -56,7 +58,7 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
       <a id="createcalendar"></a>
       <h3><code>createCalendar</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createCalendar(calName[, holidays DATE vector|INT vector[, specialBusinessDays DATE vector|INT vector]])</code></p>
+      <p class="full-signature"><code>caplib::createCalendar(calName[, holidays[, specialBusinessDays]])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Builds a Calendar from the supplied name, holidays, and exceptional business days, serializes it as CalendarList static data, and registers it with CAPLIB.</p>
     </div>
@@ -70,7 +72,11 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>holidays</code> DATE or INT vector type. Optional holiday dates. DATE values are converted to the Python-style ordinal serials expected by the calendar protobuf.<br><span class="validity-note"><strong>Validity:</strong> Must be a DATE/INT date vector without nulls; length must match its companion argument. When it represents a schedule or term series it should normally be strictly increasing; the wrapper does not enforce sorting or chronology.</span></p>
 <p class="param-item"><code>specialBusinessDays</code> DATE or INT vector type. Optional special business-day dates. DATE values are converted to the Python-style ordinal serials expected by the calendar protobuf.<br><span class="validity-note"><strong>Validity:</strong> Must be a DATE/INT date vector without nulls; length must match its companion argument. When it represents a schedule or term series it should normally be strictly increasing; the wrapper does not enforce sorting or chronology.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+holidays = [2025.01.01, 2025.01.29]
+specialBusinessDays = [2025.01.25]
+caplib::createCalendar("CAL_CFETS", holidays, specialBusinessDays)</code></pre></div>
 </article>
 
 
@@ -93,18 +99,23 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
     <div class="param-list"><p class="param-item"><code>protobufType</code> STRING type. Type label or enum value for protobuf.<br><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>IrYieldCurve</code>, <code>AssetYieldCurve</code>, <code>Curve</code>, <code>CreditCurve</code>, <code>DividendCurve</code>, <code>VolatilityCurve</code>, <code>VolatilitySmile</code>, <code>VolatilitySurface</code>, <code>OptionQuoteMatrix</code>, <code>VolatilitySurfaceDefinition</code>, <code>VolatilitySurfaceBuildSettings</code>, <code>PricingModelSettings</code>, <code>PdeSettings</code>, <code>MonteCarloSettings</code>, <code>PricingSettings</code>, <code>IrCurveRiskSettings</code>, <code>CreditCurveRiskSettings</code>, <code>DividendCurveRiskSettings</code>, <code>PriceRiskSettings</code>, <code>VolRiskSettings</code>, <code>PriceVolRiskSettings</code>, <code>ThetaRiskSettings</code>, <code>ScnSettings</code>, <code>ScnAnalysisSettings</code>, <code>EqMktDataSet</code>, <code>EqRiskSettings</code>, <code>PricingResults</code>, <code>FxSpotRate</code>, <code>EuropeanOption</code>, <code>AmericanOption</code>, <code>DigitalOption</code>, <code>AsianOption</code>, <code>OneTouchOption</code>, <code>DoubleTouchOption</code>, <code>SingleBarrierOption</code>, <code>DoubleBarrierOption</code>, <code>CollarOption</code>, <code>SingleSharkFinOption</code>, <code>DoubleSharkFinOption</code>, <code>RangeAccrualOption</code>, <code>AirbagOption</code>, <code>PingPongOption</code>, <code>PhoenixAutoCallableNote</code>, <code>SnowballAutoCallableNote</code>, <code>dqproto.IrYieldCurve</code>. Matching is case-sensitive.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+curve = caplib::createFlatIrYieldCurve(
+    2025.01.02, "CNY", 0.02, "DOC_CACHE_IR_CURVE", false)
+cacheJson = caplib::getObjectCacheJson("IrYieldCurve", curve)
+print(cacheJson)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>Shared market data and settings</h2>
 
-<article class="api-card" data-search="createdividendcurve create and cache a dividend or forward-yield curve. referencedate date, pillardates date[], pillarvalues double[], yieldstartdate date, dividendtype string, dayCountConvention string, interp string, extrap string, compounding string, name string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="createdividendcurve create and cache a dividend or forward-yield curve. date, pillardates date[], pillarvalues double[], yieldstartdate date, dividendtype string, dayCountConvention string, interp string, extrap string, compounding string, name string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createdividendcurve"></a>
       <h3><code>createDividendCurve</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createDividendCurve(asOfDate, pillarDates DATE vector, pillarValues DOUBLE vector, yieldStartDate, dividendType, dayCountConvention, interp, extrap, compounding, name, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createDividendCurve(asOfDate, pillarDates, pillarValues, yieldStartDate, dividendType, dayCountConvention, interp, extrap, compounding, name, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a dividend or forward-yield curve. It validates and converts the fields into a <code>DividendCurve</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -127,16 +138,26 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createDividendCurve(
+    asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "DIVIDEND_CURVE_50ETF", "EQ_DIV_CURVE", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createvolatilitycurve create and cache a one-dimensional volatility curve. referencedate date, pillardates date[], vols double[], dayCountConvention string, interp string, extrap string, underlying string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="createvolatilitycurve create and cache a one-dimensional volatility curve. date, pillardates date[], vols double[], dayCountConvention string, interp string, extrap string, underlying string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createvolatilitycurve"></a>
       <h3><code>createVolatilityCurve</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createVolatilityCurve(asOfDate, pillarDates DATE vector, vols DOUBLE vector, dayCountConvention, interp, extrap, underlying, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createVolatilityCurve(asOfDate, pillarDates, vols, dayCountConvention, interp, extrap, underlying, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a one-dimensional volatility curve. It validates and converts the fields into a <code>VolatilityCurve</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -156,16 +177,23 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+pillarDates = [2022.03.10, 2025.03.10]
+caplib::createVolatilityCurve(
+    asOfDate, pillarDates, [0.20, 0.21],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "AN_UNDERLYING", "AN_VOL_CURVE", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createvolatilitysurface create and cache a volatility surface from a volatility-surface definition and cached volatility smiles. definitionhandle string, referencedate date, volsmilehandles string[], termdates date[], underlying string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="createvolatilitysurface create and cache a volatility surface from a volatility-surface definition and cached volatility smiles. definitionhandle string, date, volsmilehandles string[], termdates date[], underlying string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createvolatilitysurface"></a>
       <h3><code>createVolatilitySurface</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createVolatilitySurface(definitionHandle, asOfDate, volSmileHandles STRING vector, termDates DATE vector, underlying, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createVolatilitySurface(definitionHandle, asOfDate, volSmileHandles, termDates, underlying, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a volatility surface from a volatility-surface definition and cached volatility smiles. It validates and converts the fields into a <code>VolatilitySurface</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -183,7 +211,26 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+emptyD = array(DOUBLE, 0)
+volSmile1d = caplib::createVolatilitySmile(
+    "STRIKE_VOL_SMILE", asOfDate, [90.0, 100.0, 110.0], [0.22, 0.20, 0.21],
+    "LINEAR_SMILE_METHOD", "FLAT_EXTRAP", 1.0/365.0, emptyD, emptyD,
+    90.0, 110.0, "AN_VOL_SMILE_1D", false)
+volSmile3y = caplib::createVolatilitySmile(
+    "STRIKE_VOL_SMILE", asOfDate, [90.0, 100.0, 110.0], [0.23, 0.21, 0.22],
+    "LINEAR_SMILE_METHOD", "FLAT_EXTRAP", 3.0, emptyD, emptyD,
+    90.0, 110.0, "AN_VOL_SMILE_3Y", false)
+volSurfaceDefinition = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "LINEAR_SMILE_METHOD", "FLAT_EXTRAP",
+    "LINEAR_IN_VOLATILITY", "FLAT_IN_VOLATILITY", "ACT_365_FIXED",
+    "LOG_NORMAL_VOL_TYPE", "ABSOLUTE_STRIKE", 90.0, 110.0,
+    "AN_VOL_SURFACE_DEF", false)
+caplib::createVolatilitySurface(
+    volSurfaceDefinition, asOfDate, [volSmile1d, volSmile3y],
+    [2022.03.10, 2025.03.10], "AN_UNDERLYING", "AN_VOL_SURFACE", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createoptionquotematrix create and cache a generic option quote matrix. quotevaluetype string, quotetermtype string, quotestriketype string, exercisetype string, optionunderlyingtype string, asofdate date, terms string[], termdates date[], payofftypes string matrix/vector, values double matrix/vector, strikes double matrix/vector, assetname string, handle string handle_or_json returnjson bool">
@@ -192,7 +239,7 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
       <a id="createoptionquotematrix"></a>
       <h3><code>createOptionQuoteMatrix</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createOptionQuoteMatrix(quoteValueType, quoteTermType, quoteStrikeType, exerciseType, optionUnderlyingType, asOfDate, terms STRING vector, termDates DATE vector, payoffTypes, values, strikes, assetName, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createOptionQuoteMatrix(quoteValueType, quoteTermType, quoteStrikeType, exerciseType, optionUnderlyingType, asOfDate, terms, termDates, payoffTypes, values, strikes, assetName, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache a generic option quote matrix. It validates and converts the fields into an <code>OptionQuoteMatrix</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -202,22 +249,33 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
   <p class="return-description">Created <code>OptionQuoteMatrix</code> object on success. CAPLIB returns its ObjectCache handle; with <code>returnJson=true</code>, it returns <code>[handle, protobufJson]</code>. </p>
   <details open>
     <summary>Parameters</summary>
-    <div class="param-list"><p class="param-item"><code>quoteValueType</code> STRING type. Quote value type, such as price or volatility.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>OQVT_INVALID</code>, <code>OQVT_VOLATILITY</code>, <code>OQVT_PRICE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+    <div class="param-list"><p class="param-item"><code>quoteValueType</code> STRING type. Quote value type, such as price or volatility.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>OQVT_INVALID</code>, <code>OQVT_VOLATILITY</code>, <code>OQVT_PRICE</code>.</span></p>
 <p class="param-item"><code>quoteTermType</code> STRING type. Term quoting convention used by the option quote matrix.<br><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>OQTT_INVALID</code>, <code>OQTT_ABSOLUTE_TERM</code>, <code>OQTT_RELATIVE_TERM</code>. Matching is case-insensitive.</span></p>
 <p class="param-item"><code>quoteStrikeType</code> STRING type. Strike quoting convention used by the option quote matrix.<br><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>OQST_INVALID</code>, <code>OQST_ABSOLUTE_STRIKE</code>, <code>OQST_RELATIVE_STRIKE</code>, <code>OQST_DELTA_STRIKE</code>. Matching is case-insensitive.</span></p>
-<p class="param-item"><code>exerciseType</code> STRING type. Exercise style of the option, such as European or American.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>EUROPEAN</code>, <code>AMERICAN</code>, <code>BERMUDAN</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
-<p class="param-item"><code>optionUnderlyingType</code> STRING type. Underlying type enum used by the option quote matrix.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>SPOT_UNDERLYING_TYPE</code>, <code>FUTURE_UNDERLYING_TYPE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+<p class="param-item"><code>exerciseType</code> STRING type. Exercise style of the option, such as European or American.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>EUROPEAN</code>, <code>AMERICAN</code>, <code>BERMUDAN</code>.</span></p>
+<p class="param-item"><code>optionUnderlyingType</code> STRING type. Underlying type enum used by the option quote matrix.<br><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>SPOT_UNDERLYING_TYPE</code>, <code>FUTURE_UNDERLYING_TYPE</code>.</span></p>
 <p class="param-item"><code>asOfDate</code> DATE type. Market-data as-of date or valuation reference date for the created object.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-null DolphinDB DATE scalar. It must not be later than a related end, expiry, delivery, or settlement date; the wrapper does not enforce this relationship.</span></p>
-<p class="param-item"><code>terms</code> STRING vector type. Relative quote terms aligned with quote rows.<br><span class="validity-note"><strong>Validity:</strong> Each element must use a positive integer plus <code>Y/M/W/D</code> (or a full English unit); decimals are unsupported and string parsing does not preserve a minus sign.</span> <span class="validity-note"><strong>Observed behavior:</strong> A scalar string is leniently accepted and the call completes (the wrapper does not enforce the vector form) (verified 2026-10-15 in a fresh container).</span></p>
+<p class="param-item"><code>terms</code> STRING vector type. Relative quote terms aligned with quote rows.<br><span class="validity-note"><strong>Validity:</strong> Each element must use a positive integer plus <code>Y/M/W/D</code> (or a full English unit); decimals are unsupported and string parsing does not preserve a minus sign.</span> </p>
 <p class="param-item"><code>termDates</code> DATE vector type. Absolute quote term or expiry dates aligned with quote rows.<br><span class="validity-note"><strong>Validity:</strong> Must be a DATE/INT date vector without nulls; length must match its companion argument. When it represents a schedule or term series it should normally be strictly increasing; the wrapper does not enforce sorting or chronology.</span></p>
-<p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 type. Payoff type matrix or vector aligned with option quote values.<br><span class="validity-note"><strong>Validity:</strong> Each element must be one of these complete protobuf labels: <code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+<p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 type. Payoff type matrix or vector aligned with option quote values.<br><span class="validity-note"><strong>Validity:</strong> Each element must be one of these complete protobuf labels: <code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>.</span></p>
 <p class="param-item"><code>values</code> DOUBLE 矩阵/向量 type. Quote values aligned with payoff types and strikes.<br><span class="validity-note"><strong>Validity:</strong> Must have the documented element type and shape; numeric values must be finite; length/dimensions must match the companion argument. Unless stated otherwise, the wrapper does not require a non-empty collection.</span></p>
 <p class="param-item"><code>strikes</code> DOUBLE 矩阵/向量 type. Strike levels aligned with option quotes or volatility rows.<br><span class="validity-note"><strong>Validity:</strong> Must be finite; price-underlying strikes are normally non-negative, while rate-underlying strikes may be negative. The wrapper checks only type/shape.</span></p>
 <p class="param-item"><code>assetName</code> STRING type. Optional asset or underlying name stored on the quote matrix.<br><span class="validity-note"><strong>Validity:</strong> May be empty only for the documented default/omission behavior; otherwise it must follow the field convention.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+quoteTermDates = [2022.06.09, 2022.09.09]
+quotePayoffTypes = matrix(["CALL", "PUT"], ["CALL", "PUT"])
+quoteValues = matrix([10.5, 8.5], [11.0, 9.0])
+quoteStrikes = matrix([95.0, 95.0], [105.0, 105.0])
+caplib::createOptionQuoteMatrix(
+    "OQVT_PRICE", "OQTT_ABSOLUTE_TERM", "OQST_ABSOLUTE_STRIKE",
+    "EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    [], quoteTermDates, quotePayoffTypes, quoteValues, quoteStrikes,
+    "AN_UNDERLYING", "AN_OPTION_QUOTES", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createvolatilitysurfacedefinition create and cache a reusable volatility-surface definition. volsmiletype string, smilemethod string, smileextrapmethod string, timeinterpmethod string, timeextrapmethod string, daycountconvention string, voltype string, wingstriketype string, lower double, upper double, handle string handle_or_json returnjson bool">
@@ -249,7 +307,13 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-5, 1.0e-5, "EQ_VOL_DEF", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createvolsurfbuildsettings create and cache generic volatility-surface build settings. fixedparamindex int, fixedparamvalue double, handle string handle_or_json returnjson bool">
@@ -268,12 +332,14 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
   <p class="return-description">Created <code>VolatilitySurfaceBuildSettings</code> object on success. CAPLIB returns its ObjectCache handle; with <code>returnJson=true</code>, it returns <code>[handle, protobufJson]</code>. </p>
   <details open>
     <summary>Parameters</summary>
-    <div class="param-list"><p class="param-item"><code>fixedParamIndex</code> INT type. Function-specific input for fixed param index.<br><span class="validity-note"><strong>Validity:</strong> Must be non-negative and smaller than the companion array; the wrapper checks only INT type. <span class="validity-note"><strong>Observed behavior:</strong> Passing a negative value does not raise an exception; the wrapper performs no range check (verified 2026-10-15 in a fresh container).</span></span></p>
+    <div class="param-list"><p class="param-item"><code>fixedParamIndex</code> INT type. Function-specific input for fixed param index.<br><span class="validity-note"><strong>Validity:</strong> Must be non-negative and smaller than the companion array; the wrapper checks only INT type. </span></p>
 <p class="param-item"><code>fixedParamValue</code> DOUBLE type. Numeric input for fixed param value.<br><span class="validity-note"><strong>Validity:</strong> Must be a finite DOUBLE; unless stated otherwise it may be negative, zero, or positive, and the wrapper does not reject NaN/infinity.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpricingmodelsettings create and cache pricing-model settings. modelname string, asset string, calibrated bool, constantparams double[], handle string handle_or_json returnjson bool">
@@ -282,7 +348,7 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
       <a id="createpricingmodelsettings"></a>
       <h3><code>createPricingModelSettings</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createPricingModelSettings(modelName, asset, calibrated, constantParams DOUBLE vector, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createPricingModelSettings(modelName, asset, calibrated, constantParams, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache pricing-model settings. It validates and converts the fields into a <code>PricingModelSettings</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -299,7 +365,12 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+
+modelParams = [0.0]
+caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpdesettings create and cache pde settings. tsize int, xsize int, xmin double, xmax double, xminmaxtype int, ysize int, ymin double, ymax double, yminmaxtype int, zsize int, zmin double, zmax double, zminmaxtype int, xdensity double, ydensity double, zdensity double, xgridtype int, ygridtype int, zgridtype int, xinterp int, yinterp int, zinterp int, handle string handle_or_json returnjson bool">
@@ -318,7 +389,7 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
   <p class="return-description">Created <code>PdeSettings</code> object on success. CAPLIB returns its ObjectCache handle; with <code>returnJson=true</code>, it returns <code>[handle, protobufJson]</code>. </p>
   <details open>
     <summary>Parameters</summary>
-    <div class="param-list"><p class="param-item"><code>tSize</code> INT type. Number of grid points in the time dimension.<br><span class="validity-note"><strong>Validity:</strong> Must be strictly positive; the wrapper generally checks only type. <span class="validity-note"><strong>Observed behavior:</strong> Passing 0 or a negative value does not raise an exception; the wrapper performs no range check (verified 2026-10-15 in a fresh container).</span></span></p>
+    <div class="param-list"><p class="param-item"><code>tSize</code> INT type. Number of grid points in the time dimension.<br><span class="validity-note"><strong>Validity:</strong> Must be strictly positive; the wrapper generally checks only type. </span></p>
 <p class="param-item"><code>xSize</code> INT type. Number of grid points in the X dimension.<br><span class="validity-note"><strong>Validity:</strong> Must be strictly positive; the wrapper generally checks only type.</span></p>
 <p class="param-item"><code>xMin</code> DOUBLE type. Minimum X grid boundary.<br><span class="validity-note"><strong>Validity:</strong> Must be finite and strictly less than <code>xMax</code>; the wrapper does not enforce this relationship.</span></p>
 <p class="param-item"><code>xMax</code> DOUBLE type. Maximum X grid boundary.<br><span class="validity-note"><strong>Validity:</strong> Must be finite and strictly greater than <code>xMin</code>; the wrapper does not enforce this relationship.</span></p>
@@ -343,7 +414,11 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createmontecarlosettings create and cache monte carlo settings. numsimulations int, uniformnumbertype int, seed int, wienerbuildmethod int, gaussianmethod int, useantithetic bool, numsteps int, handle string handle_or_json returnjson bool">
@@ -372,7 +447,9 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpricingsettings create and cache pricing settings that reference model, pde, and monte carlo handles. currency string, pricingmethod string, inccurrent bool, cashflows bool, modelhandle string, pdehandle string, mchandle string, handle string handle_or_json returnjson bool">
@@ -381,7 +458,7 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
       <a id="createpricingsettings"></a>
       <h3><code>createPricingSettings</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createPricingSettings(currency, pricingMethod, incCurrent, cashFlows, specificPricingRequests INT vector, modelHandle, pdeHandle, mcHandle, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createPricingSettings(currency, pricingMethod, incCurrent, cashFlows, specificPricingRequests, modelHandle, pdeHandle, mcHandle, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Create and cache pricing settings that reference model, PDE, and Monte Carlo handles. It validates and converts the fields into a <code>PricingSettings</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -391,7 +468,7 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
   <p class="return-description">Created <code>PricingSettings</code> object on success. CAPLIB returns its ObjectCache handle; with <code>returnJson=true</code>, it returns <code>[handle, protobufJson]</code>. </p>
   <details open>
     <summary>Parameters</summary>
-    <div class="param-list"><p class="param-item"><code>currency</code> STRING type. Currency code for the instrument, curve, market data, or pricing output.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty currency identifier, normally a three-letter uppercase ISO code; the wrapper does not verify ISO membership.</span></p>
+    <div class="param-list"><p class="param-item"><code>currency</code> STRING type. Currency code for the instrument, curve, market data, or pricing output.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty currency identifier, normally a three-letter uppercase ISO code</span></p>
 <p class="param-item"><code>pricingMethod</code> STRING type. Pricing method enum, such as analytical, PDE, or Monte Carlo.<br><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>ANALYTICAL</code>, <code>ANALYTICAL_SMILE_ON</code>, <code>PDE</code>, <code>MONTE_CARLO</code>, <code>BINOMIAL_TREE</code>, <code>MOMENT_MATCHING</code>. Only the exact spellings shown are accepted.</span></p>
 <p class="param-item"><code>incCurrent</code> BOOL type. Whether current cash flows should be included in valuation output.<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p>
 <p class="param-item"><code>cashFlows</code> BOOL type. Whether detailed cash-flow output should be included in pricing results.<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p>
@@ -401,7 +478,11 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+currency = "CNY"
+caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), "", "", "", "CNY_BSM_ANALYTICAL", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createdividendcurverisksettings create and cache dividend-curve risk settings. delta bool, gamma bool, shift double, method int, granularity int, scaling double, threading int, handle string handle_or_json returnjson bool">
@@ -430,7 +511,10 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createDividendCurveRiskSettings(1, 1, 1.0e-4,
+    0, 0, 1.0e-4, 0, "DIV_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpricerisksettings create and cache underlying-price risk settings. delta bool, gamma bool, curvature bool, shift double, curvatureshift double, method int, scaling double, threading int, handle string handle_or_json returnjson bool">
@@ -460,7 +544,10 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createvolrisksettings create and cache volatility risk settings. vega bool, volga bool, shift double, method int, granularity int, scaling double, threading int, handle string handle_or_json returnjson bool">
@@ -489,7 +576,10 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createVolRiskSettings(
+    1, 1, 1.0e-2, 0, 0, 1.0e-2, 0, "FX_VOL_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpricevolrisksettings create and cache cross price-volatility risk settings. vanna bool, priceshift double, volshift double, method int, granularity int, pricescaling double, volscaling double, threading int, handle string handle_or_json returnjson bool">
@@ -519,7 +609,10 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createPriceVolRiskSettings(
+    1, 1.0e-2, 1.0e-2, 0, 0, 1.0e-2, 1.0e-2, 0, "FX_PRICE_VOL_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createthetarisksettings create and cache theta risk settings. theta bool, shift int, scaling double, handle string handle_or_json returnjson bool">
@@ -544,7 +637,9 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createThetaRiskSettings(1, 1, 1.0 / 365.0, "CR_THETA_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createscnsettings create and cache one-dimensional scenario settings. min double, max double, size int, scngentype int, handle string handle_or_json returnjson bool">
@@ -565,12 +660,14 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
     <summary>Parameters</summary>
     <div class="param-list"><p class="param-item"><code>min</code> DOUBLE type. Minimum scenario value.<br><span class="validity-note"><strong>Validity:</strong> Must be finite and strictly less than <code>max</code>; the wrapper does not enforce this relationship.</span></p>
 <p class="param-item"><code>max</code> DOUBLE type. Maximum scenario value.<br><span class="validity-note"><strong>Validity:</strong> Must be finite and strictly greater than <code>min</code>; the wrapper does not enforce this relationship.</span></p>
-<p class="param-item"><code>size</code> INT type. Number of generated scenario points.<br><span class="validity-note"><strong>Validity:</strong> Must be strictly positive; the wrapper generally checks only type. <span class="validity-note"><strong>Observed behavior:</strong> Passing 0 or a negative value does not raise an exception; the wrapper performs no range check (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>size</code> INT type. Number of generated scenario points.<br><span class="validity-note"><strong>Validity:</strong> Must be strictly positive; the wrapper generally checks only type. </span></p>
 <p class="param-item"><code>scnGenType</code> INT type. Scenario generation method selector.<br><span class="validity-note"><strong>Validity:</strong> Defined codes are <code>0</code> and <code>1</code>; the int32 wrapper field does not reject other integers.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createScnSettings(-0.20, 0.20, 11, 1, "FX_PRICE_SCN", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createscnanalysissettings create and cache scenario-analysis settings. scntype string, pricehandle string, volhandle string, threading int, handle string handle_or_json returnjson bool">
@@ -591,17 +688,24 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
     <summary>Parameters</summary>
     <div class="param-list"><p class="param-item"><code>scnType</code> STRING type. Scenario-analysis type.<br><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>NONE</code>, <code>NO_SCN_ANALYSIS</code>, <code>PRICE</code>, <code>PRICE_SCN_ANALYSIS</code>, <code>VOL</code>, <code>VOL_SCN_ANALYSIS</code>, <code>PRICE_VOL</code>, <code>PRICE_VOL_SCN_ANALYSIS</code>, <code>THETA</code>, <code>THETA_SCN_ANALYSIS</code>. Only the exact spellings shown are accepted.</span></p>
 <p class="param-item"><code>priceHandle</code> STRING type. ObjectCache handle for price scenario settings.<br><span class="validity-note"><strong>Validity:</strong> Must be non-empty and name an existing ObjectCache entry of the required protobuf type.</span></p>
-<p class="param-item"><code>volHandle</code> STRING type. ObjectCache handle for volatility curve or surface.<br><span class="validity-note"><strong>Validity:</strong> Must be non-empty and name an existing ObjectCache entry of the required protobuf type. <span class="validity-note"><strong>Observed behavior:</strong> Passing an object handle of a mismatched type does not raise an exception; accepted leniently (verified 2026-10-15 in a fresh container).</span></span></p>
+<p class="param-item"><code>volHandle</code> STRING type. ObjectCache handle for volatility curve or surface.<br><span class="validity-note"><strong>Validity:</strong> Must be non-empty and name an existing ObjectCache entry of the required protobuf type. </span></p>
 <p class="param-item"><code>threading</code> INT type. Threading mode selector used by risk calculations.<br><span class="validity-note"><strong>Validity:</strong> Only <code>1</code> selects multi-threading; every other integer selects single-threading.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+
+priceScn = caplib::createScnSettings(-0.1, 0.1, 5, 0, "DOC_PRICE_SCN", false)
+volScn = caplib::createScnSettings(-0.2, 0.2, 5, 0, "DOC_VOL_SCN", false)
+scnAnalysis = caplib::createScnAnalysisSettings(
+    "PRICE_VOL_SCN_ANALYSIS", priceScn, volScn, 1, "FX_SCN_ANALYSIS", false)
+print(scnAnalysis)</code></pre></div>
 </article>
 </section>
 
 <section class="api-group"><h2>Additional shared analytics</h2>
-<article class="api-card" data-search="createflatdividendcurve creates a continuously compounded flat dividend-yield curve whose single rate applies across the full term range. referencedate date dividend double curvename string handle string returnjson bool">
+<article class="api-card" data-search="createflatdividendcurve creates a continuously compounded flat dividend-yield curve whose single rate applies across the full term range. date dividend double curvename string handle string returnjson bool">
   <div class="api-card-head">
     <div><a id="createflatdividendcurve"></a><h3><code>createFlatDividendCurve</code></h3>
       <h4 class="api-subheading">Syntax</h4>
@@ -619,9 +723,14 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br/><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createFlatDividendCurve(
+    asOfDate, 0.01, "AN_FLAT_DIVIDEND_CURVE", "AN_FLAT_DIVIDEND_CURVE", false)</code></pre></div>
 </article>
-<article class="api-card" data-search="createflatvolcurve creates a flat one-dimensional volatility curve with identical 1-day and 100-year pillar values. referencedate date volatility double underlying string handle string returnjson bool">
+<article class="api-card" data-search="createflatvolcurve creates a flat one-dimensional volatility curve with identical 1-day and 100-year pillar values. date volatility double underlying string handle string returnjson bool">
   <div class="api-card-head">
     <div><a id="createflatvolcurve"></a><h3><code>createFlatVolCurve</code></h3>
       <h4 class="api-subheading">Syntax</h4>
@@ -639,13 +748,17 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br/><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createFlatVolCurve(asOfDate, 0.20, "AN_UNDERLYING", "AN_FLAT_VOL_CURVE", false)</code></pre></div>
 </article>
-<article class="api-card" data-search="createvolatilitysmile creates a volatility smile from aligned strikes and volatilities using the selected smile model, extrapolation method, bounds, and calibration parameters. volsmiletype string referencedate date strikes double[] vols double[] smilemethod string extrapmethod string term double modelparams double[] auxiliaryparams double[] lower double upper double handle string returnjson bool">
+<article class="api-card" data-search="createvolatilitysmile creates a volatility smile from aligned strikes and volatilities using the selected smile model, extrapolation method, bounds, and calibration parameters. volsmiletype string date strikes double[] vols double[] smilemethod string extrapmethod string term double modelparams double[] auxiliaryparams double[] lower double upper double handle string returnjson bool">
   <div class="api-card-head">
     <div><a id="createvolatilitysmile"></a><h3><code>createVolatilitySmile</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::createVolatilitySmile(volSmileType, asOfDate, strikes DOUBLE vector, vols DOUBLE vector, smileMethod, extrapMethod, term, modelParams DOUBLE vector, auxiliaryParams DOUBLE vector, lower, upper, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createVolatilitySmile(volSmileType, asOfDate, strikes, vols, smileMethod, extrapMethod, term, modelParams, auxiliaryParams, lower, upper, handle[, returnJson])</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Creates a volatility smile from aligned strikes and volatilities using the selected smile model, extrapolation method, bounds, and calibration parameters. It validates and converts the fields into a <code>VolatilitySmile</code> protobuf and stores it in ObjectCache for later analytics calls.</p>
     </div>
@@ -658,7 +771,7 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>strikes</code> DOUBLE vector type. Numeric vector used by the operation.<br><span class="validity-note"><strong>Validity:</strong> All values must be finite and the vector must match its companion shape.</span></p>
 <p class="param-item"><code>vols</code> DOUBLE vector type. Volatility quote matrix aligned with terms and strikes.<br/><span class="validity-note"><strong>Validity:</strong> Must have the documented element type and shape; numeric values must be non-negative and finite; length/dimensions must match the companion argument. Unless stated otherwise, the wrapper does not require a non-empty collection.</span></p>
 <p class="param-item"><code>smileMethod</code> STRING type. Smile interpolation or construction method.<br/><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>SVI</code>, <code>SVI_SMILE_METHOD</code>, <code>SABR</code>, <code>SABR_SMILE_METHOD</code>, <code>LINEAR</code>, <code>LINEAR_SMILE_METHOD</code>, <code>CUBIC_SPLINE</code>, <code>CUBIC_SPLINE_SMILE_METHOD</code>. Only the exact spellings shown are accepted.</span></p>
-<p class="param-item"><code>extrapMethod</code> STRING type. Extrapolation method used outside curve pillar range.<br/><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+<p class="param-item"><code>extrapMethod</code> STRING type. Extrapolation method used outside curve pillar range.<br/><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>.</span></p>
 <p class="param-item"><code>term</code> DOUBLE type. Year-fraction term assigned to the smile.<br><span class="validity-note"><strong>Validity:</strong> Must be strictly positive and finite for a business-valid smile; the wrapper checks only DOUBLE type.</span></p>
 <p class="param-item"><code>modelParams</code> DOUBLE vector type. Numeric vector used by the operation.<br><span class="validity-note"><strong>Validity:</strong> All values must be finite and the vector must match its companion shape.</span></p>
 <p class="param-item"><code>auxiliaryParams</code> DOUBLE vector type. Numeric vector used by the operation.<br><span class="validity-note"><strong>Validity:</strong> All values must be finite and the vector must match its companion shape.</span></p>
@@ -667,9 +780,17 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br/><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+emptyDoubles = array(DOUBLE, 0)
+caplib::createVolatilitySmile(
+    "STRIKE_VOL_SMILE", asOfDate, [90.0, 100.0, 110.0], [0.22, 0.20, 0.21],
+    "LINEAR_SMILE_METHOD", "FLAT_EXTRAP", 1.0 / 365.0,
+    emptyDoubles, emptyDoubles, 90.0, 110.0, "AN_VOL_SMILE_1D", false)</code></pre></div>
 </article>
-<article class="api-card" data-search="createflatvolatilitysurface creates a volatility surface that returns one constant volatility across all expiries and strikes for the named underlying. referencedate date volatility double underlying string handle string returnjson bool">
+<article class="api-card" data-search="createflatvolatilitysurface creates a volatility surface that returns one constant volatility across all expiries and strikes for the named underlying. date volatility double underlying string handle string returnjson bool">
   <div class="api-card-head">
     <div><a id="createflatvolatilitysurface"></a><h3><code>createFlatVolatilitySurface</code></h3>
       <h4 class="api-subheading">Syntax</h4>
@@ -687,7 +808,12 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br/><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createFlatVolatilitySurface(
+    asOfDate, 0.20, "AN_UNDERLYING", "AN_FLAT_VOL_SURFACE", true)</code></pre></div>
 </article>
 <article class="api-card" data-search="createproxyoptionquotematrix creates an option quote matrix for one underlying by rescaling a cached reference volatility surface from its reference spot to the target spot. underlyingname string refvolsurfacehandle string refunderlyingprice double underlyingprice double handle string returnjson bool">
   <div class="api-card-head">
@@ -708,7 +834,11 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br/><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+flatVolSurface = caplib::createFlatVolatilitySurface(2021.03.30, 0.20, "AN_UNDERLYING", "AN_FVS", false)
+caplib::createProxyOptionQuoteMatrix(
+    "AN_UNDERLYING", flatVolSurface, 100.0, 101.0, "AN_PROXY_OPTION_QUOTES", true)</code></pre></div>
 </article>
 <article class="api-card" data-search="createmodelfreepricingsettings creates analytical pricing settings with built-in black-scholes-merton, pde-grid, and sobol monte carlo defaults, without separate settings handles. currency string inccurrent int cashflows int handle string returnjson bool">
   <div class="api-card-head">
@@ -722,19 +852,22 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
   <h4 class="api-subheading">Return value</h4>
   <p class="return-description">Created <code>PricingSettings</code> object on success. CAPLIB returns its ObjectCache handle; with <code>returnJson=true</code>, it returns <code>[handle, protobufJson]</code>. </p>
   <details open><summary>Parameters</summary>
-    <div class="param-list"><p class="param-item"><code>currency</code> STRING type. Currency code for the instrument, curve, market data, or pricing output.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty currency identifier, normally a three-letter uppercase ISO code; the wrapper does not verify ISO membership.</span></p>
+    <div class="param-list"><p class="param-item"><code>currency</code> STRING type. Currency code for the instrument, curve, market data, or pricing output.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty currency identifier, normally a three-letter uppercase ISO code</span></p>
 <p class="param-item"><code>incCurrent</code> INT type. Integer flag controlling inclusion of current-date cash flows.<br><span class="validity-note"><strong>Validity:</strong> Must be INT: <code>0</code> is false and every nonzero value is true.</span></p>
 <p class="param-item"><code>cashFlows</code> INT type. Integer flag controlling detailed cash-flow output.<br><span class="validity-note"><strong>Validity:</strong> Must be INT: <code>0</code> is false and every nonzero value is true.</span></p>
 <p class="param-item"><code>handle</code> STRING type. ObjectCache key assigned to the created object and returned by the function.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-empty ObjectCache key.</span></p>
 <p class="param-item"><code>returnJson</code> BOOL type. Optional. If omitted or false, returns only the ObjectCache handle; if true, returns [handle, protobufJson].<br/><span class="validity-note"><strong>Validity:</strong> Must be a BOOL scalar; false and true are the only logical values.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+caplib::createModelFreePricingSettings(
+    "CNY", 1, 0, "AN_MODEL_FREE_PRICING_SETTINGS", false)</code></pre></div>
 </article>
 <article class="api-card" data-search="getvolatility calculates volatility for every requested expiry-date and strike combination from a cached volatilitysurface. volsurfacehandle string termdates date[] strikes double[]">
   <div class="api-card-head">
     <div><a id="getvolatility"></a><h3><code>getVolatility</code></h3>
       <h4 class="api-subheading">Syntax</h4>
-      <p class="full-signature"><code>caplib::getVolatility(volSurfaceHandle, termDates DATE vector, strikes DOUBLE vector)</code></p>
+      <p class="full-signature"><code>caplib::getVolatility(volSurfaceHandle, termDates, strikes)</code></p>
       <h4 class="api-subheading">Details</h4>
       <p class="api-description">Calculates volatility for every requested expiry-date and strike combination from a cached VolatilitySurface and preserves the service matrix.</p>
     </div>
@@ -746,9 +879,14 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>termDates</code> DATE vector type. Term dates aligned one-for-one with volSmileHandles.<br/><span class="validity-note"><strong>Validity:</strong> Must be a DATE/INT date vector without nulls; length must match its companion argument. When it represents a schedule or term series it should normally be strictly increasing; the wrapper does not enforce sorting or chronology.</span></p>
 <p class="param-item"><code>strikes</code> DOUBLE vector type. Numeric vector used by the operation.<br><span class="validity-note"><strong>Validity:</strong> All values must be finite and the vector must match its companion shape.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+flatVolSurface = caplib::createFlatVolatilitySurface(
+    asOfDate, 0.20, "AN_UNDERLYING", "AN_FLAT_VOL_SURFACE", false)
+caplib::getVolatility(flatVolSurface, [2023.03.09], [100.0])</code></pre></div>
 </article>
-<article class="api-card" data-search="impliedvolcalculator solves for the volatility that reproduces the supplied option price under the selected payoff, exercise style, curves, and pricing settings. calculationdate date underlyingprice double discountcurvehandle string assetcurvehandle string pricingsettingshandle string optionprice double payofftype string exercisetype string expirydate date strike double">
+<article class="api-card" data-search="impliedvolcalculator solves for the volatility that reproduces the supplied option price under the selected payoff, exercise style, curves, and pricing settings. date underlyingprice double discountcurvehandle string assetcurvehandle string pricingsettingshandle string optionprice double payofftype string exercisetype string expirydate date strike double">
   <div class="api-card-head">
     <div><a id="impliedvolcalculator"></a><h3><code>impliedVolCalculator</code></h3>
       <h4 class="api-subheading">Syntax</h4>
@@ -767,11 +905,24 @@ json = caplib::getObjectCacheJson(&quot;PricingSettings&quot;, settings);</code>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING type. ObjectCache handle for pricing settings.<br/><span class="validity-note"><strong>Validity:</strong> Must be non-empty and name an existing ObjectCache entry of the required protobuf type.</span></p>
 <p class="param-item"><code>optionPrice</code> DOUBLE type. Numeric value used by the operation.<br><span class="validity-note"><strong>Validity:</strong> Must be finite; business positivity and cross-argument constraints still apply.</span></p>
 <p class="param-item"><code>payoffType</code> STRING type. Payoff type label, such as CALL or PUT.<br/><span class="validity-note"><strong>Validity:</strong> Accepted values: <code>CALL</code>, <code>call</code>, <code>PUT</code>, <code>put</code>. Only the exact spellings shown are accepted.</span></p>
-<p class="param-item"><code>exerciseType</code> STRING type. Exercise style of the option, such as European or American.<br/><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>EUROPEAN</code>, <code>AMERICAN</code>, <code>BERMUDAN</code>. These are canonical spellings; use them exactly for portability. Labels containing <code>INVALID</code> are parser-recognized sentinels and normally are not business-valid.</span></p>
+<p class="param-item"><code>exerciseType</code> STRING type. Exercise style of the option, such as European or American.<br/><span class="validity-note"><strong>Validity:</strong> Value must be one of these complete protobuf labels: <code>EUROPEAN</code>, <code>AMERICAN</code>, <code>BERMUDAN</code>.</span></p>
 <p class="param-item"><code>expiryDate</code> DATE type. Date used by the calculation.<br/><span class="validity-note"><strong>Validity:</strong> Must be a non-null DolphinDB DATE scalar. It must not precede a related start, issue, or reference date; the wrapper does not enforce this relationship.</span></p>
 <p class="param-item"><code>strike</code> DOUBLE type. Option strike level.<br/><span class="validity-note"><strong>Validity:</strong> Rate strikes must be finite and may be negative, zero, or positive; the wrapper checks only type/shape.</span></p></div>
   </details>
-<div class="api-example"><h4>Example</h4><p>See the <a href="index.html#example">complete executable example</a> on the documentation home page.</p></div>
+<div class="api-example"><h4>Example</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+flatIrCurve = caplib::createFlatIrYieldCurve(asOfDate, "CNY", 0.02, "AN_FLAT_IR_CURVE", false)
+flatDividendCurve = caplib::createFlatDividendCurve(
+    asOfDate, 0.01, "AN_FLAT_DIV_CURVE", "AN_FLAT_DIV_CURVE", false)
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", "", 0, [0.0], "AN_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    "CNY", "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "",
+    "AN_PRICING_SETTINGS", false)
+caplib::impliedVolCalculator(
+    asOfDate, 100.0, flatIrCurve, flatDividendCurve, pricingSettings,
+    5.0, "CALL", "EUROPEAN", 2022.09.09, 100.0)</code></pre></div>
 </article>
 </section>
 <script>

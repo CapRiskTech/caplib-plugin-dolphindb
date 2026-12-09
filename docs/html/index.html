@@ -35,7 +35,7 @@
       <header id="overview" class="page-header">
         <p class="kicker">DolphinDB Caplib plugin</p>
         <h1>DolphinDB Caplib Plugin User Guide</h1>
-        <p class="lede">Curve construction, instrument pricing, and risk analysis for fixed income, interest rates, FX, equity, commodities, and credit.</p>
+        <p class="lede">Curve construction, instrument pricing, and risk analysis for fixed income, interest rates, FX, equity, commodities, precious metals, and credit.</p>
       </header>
 
       <section class="panel">
@@ -89,7 +89,7 @@ loadPlugin("caplib")</code></pre>
           <article class="workflow-card"><h3>3. Price consistently</h3><p>Pricing calls take instrument, pricing date, market data, pricing settings, risk settings, scenario settings, and mode.</p></article>
           <article class="workflow-card"><h3>4. Inspect JSON</h3><p>Optional `returnJson=true` returns `[handle, protobufJson]`; omission or `false` returns the handle only.</p></article>
         </div>
-        <p>Square brackets in a signature indicate optional parameters. `asOfDate` is the unified name (in backticked signatures) for the anchor / valuation date; the legacy spellings `referenceDate`, `pricingDate` and `calculationDate` are all folded into `asOfDate`.</p>
+        <p><strong>ObjectCache:</strong> Caplib stores curves, templates, market data, instruments, settings, and other protobuf objects under STRING handles in the DolphinDB Server process. It is not a database table and is not persistent; recreate the objects after a server or plugin restart. Create/build functions write objects, and downstream functions retrieve them by handle and protobuf type; a missing key or a type mismatch raises an exception.</p><p><code>asOfDate</code> DATE scalar. Base or valuation date; see each API parameter description for its precise meaning.</p>
       </section>
 
       <section id="data-conversion" class="panel">
@@ -116,7 +116,7 @@ curve = caplib::createIrYieldCurve(
     "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
     "CONTINUOUS_COMPOUNDING", "CNY", "CNY_DISC", "CNY_DISC", false)
 
-zeroRate = caplib::getZeroRate(curve, 2026.07.02)
+zeroRate = caplib::getZeroRate(curve, [2026.07.02])
 print(zeroRate)</code></pre>
       </section>
 
@@ -138,7 +138,7 @@ print(zeroRate)</code></pre>
         <h3>Docker and source build</h3>
         <p>See the <a href="https://github.com/CapRiskTech/caplib-plugin-dolphindb/blob/main/docker/README.md">Docker deployment guide</a>. Source build dependencies and commands are provided with the source repository.</p>
         <h3>License</h3>
-        <p>Place `dqlibc.lic` in `~/.dqlib/dqlibc.lic`, `/etc/dqlib/dqlibc.lic`, or beside `libdqlibc.so`. Request a license from <a href="https://caprisktech.com">caprisktech.com</a>.</p>
+        <p>Place `dqlibc.lic` in `~/.dqlib/dqlibc.lic`, `/etc/dqlib/dqlibc.lic`, or beside `libdqlibc.so`. Request a license from <a href="https://www.caprisktech.com">caprisktech.com</a>.</p>
         <h3>FAQ</h3>
         <p>`Invalid plugin file` normally means a source template or mismatched version was deployed. `GLIBCXX_* not found` indicates an incompatible C++ runtime. `LICENSE_FILE_NOT_FOUND` means the license is outside the search path.</p>
         <h3>Abbreviations</h3>

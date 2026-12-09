@@ -198,9 +198,9 @@ caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, 
 @testing:case="createEqOptionQuoteMatrix rejects payoffTypes row count mismatch", exception=1
 caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, quoteTermDates, quotePayoffTypes[0:3], quotePrices, quoteStrikes, underlying, "f_eqoq", false)
 
-// 用例目的：三个矩阵均为 3 行且形状一致，仅 termDates 保留 4 个期限，隔离 optionPrices 与 termDates 的行数关联校验（预期：抛异常）
-@testing:case="createEqOptionQuoteMatrix rejects optionPrices row count mismatch with termDates", exception=1
-caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, quoteTermDates, quotePayoffTypes[0:3], quotePrices[0:3], quoteStrikes[0:3], underlying, "f_eqoq", false)
+// 用例目的：仅将 optionPrices 截为 3 行，payoffTypes 和 optionStrikes 保持 4 行合法形状，隔离 optionPrices 的行数关联校验（预期：抛异常）
+@testing:case="createEqOptionQuoteMatrix rejects isolated optionPrices row count mismatch", exception=1
+caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, quoteTermDates, quotePayoffTypes, quotePrices[0:3], quoteStrikes, underlying, "f_eqoq_prices_only", false)
 
 // 用例目的：optionStrikes 行数少于 termDates 数（3 行 vs 4 个期限），验证行数关联校验（预期：抛异常）
 @testing:case="createEqOptionQuoteMatrix rejects optionStrikes row count mismatch", exception=1

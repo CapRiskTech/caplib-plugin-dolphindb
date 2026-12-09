@@ -85,10 +85,9 @@ caplib::createIrMktDataSet(irAsOfDate, irCurve, [string(), string(), string()], 
 @testing:case="createIrMktDataSet optional returnJson null uses default"
 result = caplib::createIrMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], [irCurve], "TF_IRMKT", bool())
 assert 1, typestr(result) != "VOID"
-// 用例目的：forwardCurveHandles 向量内含 IborIndex 而非曲线 —— 3.00.5.2 实测不抛异常，记录当前宽松行为
-@testing:case="createIrMktDataSet accepts wrong object type for forwardCurveHandles (no type validation)"
-mktFwd = caplib::createIrMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], [iborIndex[0]], "TF_IRMKT_WRONG_FWD_TYPE", false)
-assert 1, mktFwd == "TF_IRMKT_WRONG_FWD_TYPE"
+// 用例目的：forwardCurveHandles 向量内含 IborIndex 而非曲线，ObjectCache 类型不匹配应抛异常
+@testing:case="createIrMktDataSet rejects wrong object type for forwardCurveHandles", exception=1
+caplib::createIrMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], [iborIndex[0]], "TF_IRMKT_WRONG_FWD_TYPE", false)
 
 // ----------------------------------------------------------------------------
 // 用例目的：两个成对数组参数长度不一致（forwardCurveHandles 多一个元素），验证参数间关系校验（预期：抛异常）
@@ -99,10 +98,9 @@ caplib::createIrMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], [irCurve, "EXTRA
 // Review gap-fill-2: 句柄不存在/类型不匹配 + returnJson 类型 + 日期场景
 // ----------------------------------------------------------------------------
 
-// 用例目的：discountCurveHandle 传入 IborIndex 而非曲线 —— 3.00.5.2 实测不抛异常，记录当前宽松行为
-@testing:case="createIrMktDataSet accepts wrong object type for discountCurveHandle (no type validation)"
-mktDC = caplib::createIrMktDataSet(irAsOfDate, iborIndex[0], [iborIndex[0]], [irCurve], "TF_IRMKT_WRONG_DC_TYPE", false)
-assert 1, mktDC == "TF_IRMKT_WRONG_DC_TYPE"
+// 用例目的：discountCurveHandle 传入 IborIndex 而非曲线，ObjectCache 类型不匹配应抛异常
+@testing:case="createIrMktDataSet rejects wrong object type for discountCurveHandle", exception=1
+caplib::createIrMktDataSet(irAsOfDate, iborIndex[0], [iborIndex[0]], [irCurve], "TF_IRMKT_WRONG_DC_TYPE", false)
 
 // 用例目的：句柄参数 forwardCurveHandles 向量内传入不存在的句柄，验证句柄存在性校验（预期：抛异常）
 @testing:case="createIrMktDataSet rejects nonexistent handle in forwardCurveHandles", exception=1

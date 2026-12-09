@@ -10,26 +10,20 @@
 <body>
   <nav class="top-nav"><a class="brand" href="index.html">CAPLIB</a><span class="top-label">用户指南与 API 参考</span><span class="lang-switch"><a href="../commodity.html">English</a><span class="lang-active">中文</span></span></nav>
   <div class="shell">
-    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child active" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child active" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="../market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
+    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child active" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child active" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
     <main class="content">
       <header class="page-header">
         <p class="kicker">DolphinDB caplib 插件</p>
         <h1>商品</h1>
         <p class="lede">商品与贵金属市场数据、报价矩阵、波动率曲面和定价。</p>
       </header>
-      <section id="user-guide" class="panel"><h2>用户指南</h2><p>商品与贵金属市场数据、报价矩阵、波动率曲面和定价。本页包含 25 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin(&quot;caplib&quot;)
+      <section id="user-guide" class="panel"><h2>用户指南</h2><p>商品与贵金属市场数据、报价矩阵、波动率曲面和定价。本页包含 25 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
 
-cmQuoteMatrix = caplib::createCmOptionQuoteMatrix(
-    &quot;EUROPEAN&quot;, &quot;FUTURE_UNDERLYING_TYPE&quot;, 2025.01.02,
-    [2025.07.02, 2026.01.02], [[&quot;CALL&quot;, &quot;PUT&quot;], [&quot;CALL&quot;, &quot;PUT&quot;]],
-    [[100.0, 100.0], [105.0, 105.0]], [[7.1, 6.8], [8.4, 8.0]],
-    &quot;AU&quot;, &quot;CM_QUOTES&quot;, true);
-
-pricingResult = caplib::priceCmEuropeanOption(
-    &quot;CM_EUROPEAN&quot;, 2025.01.02, &quot;CM_MKT&quot;, &quot;CM_ANALYTICAL&quot;, &quot;CM_RISK&quot;, &quot;&quot;, &quot;&quot;, true);</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
+cmRisk = caplib::createCmRiskSettings(1, 1, 1, 1, "DOC_CM_RISK", false)
+print(cmRisk)</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
 <section class="api-group"><h2>商品与贵金属分析</h2>
 
-<article class="api-card" data-search="buildcmvolatilitysurface build and cache a commodity volatility surface. referencedate date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprices double[], discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildcmvolatilitysurface build and cache a commodity volatility surface. date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprices double[], discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildcmvolatilitysurface"></a>
@@ -56,10 +50,46 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and curves
+asOfDate = 2020.02.21
+underlying = "CU.SHFE"
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// Option quote matrix: two tenors, nine strikes per tenor
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+
+// Surface definition and build settings
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+
+// One underlying forward price per quote tenor
+underlyingPrices = [66460.0, 66380.0]
+result = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    underlyingPrices, irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", true)
+print(result)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildpmyieldcurve build and cache a precious-metal yield curve. referencedate date, parcurvehandle string, discountcurvehandle string, pmtemplatehandle string, spotprice double, calcjacobian bool, daycount string, interpmethod string, extrapmethod string, curvetype string, curvename string, shift double, method string, mode string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildpmyieldcurve build and cache a precious-metal yield curve. date, parcurvehandle string, discountcurvehandle string, pmtemplatehandle string, spotprice double, calcjacobian bool, daycount string, interpmethod string, extrapmethod string, curvetype string, curvename string, shift double, method string, mode string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildpmyieldcurve"></a>
@@ -92,10 +122,37 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2019.09.04
+
+// Business calendar and PM cash template
+caplib::createCalendar("CAL_GBLO", [44623])
+pmCashTemplate = caplib::createPmCashTemplate("XAUUSD", 2, "FOLLOWING", ["CAL_GBLO"], "ACT_360", false)
+
+// USD deposit discount curve
+discountCurve = caplib::createIrYieldCurve(asOfDate,
+    [2019.09.09, 2019.11.06, 2020.06.08, 2021.03.08, 2023.09.06, 2026.09.07, 2034.09.06, 2049.09.06],
+    [0.021594, 0.019103, 0.015248, 0.012617, 0.010018, 0.011028, 0.013473, 0.015525],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO_CURVE", false)
+
+// PM par rate curve with pillar swap rates
+parCurve = caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD",
+    table(
+        ["XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD","XAUUSD"] as instrument_name,
+        ["PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP","PM_SWAP"] as instrument_type,
+        ["1W","2W","1M","2M","3M","6M","9M","12M","2Y"] as instrument_term,
+        [0.025, 0.025, 0.0248, 0.02, 0.0235, 0.0223, 0.0203, 0.0192, 0.0152] as instrument_rate),
+    "PM_PAR_CURVE", false)
+
+result = caplib::buildPmYieldCurve(asOfDate, parCurve, discountCurve, pmCashTemplate, 1544.06, 0,
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "ZERO_RATE", "XAU_XAUUSD", 1.0e-4,
+    "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", "PM_YIELD_CURVE", true)
+print(result)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildpmvolatilitysurface build and cache a precious-metal volatility surface. referencedate date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprice double, discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, marketconventionshandle string, spottemplatehandle string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildpmvolatilitysurface build and cache a precious-metal volatility surface. date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprice double, discountcurvehandle string, fwdcurvehandle string, buildsettingshandle string, marketconventionshandle string, spottemplatehandle string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildpmvolatilitysurface"></a>
@@ -124,7 +181,48 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2019.09.04
+underlying = "XAUUSD"
+spotPrice = 1544.06
+
+// Calendar, cash template, USD deposit curve and PM par curve
+caplib::createCalendar("CAL_CFETS")
+caplib::createPmCashTemplate(underlying, 2, "FOLLOWING", ["CAL_CFETS"], "ACT_360", false)
+depoCurve = caplib::createIrYieldCurve(asOfDate, [2019.09.09, 2020.09.08, 2021.09.07],
+    [0.021594, 0.014216, 0.012617], "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "PM_DEPO_CURVE", false)
+caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD",
+    table(["XAUUSD","XAUUSD","XAUUSD"] as instrument_name,
+          ["PM_SWAP","PM_SWAP","PM_SWAP"] as instrument_type,
+          ["1M","6M","12M"] as instrument_term,
+          [0.0248, 0.0223, 0.0192] as instrument_rate), "PM_PAR_CURVE", false)
+fwdCurve = caplib::buildPmYieldCurve(asOfDate, "PM_PAR_CURVE", "PM_DEPO_CURVE", underlying, spotPrice, 0,
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "ZERO_RATE", "XAU_XAUUSD", 0.0001,
+    "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", "PM_FWD_CURVE", false)
+
+// PM option quote matrix, market conventions, surface definition and build settings
+caplib::createPmOptionQuoteMatrix(underlying, asOfDate, ["1M", "6M", "1Y"],
+    [["ATM_STRADDLE", "RISK_REVERSAL", "BUTTERFLY", "RISK_REVERSAL", "BUTTERFLY"],
+     ["ATM_STRADDLE", "RISK_REVERSAL", "BUTTERFLY", "RISK_REVERSAL", "BUTTERFLY"],
+     ["ATM_STRADDLE", "RISK_REVERSAL", "BUTTERFLY", "RISK_REVERSAL", "BUTTERFLY"]],
+    [[0, 0.25, 0.25, 0.10, 0.10],
+     [0, 0.25, 0.25, 0.10, 0.10],
+     [0, 0.25, 0.25, 0.10, 0.10]],
+    [[0.15340, 0.03623, 0.00578, 0.06738, 0.01753],
+     [0.15153, 0.04255, 0.00808, 0.08120, 0.02148],
+     [0.15383, 0.04725, 0.01070, 0.09253, 0.02838]], "PM_QUOTE_MATRIX", false)
+caplib::createPmMktConventions("ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "PIPS_SPOT_DELTA", "RR_CALL_PUT", "BUTTERFLY_QUOTE", underlying, "PM_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD", "FLAT_EXTRAP",
+    "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY", "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -0.0001, 0.0001, "PM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "PM_VOL_BUILD", false)
+
+result = caplib::buildPmVolatilitySurface(asOfDate, underlying, volDef, "PM_QUOTE_MATRIX", spotPrice,
+    "PM_DEPO_CURVE", fwdCurve, volBuildSettings, "PM_MKT_CONV", underlying, "PM_VOL_SURF", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcmmktdataset create and cache a commodity market-data set. asofdate date, underlying string, underlyingprice double, discountcurve string, dividendcurve string, volsurface string, quantodiscountcurve string, quantofxvolcurve string, quantocorrelation double, handle string handle_or_json returnjson bool">
@@ -155,7 +253,49 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// Build the volatility surface from a compact option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Explicit zero-rate quanto curves, even with zero correlation
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+
+result = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcmrisksettings create and cache commodity 风险设置。irdelta bool, pricedelta bool, volvega bool, theta bool, handle string handle_or_json returnjson bool">
@@ -181,7 +321,9 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmeuropeanoption price a commodity european option. cmpricing7(europeanoption) pricing_result returnjson bool">
@@ -209,7 +351,61 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// European call on the copper future
+europeanOption = caplib::createEuropeanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    1000000.0, currency, "FUTURE", currency, underlying, "CM_EUROPEAN", false)
+result = caplib::priceCmEuropeanOption(europeanOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmamericanoption price a commodity american option. cmpricing7(americanoption) pricing_result returnjson bool">
@@ -237,7 +433,61 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// American call on the copper future
+americanOption = caplib::createAmericanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_AMERICAN", false)
+result = caplib::priceCmAmericanOption(americanOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmasianoption price a commodity asian option. cmpricing7(asianoption) pricing_result returnjson bool">
@@ -265,7 +515,66 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Daily average observation schedule and arithmetic average Asian call
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+asianOption = caplib::createAsianOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE", 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_ASIAN", obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmAsianOption(asianOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdigitaloption price a commodity 数字期权. cmpricing7(digitaloption) pricing_result returnjson bool">
@@ -293,7 +602,61 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Cash-or-nothing digital call paying 1.0 per notional
+digitalOption = caplib::createDigitalOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    0.0, 1.0, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DIGITAL", false)
+result = caplib::priceCmDigitalOption(digitalOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmonetouchoption price a commodity 单触碰期权. cmpricing7(onetouchoption) pricing_result returnjson bool">
@@ -321,7 +684,62 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Up-and-in one-touch option with continuous observation
+oneTouchOption = caplib::createOneTouchOption(2020.08.19, 2020.08.20, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY", 1.0, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_ONE_TOUCH", false)
+result = caplib::priceCmOneTouchOption(oneTouchOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdoubletouchoption price a commodity 双触碰期权. cmpricing7(doubletouchoption) pricing_result returnjson bool">
@@ -349,7 +767,63 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Double-touch option with a lower down-in and an upper up-in barrier
+doubleTouchOption = caplib::createDoubleTouchOption(2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY", 1.0, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_DOUBLE_TOUCH", false)
+result = caplib::priceCmDoubleTouchOption(doubleTouchOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmsinglebarrieroption price a commodity 单障碍期权. cmpricing7(singlebarrieroption) pricing_result returnjson bool">
@@ -377,7 +851,62 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Up-and-in single barrier call
+singleBarrierOption = caplib::createSingleBarrierOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "UP_IN", underlyingPrice * 1.05, "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_SINGLE_BARRIER", false)
+result = caplib::priceCmSingleBarrierOption(singleBarrierOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdoublebarrieroption price a commodity 双障碍期权. cmpricing7(doublebarrieroption) pricing_result returnjson bool">
@@ -405,7 +934,63 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Knock-in double barrier call with lower and upper barriers
+doubleBarrierOption = caplib::createDoubleBarrierOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DOUBLE_BARRIER", false)
+result = caplib::priceCmDoubleBarrierOption(doubleBarrierOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmsinglesharkfinoption price a commodity single shark-fin option. cmpricing7(singlesharkfinoption) pricing_result returnjson bool">
@@ -433,7 +1018,69 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM PDE pricing settings and CM risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and up-and-out single shark fin call
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+singleSharkFinOption = caplib::createSingleSharkFinOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20, 1.0,
+    "RELATIVE_PERFORM_TYPE", "UP_OUT", underlyingPrice * 1.05, "DISCRETE_OBSERVATION_TYPE",
+    "PAY_AT_MATURITY", 0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying,
+    "CM_SINGLE_SHARK_FIN", obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmSingleSharkFinOption(singleSharkFinOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmdoublesharkfinoption price a commodity double shark-fin option. cmpricing7(doublesharkfinoption) pricing_result returnjson bool">
@@ -461,7 +1108,71 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM PDE pricing settings and CM risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and double shark fin note
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+doubleSharkFinOption = caplib::createDoubleSharkFinOption(underlyingPrice, underlyingPrice,
+    2020.08.19, 2020.08.20, 1.0, 1.0, "ABSOLUTE_PERFORM_TYPE",
+    underlyingPrice * 0.95, underlyingPrice * 1.05, "DISCRETE_OBSERVATION_TYPE",
+    "PAY_AT_MATURITY", 0.0, 0.0, 0.0, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_DOUBLE_SHARK_FIN",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmDoubleSharkFinOption(doubleSharkFinOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmpingpongoption price a commodity 乒乓期权. cmpricing7(pingpongoption) pricing_result returnjson bool">
@@ -489,7 +1200,68 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and ping-pong option
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+pingPongOption = caplib::createPingPongOption(2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY", 0.015, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_PING_PONG",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmPingPongOption(pingPongOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmairbagoption price a commodity 安全气囊期权. cmpricing7(airbagoption) pricing_result returnjson bool">
@@ -517,7 +1289,70 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM PDE pricing settings and CM risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Discrete observation schedule and airbag option
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+airbagOption = caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.20,
+    underlyingPrice, underlyingPrice * 1.05, 1.0, 1.0, underlyingPrice,
+    "DOWN_IN", underlyingPrice * 0.8, "DISCRETE_OBSERVATION_TYPE",
+    1000000.0, currency, "FUTURE", currency, underlying, "CM_AIRBAG",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmAirbagOption(airbagOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmrangeaccrualoption price a commodity 区间累计期权. cmpricing7(rangeaccrualoption) pricing_result returnjson bool">
@@ -545,7 +1380,66 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM analytical pricing settings and CM risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "CM_BSM_ANALYTICAL", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Daily observation schedule and range accrual option
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+rangeAccrualOption = caplib::createRangeAccrualOption(2020.08.19, 2020.08.20, 0.0, 0.01,
+    underlyingPrice * 0.95, underlyingPrice * 1.05, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_RANGE_ACCRUAL",
+    obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmRangeAccrualOption(rangeAccrualOption, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmphoenixautocallablenote price a commodity phoenix autocallable note. cmpricing7(phoenixautocallablenote) pricing_result returnjson bool">
@@ -573,7 +1467,71 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Coupon and daily observation schedules for the phoenix auto-callable note
+couponDates = [2020.03.23, 2020.04.22, 2020.05.22, 2020.06.22, 2020.07.23, 2020.08.22]
+couponValues = take(0.0, size(couponDates))
+couponWeights = take(1.0, size(couponDates))
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+phoenixNote = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.12, "ACT_365_FIXED",
+    2020.02.22, couponDates, "UP_OUT", underlyingPrice * 1.1, "DOWN_IN", underlyingPrice * 0.9,
+    "SELL", "PUT", underlyingPrice * 0.85, 2020.08.19, 2020.08.20, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_PHOENIX",
+    couponDates, couponValues, couponWeights, obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmPhoenixAutoCallableNote(phoenixNote, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecmsnowballautocallablenote price a commodity snowball autocallable note. cmpricing7(snowballautocallablenote) pricing_result returnjson bool">
@@ -601,7 +1559,71 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying, discount and forward curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "CU.SHFE"
+underlyingPrice = 66380.00
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "CM_IR_CURVE", false)
+fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0], asOfDate,
+    "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CM_FLAT_FWD", "CM_FWD_CURVE", false)
+
+// BSM Monte Carlo pricing settings and CM risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "CM_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "CM_BSM_MC", false)
+riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
+
+// Build the volatility surface from a compact two-tenor option quote matrix
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+optionQuotes = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, underlying, "CM_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "CM_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", false)
+volSurface = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [66460.0, 66380.0], irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", false)
+
+// Zero-rate quanto curves and the CM market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "QUANTO_FX_VOL", false)
+mktData = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", false)
+
+// Coupon and daily observation schedules for the snowball auto-callable note
+couponDates = [2020.03.23, 2020.04.22, 2020.05.22, 2020.06.22, 2020.07.23, 2020.08.22]
+couponValues = take(0.0, size(couponDates))
+couponWeights = take(1.0, size(couponDates))
+obsDates = 2020.02.22..2020.08.19
+obsValues = take(0.0, size(obsDates))
+obsWeights = take(1.0, size(obsDates))
+snowballNote = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates, "ACT_365_FIXED",
+    "UP_OUT", underlyingPrice * 1.05, "DOWN_IN", underlyingPrice * 0.8,
+    "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice, 2020.08.22, 2020.08.22,
+    1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_SNOWBALL",
+    couponDates, couponValues, couponWeights, obsDates, obsValues, obsWeights, false)
+result = caplib::priceCmSnowballAutoCallableNote(snowballNote, asOfDate, mktData,
+    pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>信用与商品市场对象工厂</h2>
@@ -629,18 +1651,23 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the business calendar referenced by the template
+caplib::createCalendar("CAL_CFETS")
+result = caplib::createPmCashTemplate("XAUUSD", 2, "FOLLOWING", ["CAL_CFETS"], "ACT_360", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>资产域市场数据与设置</h2>
 
-<article class="api-card" data-search="createpmparratecurve create and cache a precious-metal par-rate curve input object. asofdate date, currency string, curvename string, pillarstable matrix/table, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createpmparratecurve create and cache a precious-metal par-rate curve input object. asofdate date, currency string, curvename string, pillarstable matrix/table, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createpmparratecurve"></a>
       <h3><code>createPmParRateCurve</code></h3>
       <h4 class="api-subheading">语法</h4>
-      <p class="full-signature"><code>caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable MATRIX/TABLE, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable, handle[, returnJson])</code></p>
       <h4 class="api-subheading">详情</h4>
       <p class="api-description">创建并缓存贵金属平价利率曲线输入。函数验证并转换字段，构造 <code>PmParRateCurve</code> protobuf 并存入 ObjectCache，供后续分析使用。</p>
     </div>
@@ -651,16 +1678,25 @@ pricingResult = caplib::priceCmEuropeanOption(
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>pillarsTable</code> MATRIX/TABLE 类型。曲线节点输入表。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2019.09.04
+pillarsTable = table(
+    ["XAUUSD","XAUUSD","XAUUSD"] as instrument_name,
+    ["PM_SWAP","PM_SWAP","PM_SWAP"] as instrument_type,
+    ["1W","2W","1M"] as instrument_term,
+    [0.025, 0.025, 0.0248] as instrument_rate)
+result = caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD", pillarsTable, "PM_PAR_CURVE", true)
+print(result)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createpmmktconventions create and cache precious-metal market conventions. atmtype string, shortdeltatype string, longdeltatype string, deltacutoff string, riskreversal string, smilequotetype string, underlying string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createpmmktconventions create and cache precious-metal market conventions. atmtype string, shortdeltatype string, longdeltatype string, deltacutoff string, riskreversal string, smilequotetype string, underlying string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createpmmktconventions"></a>
@@ -683,10 +1719,14 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>riskReversal</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>RR_CALL_PUT</code>, <code>RR_PUT_CALL</code>。</span></p>
 <p class="param-item"><code>smileQuoteType</code> STRING 类型。波动率微笑报价类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>BUTTERFLY_QUOTE</code>, <code>MARKET_STRANGLE_QUOTE</code>, <code>WINGS_RATIO_BF_QUOTE</code>。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+result = caplib::createPmMktConventions("ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "PERCENTAGE_SPOT_DELTA", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "XAUUSD", "PM_MKT_CONV", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpmoptionquotematrix create and cache a precious-metal option quote matrix using volatility, relative term, and delta strike quoting. underlying string, asofdate date, terms string[], payofftypes string matrix/vector, deltas double matrix/vector, quotes double matrix/vector, handle string handle_or_json returnjson bool">
@@ -714,7 +1754,15 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+terms = ["1M"]
+payoffTypes = ["CALL"]
+deltas = [0.10]
+quotes = matrix([450.0])
+result = caplib::createPmOptionQuoteMatrix("AU.SHFE", asOfDate, terms, payoffTypes, deltas, quotes, "PM_OPTION_QUOTES", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcmoptionquotematrix create and cache a commodity option quote matrix using price, absolute term, and absolute strike quoting. exercisetype string, underlyingtype string, asofdate date, termdates date[], payofftypes string matrix/vector, strikes double matrix/vector, prices double matrix/vector, underlying string, handle string handle_or_json returnjson bool">
@@ -744,7 +1792,21 @@ pricingResult = caplib::priceCmEuropeanOption(
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Two expiry tenors, nine strikes per tenor
+asOfDate = 2020.02.21
+termDates = [2020.08.12, 2020.09.11]
+payoffTypes = [take("PUT", 4) join take("CALL", 5), take("PUT", 4) join take("CALL", 5)]
+strikes = [
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000],
+    [63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000]]
+prices = [
+    [2446.0, 2862.0, 3314.0, 3814.0, 3590.0, 3168.0, 2784.0, 2446.0, 2136.0],
+    [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
+result = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, strikes, prices, "CU.SHFE", "CM_OPTION_QUOTES", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <script>

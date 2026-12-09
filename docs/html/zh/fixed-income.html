@@ -10,29 +10,26 @@
 <body>
   <nav class="top-nav"><a class="brand" href="index.html">CAPLIB</a><span class="top-label">用户指南与 API 参考</span><span class="lang-switch"><a href="../fixed-income.html">English</a><span class="lang-active">中文</span></span></nav>
   <div class="shell">
-    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child active" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child active" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="../market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
+    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child active" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child active" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
     <main class="content">
       <header class="page-header">
         <p class="kicker">DolphinDB caplib 插件</p>
         <h1>固定收益</h1>
         <p class="lede">利率、债券、信用、跨币种利率、固定收益市场数据与风险设置。</p>
       </header>
-      <section id="user-guide" class="panel"><h2>用户指南</h2><p>利率、债券、信用、跨币种利率、固定收益市场数据与风险设置。本页包含 56 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin(&quot;caplib&quot;)
+      <section id="user-guide" class="panel"><h2>用户指南</h2><p>利率、债券、信用、跨币种利率、固定收益市场数据与风险设置。本页包含 56 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
 
-asOfDate = 2025.01.02;
-usdCurve = caplib::createIrYieldCurve(
-    asOfDate,
-    [2025.07.02, 2026.01.02, 2027.01.02],
+asOfDate = 2025.01.02
+curve = caplib::createIrYieldCurve(
+    asOfDate, [2025.07.02, 2026.01.02, 2027.01.02],
     [0.0200, 0.0215, 0.0230],
-    &quot;ZERO_RATE&quot;, &quot;ACT_365_FIXED&quot;, &quot;LINEAR_INTERP&quot;, &quot;FLAT_EXTRAP&quot;,
-    &quot;CONTINUOUS_COMPOUNDING&quot;, &quot;USD&quot;, &quot;USD_DISCOUNT&quot;, &quot;USD_DISC&quot;, false);
-
-pricingResult = caplib::priceIrVanillaInstrument(
-    &quot;IR_SWAP&quot;, asOfDate, &quot;IR_MKT&quot;, &quot;IR_PRICING&quot;, &quot;IR_RISK&quot;, &quot;&quot;, &quot;&quot;, true);
-pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DISCOUNT", "DOC_USD_DISC", false)
+zeroRates = caplib::getZeroRate(curve, [2026.07.02])
+print(zeroRates)</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
 <section class="api-group"><h2>共享市场数据与设置</h2>
 
-<article class="api-card" data-search="createiryieldcurve create and cache an ir yield curve. referencedate date, pillardates date[], pillarvalues double[], curvetype string, dayCountConvention string, interp string, extrap string, compounding string, currency string, name string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="createiryieldcurve create and cache an ir yield curve. date, pillardates date[], pillarvalues double[], curvetype string, dayCountConvention string, interp string, extrap string, compounding string, currency string, name string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createiryieldcurve"></a>
@@ -56,15 +53,24 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>interp</code> STRING 类型。插值方法。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>extrap</code> STRING 类型。外推方法。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>compounding</code> STRING 类型。复利约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>CONTINUOUS_COMPOUNDING</code>, <code>DISCRETE_COMPOUNDING</code>, <code>SIMPLE_COMPOUNDING</code>。仅接受所示精确拼写。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createIrYieldCurve(
+    asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createcreditcurve create and cache 信用曲线。referencedate date, pillardates date[], spreads double[], dayCountConvention string, interp string, extrap string, name string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="createcreditcurve create and cache 信用曲线。 date, pillardates date[], spreads double[], dayCountConvention string, interp string, extrap string, name string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createcreditcurve"></a>
@@ -90,7 +96,16 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createCreditCurve(
+    asOfDate,
+    [2020.03.01, 2020.03.22, 2020.05.21, 2020.08.22],
+    [0.0012, 0.0018, 0.0024, 0.0030],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "BOND_CREDIT", "CR_BASE_CREDIT_CURVE", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createircurverisksettings create and cache ir-curve 风险设置。delta bool, gamma bool, curvature bool, shift double, curvatureshift double, method int, granularity int, scaling double, threading int, handle string handle_or_json returnjson bool">
@@ -121,7 +136,10 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createIrCurveRiskSettings(
+    1, 0, 0, 1.0e-4, 5.0e-1, 0, 1, 1.0e-4, 0, "CR_IR_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcreditcurverisksettings create and cache credit-curve 风险设置。delta bool, gamma bool, shift double, method int, granularity int, scaling double, threading int, handle string handle_or_json returnjson bool">
@@ -150,7 +168,10 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createCreditCurveRiskSettings(
+    1, 0, 1.0e-4, 0, 1, 1.0e-4, 0, "CR_CREDIT_RISK", false)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>利率分析</h2>
@@ -177,7 +198,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>instNames</code> STRING 向量 类型。与工具类型、期限和报价对齐的工具名称。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
 <p class="param-item"><code>instTypes</code> STRING 向量 类型。构建曲线使用的工具类型数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须是以下完整 protobuf 标签之一：<code>DEPOSIT</code>, <code>FORWARD_RATE_AGREEMENT</code>, <code>IR_VANILLA_SWAP</code>, <code>OVERNIGHT_INDEX_SWAP</code>, <code>CROSS_CURRENCY_SWAP</code>, <code>MTM_CROSS_CURRENCY_SWAP</code>, <code>STD_CROSS_CURRENCY_SWAP</code>, <code>IR_BOND</code>, <code>NON_DELIVERABLE_SWAP</code>, <code>IR_EUROPEAN_SWAPTION</code>, <code>IR_CAP_FLOOR</code>, <code>IR_FUTURE</code>, <code>IR_FUTURE_IMM</code>, <code>IR_FUTURE_ASX</code>, <code>IR_VANILLA_BOND</code>, <code>IMM_FORWARD_RATE_AGREEMENT</code>, <code>IR_BOND_OPTION</code>, <code>IR_RANGEACCRUAL_SWAP</code>, <code>IR_STRUCTURED_SWAP</code>, <code>FX_SPOT</code>, <code>FX_FORWARD</code>, <code>FX_NON_DELIVERABLE_FORWARD</code>, <code>FX_SWAP</code>, <code>FX_SWAP_ON</code>, <code>FX_SWAP_TN</code>, <code>FX_EUROPEAN_OPTION</code>, <code>FX_TIME_OPTION</code>, <code>FX_DIGITAL_OPTION</code>, <code>FX_QUANTO_OPTION</code>, <code>FX_TOUCH_OPTION</code>, <code>FX_BARRIER_OPTION</code>, <code>FX_VANILLA_STRATEGY</code>, <code>FX_TOUCH_QUANTO_OPTION</code>, <code>FX_DIGITAL_QUANTO_OPTION</code>, <code>EQ_INDEX_FUTURE</code>, <code>EQ_EUROPEAN_OPTION</code>, <code>EQ_AMERICAN_OPTION</code>, <code>EQ_SPOT</code>, <code>EQ_VANILLA_OPTION</code>, <code>EQ_DIGITAL_OPTION</code>, <code>EQ_BARRIER_OPTION</code>, <code>EQ_RANGE_ACCRUAL_OPTION</code>, <code>EQ_TOUCH_OPTION</code>, <code>EQ_QUANTO_OPTION</code>, <code>CM_SPOT</code>, <code>CM_FUTURE</code>, <code>CM_EUROPEAN_OPTION</code>, <code>CM_AMERICAN_OPTION</code>, <code>CM_VANILLA_OPTION</code>, <code>CM_ASIAN_OPTION</code>, <code>CM_DIGITAL_OPTION</code>, <code>CM_SWAP</code>, <code>CM_DIGITAL_ASIAN_OPTION</code>, <code>PM_SPOT</code>, <code>PM_SWAP</code>, <code>CREDIT_DEFAULT_SWAP</code>, <code>SPOT</code>, <code>FUTURE</code>, <code>FORWARD</code>, <code>SWAP</code>, <code>EUROPEAN_OPTION</code>, <code>AMERICAN_OPTION</code>。</span></p>
@@ -187,7 +208,24 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2020.02.21
+currency = "CNY"
+curveName = "TREAS"
+caplib::createCalendar("CAL_CFETS")
+iborIndex = caplib::createIborIndex(
+    "CNY_SHIBOR_3M", "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+caplib::createIrParRateCurve(
+    asOfDate, currency, curveName,
+    [iborIndex, curveName, curveName],
+    ["DEPOSIT", "IR_VANILLA_SWAP", "IR_VANILLA_SWAP"],
+    ["3M", "6M", "1Y"],
+    [100.0, 100.0, 100.0],
+    [0.023, 0.024, 0.026],
+    "IR_PAR_CURVE", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createiryieldcurvebuildsettings create and cache ir yield-curve build settings. curvename string, useontnfxswap bool, discountcurrencynames string[], discountcurvenames string[], forwardindexnames string[], forwardcurvenames string[], handle string handle_or_json returnjson bool">
@@ -215,10 +253,16 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+caplib::createIrYieldCurveBuildSettings(
+    curveName, 0, [currency], [curveName], [curveName], [curveName], "IR_BUILD_SETTINGS", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildirsinglecurrencycurve build a single-currency ir curve set. referencedate date, targetcurvenames string[], buildsettingshandles string[], parcurvehandles string[], daycountconvention string, compoundingtype string, frequency string, othercurvehandles string[], buildingmethod string, calcjacobian bool, shift double, finitedifferencemethod string, threadingmode string, targetcurvehandles string[], outputhandle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildirsinglecurrencycurve build a single-currency ir curve set. date, targetcurvenames string[], buildsettingshandles string[], parcurvehandles string[], daycountconvention string, compoundingtype string, frequency string, othercurvehandles string[], buildingmethod string, calcjacobian bool, shift double, finitedifferencemethod string, threadingmode string, targetcurvehandles string[], outputhandle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildirsinglecurrencycurve"></a>
@@ -251,10 +295,44 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>outputHandle</code> STRING 类型。构建输出对象的缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2022.03.09
+curveName = "CNY_SHIBOR_3M"
+caplib::createCalendar("CAL_CFETS")
+
+iborIndex = caplib::createIborIndex(
+    "CNY_SHIBOR_3M", "3M", "CNY", ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+fixedLeg = caplib::createFixedLegDefinition(
+    "CNY", "CAL_CFETS", "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
+floatingLeg = caplib::createFloatingLegDefinition(
+    "CNY", iborIndex, "CAL_CFETS", ["CAL_CFETS"],
+    "QUARTERLY", "QUARTERLY", "ACT_360",
+    "NO_DISCOUNT", "STANDARD", false,
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING",
+    "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "IR_FLOATING_LEG", false)
+caplib::createIrVanillaSwapTemplate(curveName, 1, fixedLeg, floatingLeg, "SPOTSTART", false)
+
+parCurve = caplib::createIrParRateCurve(asOfDate, "CNY", curveName,
+    [curveName, curveName, curveName],
+    ["IR_VANILLA_SWAP", "IR_VANILLA_SWAP", "IR_VANILLA_SWAP"],
+    ["6M", "1Y", "3Y"], [100, 100, 100], [2.3, 2.4, 2.6], "IR_PAR_CURVE", false)
+buildSettings = caplib::createIrYieldCurveBuildSettings(curveName, 0,
+    ["CNY"], [curveName], [curveName], [curveName], "IR_BUILD_SETTINGS", false)
+caplib::buildIrSingleCurrencyCurve(asOfDate,
+    [curveName], [buildSettings], [parCurve],
+    "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", [],
+    "BOOTSTRAPPING_METHOD", 0, 1.0e-4,
+    "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE",
+    ["IR_BUILT_CURVE"], "IR_SINGLE_CCY_BUILD_OUTPUT", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildircrosscurrencycurve build a cross-currency ir curve set. referencedate date, targetcurvenames string[], buildsettingshandles string[], parcurvehandles string[], daycountconvention string, compoundingtype string, frequency string, othercurvehandles string[], fxspothandle string, buildingmethod string, calcjacobian bool, shift double, finitedifferencemethod string, threadingmode string, targetcurvehandles string[], outputhandle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildircrosscurrencycurve build a cross-currency ir curve set. date, targetcurvenames string[], buildsettingshandles string[], parcurvehandles string[], daycountconvention string, compoundingtype string, frequency string, othercurvehandles string[], fxspothandle string, buildingmethod string, calcjacobian bool, shift double, finitedifferencemethod string, threadingmode string, targetcurvehandles string[], outputhandle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildircrosscurrencycurve"></a>
@@ -288,7 +366,48 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>outputHandle</code> STRING 类型。构建输出对象的缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, CNY calendar and the domestic CNY curve
+caplib::createCalendar("CAL_CFETS")
+asOfDate = 2022.03.09
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+irCurve = caplib::createIrYieldCurve(
+    asOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, curveName, "IR_CURVE", false)
+
+// USDCNY FX-swap par curve (points in pips, factor 10000) for the USD leg
+parCurve = caplib::createIrParRateCurve(
+    asOfDate, "USD", "USD_USDCNY_FX",
+    take("USDCNY", 11), take("FX_SWAP", 11),
+    ["ON", "TN", "1W", "1M", "2M", "3M", "6M", "9M", "12M", "2Y", "3Y"],
+    take(10000, 11),
+    [2.01, 3.91, 5.93, 22.5, 44.25, 63.25, 130.75, 194.75, 268.25, 1017.0, 2075.0],
+    "USD_FX_PAR", false)
+
+// Build settings: discount off the USD par curve and the CNY curve
+buildSettings = caplib::createIrYieldCurveBuildSettings(
+    "USD_USDCNY_FX", true, ["USD", "CNY"], ["USD_USDCNY_FX", curveName],
+    [], [], "XCCY_BUILD_SETTINGS", false)
+
+// Static-data templates and the USDCNY spot rate the build resolves
+caplib::createFxSpotTemplate(
+    "USDCNY_SPOT_TPL", "USDCNY", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+caplib::createFxSwapTemplate(
+    "USDCNY_SWP_TPL", "SPOTSTART", "USDCNY", ["CAL_CFETS"],
+    "FOLLOWING", "FOLLOWING", "-2d", "PRECEDING", false)
+fxSpot = caplib::createFxSpotRate(
+    6.6916, "CNY", "USD", asOfDate, asOfDate, "XCCY_FXSPOT", false)
+
+// Bootstrap the USD_USDCNY_FX target curve from the FX-swap par curve
+result = caplib::buildIrCrossCurrencyCurve(
+    asOfDate, ["USD_USDCNY_FX"], [buildSettings], [parCurve],
+    "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", [irCurve], fxSpot,
+    "BOOTSTRAPPING_METHOD", false, 1.0e-4, "CENTRAL_DIFFERENCE_METHOD",
+    "SINGLE_THREADING_MODE", ["XCCY_CURVE"], "XCCY_OUT", true)
+print(result)</code></pre></div>
 </article>
 
 
@@ -318,7 +437,25 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the CNY calendar and build the discount curve and index
+caplib::createCalendar("CAL_CFETS")
+asOfDate = 2022.03.09
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+irCurve = caplib::createIrYieldCurve(
+    asOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, curveName, "IR_CURVE", false)
+iborIndex = caplib::createIborIndex(
+    curveName, "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+
+// Market data set: irCurve discounts, iborIndex forward-set off the same curve
+mktData = caplib::createIrMktDataSet(
+    asOfDate, irCurve, [iborIndex], [irCurve], "IR_MKT", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createircrossccymktdataset create and cache a cross-currency ir market-data set. asofdate date, basediscountcurvehandle string, underlyinginterestrates string[], forwardcurvehandles string[], crossccydiscountcurvehandle string, fxspothandle string, handle string handle_or_json returnjson bool">
@@ -346,7 +483,34 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the CNY calendar and build both currency curves and the index
+caplib::createCalendar("CAL_CFETS")
+asOfDate = 2022.03.09
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+irCurve = caplib::createIrYieldCurve(
+    asOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, curveName, "IR_CURVE", false)
+iborIndex = caplib::createIborIndex(
+    curveName, "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+usdCurve = caplib::createIrYieldCurve(
+    asOfDate, [2022.03.10, 2025.03.10], [0.03, 0.035],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_SOFR", "USD_CURVE", false)
+
+// USDCNY spot rate for the cross-currency leg
+fxSpot = caplib::createFxSpotRate(
+    6.9, "USD", "CNY", asOfDate, 2022.03.16, "FX_SPOT", false)
+
+// CNY base discount curve + forward curve, USD cross-currency discount curve
+mktData = caplib::createIrCrossCcyMktDataSet(
+    asOfDate, irCurve, [iborIndex], [irCurve], usdCurve, fxSpot,
+    "IR_XCCY_MKT", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createirrisksettings create and cache ir 风险设置。ircurverisksettingshandle string, thetarisksettingshandle string, handle string handle_or_json returnjson bool">
@@ -370,7 +534,15 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// IR curve risk (delta/gamma with 1bp shift) and theta risk (1-day decay)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 1.0e-4, 0, "IR_CURVE_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(
+    1, 1, 1.0 / 365.0, "IR_THETA_RISK", false)
+
+riskSettings = caplib::createIrRiskSettings(irCurveRisk, thetaRisk, "IR_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createxccyirrisksettings create and cache cross-currency ir 风险设置。ircurverisksettingshandle string, fxrisksettingshandle string, thetarisksettingshandle string, handle string handle_or_json returnjson bool">
@@ -395,7 +567,18 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// IR curve risk, FX price risk and theta risk for the cross-currency setting
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 1.0e-4, 0, "IR_CURVE_RISK", false)
+fxRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0, 0, "IR_PRICE_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(
+    1, 1, 1.0 / 365.0, "IR_THETA_RISK", false)
+
+riskSettings = caplib::createXccyIrRiskSettings(
+    irCurveRisk, fxRisk, thetaRisk, "IR_XCCY_RISK", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceirvanillainstrument price an ir vanilla instrument. irpricing7(irvanillainstrument, irmktdataset, irrisksettings) pricing_result returnjson bool">
@@ -423,7 +606,62 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency and the CNY calendar used by schedules
+caplib::createCalendar("CAL_CFETS")
+asOfDate = 2022.03.09
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+
+// CNY discount curve and the 3M SHIBOR index
+irCurve = caplib::createIrYieldCurve(
+    asOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, curveName, "IR_CURVE", false)
+iborIndex = caplib::createIborIndex(
+    curveName, "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+
+// Fixed and floating leg definitions assembled into a vanilla swap template
+fixedLeg = caplib::createFixedLegDefinition(
+    currency, "CAL_CFETS", "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
+floatingLeg = caplib::createFloatingLegDefinition(
+    currency, iborIndex, "CAL_CFETS", ["CAL_CFETS"],
+    "QUARTERLY", "QUARTERLY", "ACT_360",
+    "NO_DISCOUNT", "STANDARD", false,
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING",
+    "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "IR_FLOATING_LEG", false)
+swapTemplate = caplib::createIrVanillaSwapTemplate(
+    curveName, 1, fixedLeg, floatingLeg, "SPOTSTART", false)
+
+// Pay-fixed 1Y swap on 1,000,000 CNY notional
+swap = caplib::buildIrVanillaInstrument(
+    "PAY", 0.05, 0.0, 2022.03.07, 2023.03.07,
+    swapTemplate, 1000000.0, "", "IR_SWAP", false)
+
+// Analytical pricing settings and IR risk settings
+pricingModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", "", 0, [0.0], "IR_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 1, 1, take(0, 0), pricingModel, "", "", "IR_PRICING", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 1.0e-4, 0, "IR_CURVE_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(
+    1, 1, 1.0 / 365.0, "IR_THETA_RISK", false)
+riskSettings = caplib::createIrRiskSettings(irCurveRisk, thetaRisk, "IR_RISK", false)
+
+// Market data set with the curve as both discount and forward curve
+mktData = caplib::createIrMktDataSet(
+    asOfDate, irCurve, [iborIndex], [irCurve], "IR_MKT", false)
+
+result = caplib::priceIrVanillaInstrument(
+    swap, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceircrosscurrencyswap price an ir cross-currency swap. irpricing7(irvanillainstrument, ircrossccymktdataset, xccyirrisksettings) pricing_result returnjson bool">
@@ -451,7 +689,68 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, CNY calendar and the domestic CNY curve and index
+caplib::createCalendar("CAL_CFETS")
+asOfDate = 2022.03.09
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+irCurve = caplib::createIrYieldCurve(
+    asOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, curveName, "IR_CURVE", false)
+iborIndex = caplib::createIborIndex(
+    curveName, "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+
+// Fixed legs in both currencies assembled into a cross-currency swap template
+cnyFixedLeg = caplib::createFixedLegDefinition(
+    currency, "CAL_CFETS", "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "XCCY_CNY_LEG", false)
+usdFixedLeg = caplib::createFixedLegDefinition(
+    "USD", "CAL_CFETS", "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "XCCY_USD_LEG", false)
+swapTemplate = caplib::createIrVanillaInstrumentTemplate(
+    "CROSS_CURRENCY_SWAP", "XCCY_SWAP_TPL", "SPOTSTART", 1,
+    [cnyFixedLeg, usdFixedLeg], "XCCY_SWAP_TPL", false)
+
+// Pay-CNY 1Y cross-currency swap on 1,000,000 CNY notional
+xccySwap = caplib::buildIrVanillaInstrument(
+    "PAY", 0.05, 0.0, 2022.03.07, 2023.03.07,
+    swapTemplate, 1000000.0, "", "XCCY_SWAP", false)
+
+// USDCNY spot rate, USD discount curve and cross-currency market data set
+fxSpot = caplib::createFxSpotRate(
+    6.6916, "CNY", "USD", asOfDate, asOfDate, "XCCY_FXSPOT", false)
+usdCurve = caplib::createIrYieldCurve(
+    asOfDate, [2022.03.10, 2025.03.10], [0.03, 0.035],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_SOFR", "USD_CURVE", false)
+mktData = caplib::createIrCrossCcyMktDataSet(
+    asOfDate, irCurve, [iborIndex], [irCurve], usdCurve, fxSpot,
+    "XCCY_MKT", false)
+
+// Analytical pricing settings and cross-currency IR risk settings
+pricingModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", "", 0, [0.0], "XCCY_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 1, 1, take(0, 0), pricingModel, "", "", "XCCY_PRICING", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 1.0e-4, 0, "XCCY_CURVE_RISK", false)
+fxRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0, 0, "XCCY_PRICE_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(
+    1, 1, 1.0 / 365.0, "XCCY_THETA_RISK", false)
+riskSettings = caplib::createXccyIrRiskSettings(
+    irCurveRisk, fxRisk, thetaRisk, "XCCY_RISK", false)
+
+result = caplib::priceIrCrossCurrencySwap(
+    xccySwap, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 
@@ -459,7 +758,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 </section>
 <section class="api-group"><h2>固定收益分析</h2>
 
-<article class="api-card" data-search="createbondparcurve create and cache a bond par-curve input object from instrument names and quotes. referencedate date, currency string, instrumentnames string[], quotes double[], quotetype string, curvename string handle_or_json returnjson bool">
+<article class="api-card" data-search="createbondparcurve create and cache a bond par-curve input object from instrument names and quotes. date, currency string, instrumentnames string[], quotes double[], quotetype string, curvename string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createbondparcurve"></a>
@@ -476,17 +775,41 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>instrumentNames</code> STRING 向量 类型。市场工具名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
 <p class="param-item"><code>quotes</code> DOUBLE 向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
 <p class="param-item"><code>quoteType</code> STRING 类型。市场报价类型。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>YIELD</code>, <code>YIELD_TO_MATURITY</code>, <code>YTM</code>, <code>CLEAN</code>, <code>CLEAN_PRICE</code>, <code>DIRTY</code>, <code>DIRTY_PRICE</code>。不区分大小写。</span></p>
 <p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+currency = "CNY"
+bondNames = [
+    "CNY_TREAS_ZERO_1M",
+    "CNY_TREAS_CPN_A_3M",
+    "CNY_TREAS_CPN_A_6M",
+    "CNY_TREAS_CPN_A_9M",
+    "CNY_TREAS_CPN_A_1Y",
+    "CNY_TREAS_CPN_A_2Y",
+    "CNY_TREAS_CPN_A_3Y",
+    "CNY_TREAS_CPN_A_5Y",
+    "CNY_TREAS_CPN_SA_7Y",
+    "CNY_TREAS_CPN_SA_10Y",
+    "CNY_TREAS_CPN_SA_15Y",
+    "CNY_TREAS_CPN_SA_20Y",
+    "CNY_TREAS_CPN_SA_30Y"]
+bondQuotes = [
+    1.7112e-2, 1.8317e-2, 1.9413e-2, 1.9500e-2, 2.1563e-2,
+    2.4985e-2, 2.5538e-2, 2.7550e-2, 2.9175e-2, 2.9263e-2,
+    3.2984e-2, 3.3462e-2, 3.5023e-2]
+caplib::createBondParCurve(
+    asOfDate, currency, bondNames, bondQuotes,
+    "YIELD_TO_MATURITY", "cny_treas_std_cfets", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildbondyieldcurve build and cache a bond yield curve from cached build settings and par curve objects. referencedate date, buildsettingshandle string, curvename string, parcurvehandle string, daycount string, compoundingtype string, frequency string, buildingmethod string, calcjacobian bool, forwardcurvehandle string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildbondyieldcurve build and cache a bond yield curve from cached build settings and par curve objects. date, buildsettingshandle string, curvename string, parcurvehandle string, daycount string, compoundingtype string, frequency string, buildingmethod string, calcjacobian bool, forwardcurvehandle string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildbondyieldcurve"></a>
@@ -515,10 +838,55 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+currency = "CNY"
+curveName = "cny_treas_std_cfets"
+caplib::createCalendar("CAL_CFETS")
+bondNames = [
+    "CNY_TREAS_ZERO_1M", "CNY_TREAS_CPN_A_3M", "CNY_TREAS_CPN_A_6M",
+    "CNY_TREAS_CPN_A_9M", "CNY_TREAS_CPN_A_1Y", "CNY_TREAS_CPN_A_2Y",
+    "CNY_TREAS_CPN_A_3Y", "CNY_TREAS_CPN_A_5Y", "CNY_TREAS_CPN_SA_7Y",
+    "CNY_TREAS_CPN_SA_10Y", "CNY_TREAS_CPN_SA_15Y", "CNY_TREAS_CPN_SA_20Y",
+    "CNY_TREAS_CPN_SA_30Y"]
+bondQuotes = [
+    1.7112e-2, 1.8317e-2, 1.9413e-2, 1.9500e-2, 2.1563e-2,
+    2.4985e-2, 2.5538e-2, 2.7550e-2, 2.9175e-2, 2.9263e-2,
+    3.2984e-2, 3.3462e-2, 3.5023e-2]
+maturities = [
+    "1M", "3M", "6M", "9M", "1Y", "2Y", "3Y", "5Y",
+    "7Y", "10Y", "15Y", "20Y", "30Y"]
+for (i in 0..(size(bondNames)-1)) {
+    bondType = "FIXED_COUPON_BOND"
+    if (i == 0) bondType = "ZERO_COUPON_BOND"
+    caplib::createVanillaBondTemplate(
+        bondNames[i], bondType,
+        asOfDate, 1, asOfDate, maturities[i],
+        0.0, currency, 100.0,
+        "ACT_365_FIXED", "CAL_CFETS", "ANNUAL",
+        "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+        0, "MODIFIED_FOLLOWING", "",
+        "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+        "INVALID_DATE_GENERATION_MODE", -1,
+        "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+        "CONST_NOTIONAL", 0.0, false)
+}
+
+parCurve = caplib::createBondParCurve(
+    asOfDate, currency, bondNames, bondQuotes,
+    "YIELD_TO_MATURITY", curveName, false)
+buildSettings = caplib::createBondYieldCurveBuildSettings(
+    curveName, "ZERO_RATE", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CNY_TREAS_STD_CFETS_BUILD_SETTINGS", false)
+bondCurve = caplib::buildBondYieldCurve(
+    asOfDate, buildSettings, curveName, parCurve,
+    "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL",
+    "BOOTSTRAPPING_METHOD", 0, "", "CNY_TREAS_STD_CFETS", true)
+print(bondCurve)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildbondcreditspreadcurve build and cache a bond credit-spread curve from cached par and discount curve objects. referencedate date, curvename string, parcurvehandle string, discountcurvehandle string, forwardcurvehandle string, buildingmethod string, calcjacobian bool, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildbondcreditspreadcurve build and cache a bond credit-spread curve from cached par and discount curve objects. date, curvename string, parcurvehandle string, discountcurvehandle string, forwardcurvehandle string, buildingmethod string, calcjacobian bool, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildbondcreditspreadcurve"></a>
@@ -544,13 +912,74 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// 标准债券模板（同 test/cr/test_buildBondCreditSpreadCurve.dos 的 setup）
+def createStdBondTemplate(instName, bondType, maturity, currency, calendarName, asOfDate) {
+    return caplib::createVanillaBondTemplate(
+        instName, bondType,
+        asOfDate, 1, asOfDate, maturity,
+        0.0, currency, 100.0,
+        "ACT_365_FIXED", calendarName, "ANNUAL",
+        "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+        0, "MODIFIED_FOLLOWING", "",
+        "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+        "INVALID_DATE_GENERATION_MODE", -1,
+        "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+        "CONST_NOTIONAL", 0.0, true);
+}
+
+asOfDate = 2021.07.22
+currency = "CNY"
+calCfets = "CAL_CFETS"
+caplib::createCalendar(calCfets)
+
+// 国债模板与平价曲线（取测试 setup 的子集）
+createStdBondTemplate("CNY_TREAS_ZERO_1M", "ZERO_COUPON_BOND", "1M", currency, calCfets, asOfDate)
+createStdBondTemplate("CNY_TREAS_CPN_A_6M", "FIXED_COUPON_BOND", "6M", currency, calCfets, asOfDate)
+createStdBondTemplate("CNY_TREAS_CPN_A_1Y", "FIXED_COUPON_BOND", "1Y", currency, calCfets, asOfDate)
+createStdBondTemplate("CNY_TREAS_CPN_A_3Y", "FIXED_COUPON_BOND", "3Y", currency, calCfets, asOfDate)
+createStdBondTemplate("CNY_TREAS_CPN_A_5Y", "FIXED_COUPON_BOND", "5Y", currency, calCfets, asOfDate)
+
+cnyTreasStdCfetsName = "cny_treas_std_cfets"
+parCnyTreasStdCfets = caplib::createBondParCurve(
+    asOfDate, currency,
+    ["CNY_TREAS_ZERO_1M", "CNY_TREAS_CPN_A_6M", "CNY_TREAS_CPN_A_1Y",
+     "CNY_TREAS_CPN_A_3Y", "CNY_TREAS_CPN_A_5Y"],
+    [1.7112e-2, 1.9413e-2, 2.1563e-2, 2.5538e-2, 2.7550e-2],
+    "YIELD_TO_MATURITY", cnyTreasStdCfetsName, true)
+cnyTreasBuildSettings = caplib::createBondYieldCurveBuildSettings(
+    cnyTreasStdCfetsName, "ZERO_RATE", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CNY_TREAS_STD_CFETS_BUILD_SETTINGS", true)
+cnyTreasStdCfets = caplib::buildBondYieldCurve(
+    asOfDate, cnyTreasBuildSettings[0], cnyTreasStdCfetsName, parCnyTreasStdCfets[0],
+    "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL",
+    "BOOTSTRAPPING_METHOD", 0, "", "CNY_TREAS_STD_CFETS", true)
+
+// 中票 AA+ 模板与平价曲线（取测试 setup 的子集）
+createStdBondTemplate("CNY_MTN_AAA_CPN_A_1M", "FIXED_COUPON_BOND", "1M", currency, calCfets, asOfDate)
+createStdBondTemplate("CNY_MTN_AAA_CPN_A_1Y", "FIXED_COUPON_BOND", "1Y", currency, calCfets, asOfDate)
+createStdBondTemplate("CNY_MTN_AAA_CPN_A_3Y", "FIXED_COUPON_BOND", "3Y", currency, calCfets, asOfDate)
+createStdBondTemplate("CNY_MTN_AAA_CPN_A_5Y", "FIXED_COUPON_BOND", "5Y", currency, calCfets, asOfDate)
+
+cnyMtnAaaSprdStdCfetsName = "cny_mtn_aaa_sprd_std_cfets"
+parCnyMtnAaaSprdStdCfets = caplib::createBondParCurve(
+    asOfDate, currency,
+    ["CNY_MTN_AAA_CPN_A_1M", "CNY_MTN_AAA_CPN_A_1Y",
+     "CNY_MTN_AAA_CPN_A_3Y", "CNY_MTN_AAA_CPN_A_5Y"],
+    [0.022916, 0.027216, 0.031112, 0.033816],
+    "YIELD_TO_MATURITY", cnyMtnAaaSprdStdCfetsName, true)
+
+cnyMtnAaaSprdStdCfets = caplib::buildBondCreditSpreadCurve(
+    asOfDate, cnyMtnAaaSprdStdCfetsName, parCnyMtnAaaSprdStdCfets[0],
+    cnyTreasStdCfets[0], "", "BOOTSTRAPPING_METHOD", 0,
+    "CNY_MTN_AAA_SPRD_STD_CFETS", true)</code></pre></div>
 </article>
 
 
 
 
-<article class="api-card" data-search="calcyieldtomaturity calculate bond yield to maturity from cached bond and optional forward curve objects. calculationdate date, compoundingtype string, bondhandle string, forwardcurvehandle string, price double, pricetype string, frequency string scalar">
+<article class="api-card" data-search="calcyieldtomaturity calculate bond yield to maturity from cached bond and optional forward curve objects. date, compoundingtype string, bondhandle string, forwardcurvehandle string, price double, pricetype string, frequency string scalar">
   <div class="api-card-head">
     <div>
       <a id="calcyieldtomaturity"></a>
@@ -574,10 +1003,32 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>priceType</code> STRING 类型。价格类型。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>YIELD</code>, <code>YIELD_TO_MATURITY</code>, <code>YTM</code>, <code>CLEAN</code>, <code>CLEAN_PRICE</code>, <code>DIRTY</code>, <code>DIRTY_PRICE</code>。不区分大小写。空值或其他字符串回退为 CLEAN_PRICE。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。任何其他字符串均回退到函数指定的默认频率。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+currency = "CNY"
+calCfets = "CAL_CFETS"
+caplib::createCalendar(calCfets)
+bondTemplate = caplib::createVanillaBondTemplate(
+    "cny_treas_cpn_bond_200014", "FIXED_COUPON_BOND",
+    2020.10.09, 1, 2020.10.10, "5Y",
+    2.15e-2, currency, 100.0,
+    "ACT_365_FIXED", calCfets, "ANNUAL",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "",
+    "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+    "INVALID_DATE_GENERATION_MODE", -1,
+    "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+    "CONST_NOTIONAL", 0.0, false)
+vanillaBond = caplib::buildVanillaBond(
+    1000000.0, bondTemplate, "", 2020.10.10, "FI_VANILLA_BOND", false)
+// 远期曲线句柄传空字符串时按平坦零曲线处理
+caplib::calcYieldToMaturity(
+    asOfDate, "CONTINUOUS_COMPOUNDING", vanillaBond, "", 99.5,
+    "CLEAN_PRICE", "ANNUAL")</code></pre></div>
 </article>
 
-<article class="api-card" data-search="calcfixedcpnbondparrate calculate fixed-coupon bond par rate from cached bond and curve objects. calculationdate date, bondhandle string, discountcurvehandle string, spreadcurvehandle string scalar">
+<article class="api-card" data-search="calcfixedcpnbondparrate calculate fixed-coupon bond par rate from cached bond and curve objects. date, bondhandle string, discountcurvehandle string, spreadcurvehandle string scalar">
   <div class="api-card-head">
     <div>
       <a id="calcfixedcpnbondparrate"></a>
@@ -598,7 +1049,28 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>discountCurveHandle</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>spreadCurveHandle</code> STRING 类型。利差曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+currency = "CNY"
+calCfets = "CAL_CFETS"
+caplib::createCalendar(calCfets)
+bondTemplate = caplib::createVanillaBondTemplate(
+    "cny_treas_cpn_bond_200014", "FIXED_COUPON_BOND",
+    2020.10.09, 1, 2020.10.10, "5Y",
+    2.15e-2, currency, 100.0,
+    "ACT_365_FIXED", calCfets, "ANNUAL",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "",
+    "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+    "INVALID_DATE_GENERATION_MODE", -1,
+    "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+    "CONST_NOTIONAL", 0.0, false)
+vanillaBond = caplib::buildVanillaBond(
+    1000000.0, bondTemplate, "", 2020.10.10, "FI_VANILLA_BOND", false)
+// 用平坦零曲线作贴现曲线；利差曲线传空字符串按内部平坦零利差处理
+discountCurve = caplib::createFlatIrYieldCurve(asOfDate, "CNY", 0.025, "CNY_FLAT_IR", false)
+caplib::calcFixedCpnBondParRate(asOfDate, vanillaBond, discountCurve, "")</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricevanillabond price a vanilla bond through the native fi handle workflow. fipricing7(vanillabond, fimktdataset, firisksettings) pricing_result returnjson bool">
@@ -626,7 +1098,51 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+currency = "CNY"
+calCfets = "CAL_CFETS"
+caplib::createCalendar(calCfets)
+bondTemplate = caplib::createVanillaBondTemplate(
+    "cny_treas_cpn_bond_200014", "FIXED_COUPON_BOND",
+    2020.10.09, 1, 2020.10.10, "5Y",
+    2.15e-2, currency, 100.0,
+    "ACT_365_FIXED", calCfets, "ANNUAL",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "",
+    "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+    "INVALID_DATE_GENERATION_MODE", -1,
+    "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+    "CONST_NOTIONAL", 0.0, false)
+vanillaBond = caplib::buildVanillaBond(
+    1000000.0, bondTemplate, "", 2020.10.10, "FI_VANILLA_BOND", false)
+
+// Market data: flat discount curve + flat credit curve
+discountCurve = caplib::createFlatIrYieldCurve(
+    asOfDate, "CNY", 0.02, "FI_TREAS_CURVE", false)
+creditCurve = caplib::createCreditCurve(
+    asOfDate, [2022.02.21, 2027.02.21], [0.002, 0.003],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "FI_CREDIT_CURVE", "FI_CREDIT_CURVE", false)
+fiMktData = caplib::createFiMktDataSet(
+    asOfDate, discountCurve, creditCurve,
+    discountCurve, discountCurve, discountCurve,
+    "FI_MKT_NAME", "FI_MKT", false)
+
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 1, 1, take(0, 0), "", "", "", "FI_PRICING", false)
+
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 1.0e-4, 0, "FI_IR_RISK", false)
+csCurveRisk = caplib::createCreditCurveRiskSettings(
+    1, 1, 1.0e-4, 0, 1, 1.0e-4, 0, "FI_CREDIT_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0/365.0, "FI_THETA_RISK", false)
+fiRisk = caplib::createFiRiskSettings(
+    irCurveRisk, csCurveRisk, thetaRisk, "FI_RISK_NAME", "FI_RISK", false)
+
+caplib::priceVanillaBond(
+    vanillaBond, asOfDate, fiMktData, pricingSettings, fiRisk, "", "", true)</code></pre></div>
 </article>
 
 
@@ -661,7 +1177,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>instrumentNames</code> STRING 向量 类型。市场工具名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
 <p class="param-item"><code>instrumentTypes</code> STRING 向量 类型。市场工具类型数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须是以下完整 protobuf 标签之一：<code>DEPOSIT</code>, <code>FORWARD_RATE_AGREEMENT</code>, <code>IR_VANILLA_SWAP</code>, <code>OVERNIGHT_INDEX_SWAP</code>, <code>CROSS_CURRENCY_SWAP</code>, <code>MTM_CROSS_CURRENCY_SWAP</code>, <code>STD_CROSS_CURRENCY_SWAP</code>, <code>IR_BOND</code>, <code>NON_DELIVERABLE_SWAP</code>, <code>IR_EUROPEAN_SWAPTION</code>, <code>IR_CAP_FLOOR</code>, <code>IR_FUTURE</code>, <code>IR_FUTURE_IMM</code>, <code>IR_FUTURE_ASX</code>, <code>IR_VANILLA_BOND</code>, <code>IMM_FORWARD_RATE_AGREEMENT</code>, <code>IR_BOND_OPTION</code>, <code>IR_RANGEACCRUAL_SWAP</code>, <code>IR_STRUCTURED_SWAP</code>, <code>FX_SPOT</code>, <code>FX_FORWARD</code>, <code>FX_NON_DELIVERABLE_FORWARD</code>, <code>FX_SWAP</code>, <code>FX_SWAP_ON</code>, <code>FX_SWAP_TN</code>, <code>FX_EUROPEAN_OPTION</code>, <code>FX_TIME_OPTION</code>, <code>FX_DIGITAL_OPTION</code>, <code>FX_QUANTO_OPTION</code>, <code>FX_TOUCH_OPTION</code>, <code>FX_BARRIER_OPTION</code>, <code>FX_VANILLA_STRATEGY</code>, <code>FX_TOUCH_QUANTO_OPTION</code>, <code>FX_DIGITAL_QUANTO_OPTION</code>, <code>EQ_INDEX_FUTURE</code>, <code>EQ_EUROPEAN_OPTION</code>, <code>EQ_AMERICAN_OPTION</code>, <code>EQ_SPOT</code>, <code>EQ_VANILLA_OPTION</code>, <code>EQ_DIGITAL_OPTION</code>, <code>EQ_BARRIER_OPTION</code>, <code>EQ_RANGE_ACCRUAL_OPTION</code>, <code>EQ_TOUCH_OPTION</code>, <code>EQ_QUANTO_OPTION</code>, <code>CM_SPOT</code>, <code>CM_FUTURE</code>, <code>CM_EUROPEAN_OPTION</code>, <code>CM_AMERICAN_OPTION</code>, <code>CM_VANILLA_OPTION</code>, <code>CM_ASIAN_OPTION</code>, <code>CM_DIGITAL_OPTION</code>, <code>CM_SWAP</code>, <code>CM_DIGITAL_ASIAN_OPTION</code>, <code>PM_SPOT</code>, <code>PM_SWAP</code>, <code>CREDIT_DEFAULT_SWAP</code>, <code>SPOT</code>, <code>FUTURE</code>, <code>FORWARD</code>, <code>SWAP</code>, <code>EUROPEAN_OPTION</code>, <code>AMERICAN_OPTION</code>。</span></p>
@@ -671,7 +1187,19 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+currency = "CNY"
+caplib::createCreditParCurve(
+    asOfDate, currency, "BOND_CREDIT",
+    ["CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA"],
+    ["CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP"],
+    ["1Y", "3Y", "5Y"],
+    [0.0080, 0.0100, 0.0120],
+    ["SPOTSTART", "SPOTSTART", "SPOTSTART"],
+    "CR_CREDIT_PAR_CURVE", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="buildcreditcurve build and cache 信用曲线。asofdate date, parcurvehandle string, discountcurvehandle string, curvename string, method string, handle string handle_or_json returnjson bool">
@@ -698,7 +1226,38 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2020.02.21
+currency = "CNY"
+caplib::createCalendar("CAL_CFETS")
+
+caplib::createCdsTemplate(
+    "CFETS-SHCH-GTJA", "1d", "CASH_SETTLEMENT", 0.0, 1.0,
+    "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD",
+    "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
+
+discountCurve = caplib::createIrYieldCurve(
+    asOfDate,
+    [2020.03.22, 2020.05.21, 2020.08.22, 2021.02.21, 2022.02.21,
+     2023.02.21, 2024.02.21, 2025.02.21, 2027.02.21, 2030.02.21],
+    [0.0166, 0.0183, 0.0198, 0.0212, 0.0234,
+     0.0256, 0.0268, 0.0280, 0.0294, 0.0305],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CN_TREAS", "CR_DISCOUNT_CURVE", false)
+
+creditParCurve = caplib::createCreditParCurve(
+    asOfDate, currency, "BOND_CREDIT",
+    ["CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA"],
+    ["CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP"],
+    ["1Y", "3Y", "5Y"],
+    [0.0080, 0.0100, 0.0120],
+    ["SPOTSTART", "SPOTSTART", "SPOTSTART"],
+    "CR_CREDIT_PAR_CURVE", true)
+
+caplib::buildCreditCurve(
+    asOfDate, creditParCurve[0], discountCurve, "BOND_CREDIT",
+    "BOOTSTRAPPING_METHOD", "CR_CREDIT_CURVE", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricecreditdefaultswap price a credit default swap. creditpricing7(creditdefaultswap, crmktdataset, crrisksettings) pricing_result returnjson bool">
@@ -726,12 +1285,69 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// 数值同 test/cr/test_priceCreditDefaultSwap.dos 的 setup
+asOfDate = 2020.02.21
+currency = "CNY"
+caplib::createCalendar("CAL_CFETS")
+
+cdsTpl = caplib::createCdsTemplate(
+    "CFETS-SHCH-GTJA", "1d", "CASH_SETTLEMENT", 0.0, 1.0,
+    "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD",
+    "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
+
+discountCurve = caplib::createIrYieldCurve(
+    asOfDate,
+    [2020.03.22, 2020.05.21, 2020.08.22, 2021.02.21, 2022.02.21,
+     2023.02.21, 2024.02.21, 2025.02.21, 2027.02.21, 2030.02.21],
+    [0.0166, 0.0183, 0.0198, 0.0212, 0.0234,
+     0.0256, 0.0268, 0.0280, 0.0294, 0.0305],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CN_TREAS", "CR_DISCOUNT_CURVE", false)
+
+pricingSettings = caplib::createCdsPricingSettings(
+    currency, 0, 1, 0, "TAYLOR", "HALFDAYBIAS", "PIECEWISE",
+    "CR_PRICING_NAME", "CR_PRICING", true)
+
+irRisk = caplib::createIrCurveRiskSettings(
+    1, 0, 0, 1.0e-4, 5.0e-1, 0, 1, 1.0e-4, 0, "CR_IR_RISK", false)
+creditRisk = caplib::createCreditCurveRiskSettings(
+    1, 0, 1.0e-4, 0, 1, 1.0e-4, 0, "CR_CREDIT_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0 / 365.0, "CR_THETA_RISK", false)
+crRisk = caplib::createCrRiskSettings(
+    irRisk, creditRisk, thetaRisk, "CR_RISK_NAME", "CR_RISK", true)
+
+creditParCurve = caplib::createCreditParCurve(
+    asOfDate, currency, "BOND_CREDIT",
+    ["CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA"],
+    ["CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP"],
+    ["1Y", "3Y", "5Y"],
+    [0.0080, 0.0100, 0.0120],
+    ["SPOTSTART", "SPOTSTART", "SPOTSTART"],
+    "CR_CREDIT_PAR_CURVE", true)
+
+creditCurve = caplib::buildCreditCurve(
+    asOfDate, creditParCurve[0], discountCurve, "BOND_CREDIT",
+    "BOOTSTRAPPING_METHOD", "CR_CREDIT_CURVE", true)
+
+mktData = caplib::createCrMktDataSet(
+    asOfDate, discountCurve, creditCurve[0], "CR_MKT_NAME", "CR_MKT", true)
+
+cds = caplib::buildCreditDefaultSwap(
+    1000000.0, currency, 2019.06.20, 2024.06.20,
+    "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4,
+    0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY",
+    "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0,
+    "CR_CDS_NAME", "CR_CDS", false)
+
+cdsPricingResult = caplib::priceCreditDefaultSwap(
+    cds, asOfDate, mktData[0], pricingSettings[0], crRisk[0], "", "", true)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>利率市场对象工厂</h2>
 
-<article class="api-card" data-search="createinterestcalcscheduledefinition create a schedule definition for interest calculation. calendars string, frequency string, interestdayconvention string, stubpolicy string, brokenperiodtype string, daterollconvention string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createinterestcalcscheduledefinition create a schedule definition for interest calculation. calendars string, frequency string, interestdayconvention string, stubpolicy string, brokenperiodtype string, daterollconvention string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createinterestcalcscheduledefinition"></a>
@@ -753,13 +1369,16 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>stubPolicy</code> STRING 类型。短长首末期处理规则。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL</code>, <code>FINAL</code>, <code>INITIAL_FINAL_FORWARD</code>, <code>INITIAL_FINAL_BACKWARD</code>。</span></p>
 <p class="param-item"><code>brokenPeriodType</code> STRING 类型。不规则首末期处理类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SHORT</code>, <code>LONG</code>。</span></p>
 <p class="param-item"><code>dateRollConvention</code> STRING 类型。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>EOM</code>, <code>FRN</code>, <code>IMM</code>, <code>IMM_CAD</code>, <code>IMM_AUD</code>, <code>IMM_NZD</code>, <code>SFE</code>, <code>NONE</code>, <code>TBILL</code>。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createInterestCalcScheduleDefinition(
+    "CAL_CFETS", "QUARTERLY", "MODIFIED_FOLLOWING", "INITIAL", "LONG", "NONE", "IR_FIXED_CALC", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createinterestpaymentscheduledefinition create a schedule definition for interest payment timing. calendars string, frequency string, paydaymode string, paydayoffset int, paydayconvention string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createinterestpaymentscheduledefinition create a schedule definition for interest payment timing. calendars string, frequency string, paydaymode string, paydayoffset int, paydayconvention string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createinterestpaymentscheduledefinition"></a>
@@ -780,13 +1399,16 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>payDayMode</code> STRING 类型。付款日生成模式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>IN_ADVANCE</code>, <code>IN_ARREAR</code>。</span></p>
 <p class="param-item"><code>payDayOffset</code> INT 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
 <p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createInterestPaymentScheduleDefinition(
+    "CAL_CFETS", "QUARTERLY", "IN_ARREAR", 0, "MODIFIED_FOLLOWING", "IR_FIXED_PAY", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createinterestratefixingscheduledefinition create a schedule definition for floating-rate fixings. calendars string, frequency string, frequencyratio int, fixingdaymode string, fixingdayoffset int, fixingdayconvention string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createinterestratefixingscheduledefinition create a schedule definition for floating-rate fixings. calendars string, frequency string, frequencyratio int, fixingdaymode string, fixingdayoffset int, fixingdayconvention string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createinterestratefixingscheduledefinition"></a>
@@ -808,10 +1430,13 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>fixingDayMode</code> STRING 类型。定盘日生成模式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>IN_ADVANCE</code>, <code>IN_ARREAR</code>。</span></p>
 <p class="param-item"><code>fixingDayOffset</code> INT 类型。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
 <p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createInterestRateFixingScheduleDefinition(
+    "CAL_CFETS", "QUARTERLY", 1, "IN_ADVANCE", -1, "MODIFIED_PRECEDING", "IR_FLOAT_FIX", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createiborindex create cache and register an ibor index as sdt_ibor_index static data indexname string indextenor string indexccy string calendarlist string or string[] startdelay int daycount string interestdayconvention string daterollconvention string ibortype string handle_or_json returnjson bool">
@@ -832,16 +1457,25 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>indexName</code> STRING 类型。利率指数名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>indexTenor</code> STRING 类型。利率指数期限。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>indexCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>indexCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>calendarList</code> STRING 或 STRING 向量 类型。业务日历名称列表。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
-<p class="param-item"><code>dayCountConvention</code> STRING, optional 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
-<p class="param-item"><code>interestDayConvention</code> STRING, optional 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
-<p class="param-item"><code>dateRollConvention</code> STRING, optional 类型。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>EOM</code>, <code>FRN</code>, <code>IMM</code>, <code>IMM_CAD</code>, <code>IMM_AUD</code>, <code>IMM_NZD</code>, <code>SFE</code>, <code>NONE</code>, <code>TBILL</code>。</span></p>
-<p class="param-item"><code>iborType</code> STRING, optional 类型。IBOR 指数类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>STANDARD_IBOR_INDEX</code>, <code>OVERNIGHT_INDEX</code>。</span></p>
+<p class="param-item"><code>dayCountConvention</code> STRING 类型，可选。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
+<p class="param-item"><code>interestDayConvention</code> STRING 类型，可选。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
+<p class="param-item"><code>dateRollConvention</code> STRING 类型，可选。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>EOM</code>, <code>FRN</code>, <code>IMM</code>, <code>IMM_CAD</code>, <code>IMM_AUD</code>, <code>IMM_NZD</code>, <code>SFE</code>, <code>NONE</code>, <code>TBILL</code>。</span></p>
+<p class="param-item"><code>iborType</code> STRING 类型，可选。IBOR 指数类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>STANDARD_IBOR_INDEX</code>, <code>OVERNIGHT_INDEX</code>。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the business calendar referenced by the index
+caplib::createCalendar("CAL_CFETS")
+
+// 3M SHIBOR index: ACT_360 day count, modified-following adjustment
+iborIndex = caplib::createIborIndex(
+    "CNY_SHIBOR_3M", "3M", "CNY", ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createirlegdefinition create and cache an ir leg definition python style inline schedule arguments handle_or_json returnjson bool">
@@ -861,7 +1495,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>legType</code> STRING 类型。现金流腿类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FIXED_LEG</code>, <code>FLOATING_LEG</code>, <code>FRA_LEG</code>, <code>STRUCTURED_LEG</code>。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 固定腿传空字符串即可；浮动腿/FRA 腿须为可解析的参考指数。包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>paymentDiscountMethod</code> STRING 类型。支付现金流贴现方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>NO_DISCOUNT</code>, <code>DISCOUNT_AT_FLOATING_RATE</code>。</span></p>
@@ -871,21 +1505,29 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>fxConvert</code> BOOL 类型。是否进行外汇折算。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
 <p class="param-item"><code>fxReset</code> BOOL 类型。是否使用外汇重置。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>interestDayConvention</code> STRING 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>interestDayConvention</code> STRING 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>stubPolicy</code> STRING 类型。短长首末期处理规则。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL</code>, <code>FINAL</code>, <code>INITIAL_FINAL_FORWARD</code>, <code>INITIAL_FINAL_BACKWARD</code>。</span></p>
 <p class="param-item"><code>brokenPeriodType</code> STRING 类型。不规则首末期处理类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SHORT</code>, <code>LONG</code>。</span></p>
 <p class="param-item"><code>payDayOffset</code> INT 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>fixingCalendars</code> STRING 或 STRING 向量 类型。定盘日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>fixingFreq</code> STRING 类型。定盘频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>fixingFreq</code> STRING 类型。定盘频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>fixingMode</code> STRING 类型。定盘值处理方式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>IN_ADVANCE</code>, <code>IN_ARREAR</code>。</span></p>
 <p class="param-item"><code>fixingDayOffset</code> INT 类型。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createIrLegDefinition(
+    "FIXED_LEG", "CNY", "ACT_365_FIXED", "",
+    "NO_DISCOUNT", "STANDARD", "INITIAL_EXCHANGE",
+    false, false, false, "CAL_CFETS", "QUARTERLY",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING",
+    "CAL_CFETS", "QUARTERLY", "MODIFIED_PRECEDING", "IN_ADVANCE", 0,
+    "TF_IR_LEG", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createfixedlegdefinition fixed ir leg definition create_fixed_leg_definition handle_or_json returnjson bool">
@@ -904,20 +1546,28 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <p class="return-description">创建的 InterestRateLegDefinition 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。</span></p>
-<p class="param-item"><code>interestDayConvention</code> STRING 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>interestDayConvention</code> STRING 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>stubPolicy</code> STRING 类型。短长首末期处理规则。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL</code>, <code>FINAL</code>, <code>INITIAL_FINAL_FORWARD</code>, <code>INITIAL_FINAL_BACKWARD</code>。</span></p>
 <p class="param-item"><code>brokenPeriodType</code> STRING 类型。不规则首末期处理类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SHORT</code>, <code>LONG</code>。</span></p>
 <p class="param-item"><code>payDayOffset</code> INT 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>notionalExchange</code> STRING 类型。是否交换名义本金。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL_EXCHANGE</code>, <code>INTERMEDIATE_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_EXCHANGE</code>, <code>FINAL_EXCHANGE</code>, <code>INITIAL_FINAL_EXCHANGE</code>, <code>INTERMEDIATE_FINAL_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_FINAL_EXCHANGE</code>。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+calCfets = "CAL_CFETS"
+currency = "CNY"
+caplib::createFixedLegDefinition(
+    currency, calCfets, "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createfloatinglegdefinition floating ir leg definition create_floating_leg_definition handle_or_json returnjson bool">
@@ -936,29 +1586,44 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <p class="return-description">创建的 InterestRateLegDefinition 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>fixingCalendars</code> STRING 或 STRING 向量 类型。定盘日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>fixingFreq</code> STRING 类型。定盘频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>fixingFreq</code> STRING 类型。定盘频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。</span></p>
 <p class="param-item"><code>paymentDiscountMethod</code> STRING 类型。付款金额贴现方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>NO_DISCOUNT</code>, <code>DISCOUNT_AT_FLOATING_RATE</code>。</span></p>
 <p class="param-item"><code>rateCalcMethod</code> STRING 类型。利率计算方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>STANDARD</code>, <code>COMPOUND_AVERAGE</code>, <code>ARITHMETIC_AVERAGE</code>。</span></p>
 <p class="param-item"><code>spread</code> BOOL 类型。利差。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>interestDayConvention</code> STRING 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>interestDayConvention</code> STRING 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>stubPolicy</code> STRING 类型。短长首末期处理规则。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL</code>, <code>FINAL</code>, <code>INITIAL_FINAL_FORWARD</code>, <code>INITIAL_FINAL_BACKWARD</code>。</span></p>
 <p class="param-item"><code>brokenPeriodType</code> STRING 类型。不规则首末期处理类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SHORT</code>, <code>LONG</code>。</span></p>
 <p class="param-item"><code>payDayOffset</code> INT 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
+<p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>fixingMode</code> STRING 类型。定盘值处理方式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>IN_ADVANCE</code>, <code>IN_ARREAR</code>。</span></p>
 <p class="param-item"><code>fixingDayOffset</code> INT 类型。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>notionalExchange</code> STRING, optional 类型。是否交换名义本金。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL_EXCHANGE</code>, <code>INTERMEDIATE_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_EXCHANGE</code>, <code>FINAL_EXCHANGE</code>, <code>INITIAL_FINAL_EXCHANGE</code>, <code>INTERMEDIATE_FINAL_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_FINAL_EXCHANGE</code>。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>notionalExchange</code> STRING 类型，可选。是否交换名义本金。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL_EXCHANGE</code>, <code>INTERMEDIATE_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_EXCHANGE</code>, <code>FINAL_EXCHANGE</code>, <code>INITIAL_FINAL_EXCHANGE</code>, <code>INTERMEDIATE_FINAL_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_FINAL_EXCHANGE</code>。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+calCfets = "CAL_CFETS"
+currency = "CNY"
+caplib::createCalendar(calCfets)
+iborIndex = caplib::createIborIndex(
+    "CNY_SHIBOR_3M", "3M", currency, [calCfets], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+caplib::createFloatingLegDefinition(
+    currency, iborIndex, calCfets, [calCfets],
+    "QUARTERLY", "QUARTERLY", "ACT_360",
+    "NO_DISCOUNT", "STANDARD", false,
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING",
+    "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "IR_FLOATING_LEG", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createirvanillainstrumenttemplate create cache register generic vanilla ir instrument template static data handle_or_json returnjson bool">
@@ -969,7 +1634,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
       <h4 class="api-subheading">语法</h4>
       <p class="full-signature"><code>caplib::createIrVanillaInstrumentTemplate(instType, instName, startConvention, startDelay, legDefinitions, handle[, returnJson])</code></p>
       <h4 class="api-subheading">详情</h4>
-      <p class="api-description">创建并缓存标准利率工具模板。函数验证并转换字段，构造 <code>InterestRateInstrumentTemplate</code> protobuf 并存入 ObjectCache，供后续分析使用。</p><p class="validity-note">> **服务端支持范围（实测）：** 下列 25 个类型会被静态数据服务拒收（`not find value`），不能用于本接口：FX_TIME_OPTION、FX_DIGITAL_OPTION、FX_QUANTO_OPTION、FX_TOUCH_OPTION、FX_BARRIER_OPTION、FX_VANILLA_STRATEGY、FX_TOUCH_QUANTO_OPTION、FX_DIGITAL_QUANTO_OPTION（FX 期权族）；EQ_EUROPEAN_OPTION、EQ_AMERICAN_OPTION、EQ_SPOT、EQ_VANILLA_OPTION、EQ_DIGITAL_OPTION、EQ_BARRIER_OPTION、EQ_RANGE_ACCRUAL_OPTION、EQ_TOUCH_OPTION、EQ_QUANTO_OPTION（权益）；CM_EUROPEAN_OPTION、CM_AMERICAN_OPTION、CM_VANILLA_OPTION、CM_ASIAN_OPTION、CM_DIGITAL_OPTION、CM_DIGITAL_ASIAN_OPTION（商品期权）；PM_SPOT、PM_SWAP（贵金属）。其余 IR 域类型（DEPOSIT、FRA、IR_VANILLA_SWAP、IR_CAP_FLOOR、IR_BOND、IR_FUTURE*、IR_EUROPEAN_SWAPTION 等）与 FX 即期/远期/掉期/NDF 均可注册。</p>
+      <p class="api-description">创建并缓存标准利率工具模板。函数验证并转换字段，构造 <code>InterestRateInstrumentTemplate</code> protobuf 并存入 ObjectCache，供后续分析使用。</p>
     </div>
 
   </div>
@@ -982,10 +1647,37 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>startConvention</code> STRING 类型。工具起息约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
 <p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
 <p class="param-item"><code>legDefinitions</code> STRING 向量 类型。现金流腿定义对象或句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the CNY calendar and the 3M SHIBOR index
+caplib::createCalendar("CAL_CFETS")
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+iborIndex = caplib::createIborIndex(
+    curveName, "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+
+// Fixed and floating leg definitions
+fixedLeg = caplib::createFixedLegDefinition(
+    currency, "CAL_CFETS", "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
+floatingLeg = caplib::createFloatingLegDefinition(
+    currency, iborIndex, "CAL_CFETS", ["CAL_CFETS"],
+    "QUARTERLY", "QUARTERLY", "ACT_360",
+    "NO_DISCOUNT", "STANDARD", false,
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING",
+    "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "IR_FLOATING_LEG", false)
+
+// Vanilla swap template holding both legs
+swapTemplate = caplib::createIrVanillaInstrumentTemplate(
+    "IR_VANILLA_SWAP", "CNY_SWAP_TPL", "SPOTSTART", 1,
+    [fixedLeg, floatingLeg], "CNY_SWAP_TPL", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createdepotemplate deposit template create_depo_template sdt_ir_vanilla_instrument handle_or_json returnjson bool">
@@ -1005,17 +1697,24 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>startDelay</code> INT, optional 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
-<p class="param-item"><code>dayCountConvention</code> STRING, optional 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。</span></p>
-<p class="param-item"><code>interestDayConvention</code> STRING, optional 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>payDayOffset</code> INT, optional 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>payDayConvention</code> STRING, optional 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>startConvention</code> STRING, optional 类型。工具起息约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
+<p class="param-item"><code>startDelay</code> INT 类型，可选。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
+<p class="param-item"><code>dayCountConvention</code> STRING 类型，可选。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。</span></p>
+<p class="param-item"><code>interestDayConvention</code> STRING 类型，可选。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>payDayOffset</code> INT 类型，可选。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
+<p class="param-item"><code>payDayConvention</code> STRING 类型，可选。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>startConvention</code> STRING 类型，可选。工具起息约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+calCfets = "CAL_CFETS"
+caplib::createCalendar(calCfets)
+currency = "CNY"
+instName = "CNY_DEPO_1M"
+caplib::createDepoTemplate(
+    instName, currency, calCfets, 0, "ACT_360", "MODIFIED_FOLLOWING", 0, "FOLLOWING", "SPOTSTART", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createfratemplate fra template create_fra_template sdt_ir_vanilla_instrument handle_or_json returnjson bool">
@@ -1036,20 +1735,30 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>fixingCalendars</code> STRING 或 STRING 向量 类型。定盘日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>dayCountConvention</code> STRING, optional 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。</span></p>
-<p class="param-item"><code>paymentDiscountMethod</code> STRING, optional 类型。付款金额贴现方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>NO_DISCOUNT</code>, <code>DISCOUNT_AT_FLOATING_RATE</code>。</span></p>
-<p class="param-item"><code>interestDayConvention</code> STRING, optional 类型。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>payDayOffset</code> INT, optional 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>payDayConvention</code> STRING, optional 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>fixingDayConvention</code> STRING, optional 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。</span></p>
-<p class="param-item"><code>fixingDayOffset</code> INT, optional 类型。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
+<p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>dayCountConvention</code> STRING 类型，可选。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。</span></p>
+<p class="param-item"><code>paymentDiscountMethod</code> STRING 类型，可选。付款金额贴现方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>NO_DISCOUNT</code>, <code>DISCOUNT_AT_FLOATING_RATE</code>。</span></p>
+<p class="param-item"><code>interestDayConvention</code> STRING 类型，可选。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>payDayOffset</code> INT 类型，可选。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
+<p class="param-item"><code>payDayConvention</code> STRING 类型，可选。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>fixingDayConvention</code> STRING 类型，可选。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
+<p class="param-item"><code>fixingDayOffset</code> INT 类型，可选。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createCalendar("CAL_CFETS")
+iborIndex = caplib::createIborIndex(
+    "CNY_SHIBOR_3M", "3M", "CNY", ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+caplib::createFraTemplate(
+    "FRA_TEMPLATE", iborIndex, "CNY", "CAL_CFETS", ["CAL_CFETS"], "QUARTERLY",
+    "ACT_360", "NO_DISCOUNT", "MODIFIED_FOLLOWING", 0,
+    "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING", -1, true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createirvanillaswaptemplate vanilla swap template create_ir_vanilla_swap_template sdt_ir_vanilla_instrument handle_or_json returnjson bool">
@@ -1058,7 +1767,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
       <a id="createirvanillaswaptemplate"></a>
       <h3><code>createIrVanillaSwapTemplate</code></h3>
       <h4 class="api-subheading">语法</h4>
-      <p class="full-signature"><code>caplib::createIrVanillaSwapTemplate(instName, startDelay INT or, leg1Definition, leg2Definition, startConvention[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createIrVanillaSwapTemplate(instName, startDelay, leg1Definition, leg2Definition, startConvention[, returnJson])</code></p>
       <h4 class="api-subheading">详情</h4>
       <p class="api-description">创建并缓存标准利率互换模板。函数验证并转换字段，构造 <code>InterestRateInstrumentTemplate</code> protobuf 并存入 ObjectCache，供后续分析使用。</p>
     </div>
@@ -1069,16 +1778,37 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>startDelay</code> INT or STRING 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
+<p class="param-item"><code>startDelay</code> INT 或 STRING 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
 <p class="param-item"><code>leg1Definition</code> STRING 类型。第一条现金流腿定义对象或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>leg2Definition</code> STRING 类型。第二条现金流腿定义对象或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>startConvention</code> STRING 类型。工具起息约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createCalendar("CAL_CFETS")
+currency = "CNY"
+curveName = "CNY_SWAP_TPL"
+iborIndex = caplib::createIborIndex(
+    "CNY_SHIBOR_3M", "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+fixedLeg = caplib::createFixedLegDefinition(
+    currency, "CAL_CFETS", "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
+floatingLeg = caplib::createFloatingLegDefinition(
+    currency, iborIndex, "CAL_CFETS", ["CAL_CFETS"],
+    "QUARTERLY", "QUARTERLY", "ACT_360",
+    "NO_DISCOUNT", "STANDARD", false,
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING",
+    "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "IR_FLOATING_LEG", false)
+caplib::createIrVanillaSwapTemplate(
+    curveName, 1, fixedLeg, floatingLeg, "SPOTSTART", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildirvanillainstrument build and cache a vanilla ir instrument from a template. payreceive string, cpnrate double, spread double, startdate date, maturitydate date, insttemplate string, nominal double, legfixings string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildirvanillainstrument build and cache a vanilla ir instrument from a template. payreceive string, cpnrate double, spread double, startdate date, maturitydate date, insttemplate string, nominal double, legfixings string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildirvanillainstrument"></a>
@@ -1102,10 +1832,41 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>instTemplate</code> STRING 类型。工具模板对象或模板句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>legFixings</code> STRING 类型。各现金流腿使用的定盘值对象或数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the CNY calendar used by schedules and the index
+caplib::createCalendar("CAL_CFETS")
+currency = "CNY"
+curveName = "CNY_SHIBOR_3M"
+
+// 3M SHIBOR index plus fixed and floating leg definitions
+iborIndex = caplib::createIborIndex(
+    curveName, "3M", currency, ["CAL_CFETS"], 1,
+    "ACT_360", "MODIFIED_FOLLOWING",
+    "INVALID_DATE_ROLL_CONVENTION", "STANDARD_IBOR_INDEX", false)
+fixedLeg = caplib::createFixedLegDefinition(
+    currency, "CAL_CFETS", "QUARTERLY", "ACT_365_FIXED",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
+floatingLeg = caplib::createFloatingLegDefinition(
+    currency, iborIndex, "CAL_CFETS", ["CAL_CFETS"],
+    "QUARTERLY", "QUARTERLY", "ACT_360",
+    "NO_DISCOUNT", "STANDARD", false,
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING",
+    "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "IR_FLOATING_LEG", false)
+
+// Assemble the legs into a vanilla swap template
+swapTemplate = caplib::createIrVanillaSwapTemplate(
+    curveName, 1, fixedLeg, floatingLeg, "SPOTSTART", false)
+
+// Build a pay-fixed 1Y swap on 1,000,000 CNY notional
+swap = caplib::buildIrVanillaInstrument(
+    "PAY", 0.05, 0.0, 2022.03.07, 2023.03.07,
+    swapTemplate, 1000000.0, "", "IR_SWAP", false)</code></pre></div>
 </article>
 
 
@@ -1130,7 +1891,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>bondType</code> STRING 类型。债券类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FIXED_COUPON_BOND</code>, <code>FLOATING_COUPON_BOND</code>, <code>ZERO_COUPON_BOND</code>。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>calendar</code> STRING 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ANNUAL</code>, <code>SEMIANNUAL</code>, <code>EVERY_FOURTH_MONTH</code>, <code>QUARTERLY</code>, <code>BIMONTHLY</code>, <code>MONTHLY</code>, <code>EVERY_FOURTH_WEEK</code>, <code>BIWEEKLY</code>, <code>WEEKLY</code>, <code>DAILY</code>, <code>ONCE</code>, <code>OTHER_FREQUENCY</code>。</span></p>
@@ -1148,7 +1909,15 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+caplib::createBondLegDefinition(
+    "FIXED_COUPON_BOND", 1, currency, "ACT_365_FIXED", "CAL_CFETS",
+    "ANNUAL", "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "", "", "ANNUAL",
+    "MODIFIED_FOLLOWING", "IN_ADVANCE", -1, "FI_BOND_LEG", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createvanillabondtemplate create and cache a vanilla-bond template and register sdt_vanilla_bond static data. instname string, vanillabondtype string, issuedate date, settlementdays int, startdate date, maturity string, rate double, currency string, issueprice double, daycount string, calendar string, frequency string, interestdayconvention string, stubpolicy string, brokenperiodtype string, paydayoffset int, paydayconvention string, refindex string, fixingcalendars string or string[], fixingfreq string, fixingdayconvention string, fixingmode string, fixingdayoffset int, excouponperiod string, excouponcalendar string, excoupondayconvention string, excouponendofmonth bool, notionaltype string, recoveryrate double handle_or_json returnjson bool">
@@ -1174,7 +1943,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>maturity</code> STRING 类型。到期期限或到期日。<br><span class="validity-note"><strong>有效性:</strong> 值必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，字符串解析不保留负号。</span></p>
 <p class="param-item"><code>rate</code> DOUBLE 类型。利率或票息率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>issuePrice</code> DOUBLE 类型。发行价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>calendar</code> STRING 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
@@ -1194,14 +1963,26 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>exCouponCalendar</code> STRING 类型。除息日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>exCouponDayConvention</code> STRING 类型。除息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
 <p class="param-item"><code>exCouponEndOfMonth</code> BOOL 类型。除息期是否使用月末规则。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>notionalType</code> STRING, optional 类型。名义本金类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CONST_NOTIONAL</code>, <code>AMORTISING_NOTIONAL</code>, <code>ACCRETING_NOTIONAL</code>。</span></p>
-<p class="param-item"><code>recoveryRate</code> DOUBLE, optional 类型。回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；包装器仅检查类型。</span></p>
+<p class="param-item"><code>notionalType</code> STRING 类型，可选。名义本金类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CONST_NOTIONAL</code>, <code>AMORTISING_NOTIONAL</code>, <code>ACCRETING_NOTIONAL</code>。</span></p>
+<p class="param-item"><code>recoveryRate</code> DOUBLE 类型，可选。回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；包装器仅检查类型。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createVanillaBondTemplate(
+    "CNY_TREAS_CPN_BOND", "FIXED_COUPON_BOND",
+    2020.07.22, 1, 2020.07.22, "5Y",
+    0.03, "CNY", 100.0,
+    "ACT_365_FIXED", "CAL_CFETS", "ANNUAL",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "",
+    "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+    "INVALID_DATE_GENERATION_MODE", -1,
+    "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+    "CONST_NOTIONAL", 0.0, false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildvanillabond build and cache a vanilla bond from a template. nominal double, insttemplate string, fixings string, startdate date, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildvanillabond build and cache a vanilla bond from a template. nominal double, insttemplate string, fixings string, startdate date, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildvanillabond"></a>
@@ -1221,10 +2002,27 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>instTemplate</code> STRING 类型。工具模板对象或模板句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>fixings</code> STRING 类型。历史定盘值对象或数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+currency = "CNY"
+calCfets = "CAL_CFETS"
+caplib::createCalendar(calCfets)
+bondTemplate = caplib::createVanillaBondTemplate(
+    "cny_treas_cpn_bond_200014", "FIXED_COUPON_BOND",
+    2020.10.09, 1, 2020.10.10, "5Y",
+    2.15e-2, currency, 100.0,
+    "ACT_365_FIXED", calCfets, "ANNUAL",
+    "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+    0, "MODIFIED_FOLLOWING", "",
+    "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+    "INVALID_DATE_GENERATION_MODE", -1,
+    "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+    "CONST_NOTIONAL", 0.0, false)
+caplib::buildVanillaBond(
+    1000000.0, bondTemplate, "", 2020.10.10, "FI_VANILLA_BOND", false)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>信用与商品市场对象工厂</h2>
@@ -1235,7 +2033,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
       <a id="createcdstemplate"></a>
       <h3><code>createCdsTemplate</code></h3>
       <h4 class="api-subheading">语法</h4>
-      <p class="full-signature"><code>caplib::createCdsTemplate(instName, startDelay, settlementType, referencePrice, leverage, creditProtectionType, recoveryRate, creditPremiumType, dayCountConvention, frequency, businessDayConvention, calendars, rebateAccrual BOOL or[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::createCdsTemplate(instName, startDelay, settlementType, referencePrice, leverage, creditProtectionType, recoveryRate, creditPremiumType, dayCountConvention, frequency, businessDayConvention, calendars, rebateAccrual[, returnJson])</code></p>
       <h4 class="api-subheading">详情</h4>
       <p class="api-description">创建并缓存信用违约互换模板。函数验证并转换字段，构造 <code>CreditInstrumentTemplate</code> protobuf 并存入 ObjectCache，供后续分析使用。</p>
     </div>
@@ -1257,13 +2055,20 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。任何其他字符串均回退到函数指定的默认频率。</span></p>
 <p class="param-item"><code>businessDayConvention</code> STRING 类型。营业日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
 <p class="param-item"><code>calendars</code> STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>rebateAccrual</code> BOOL or INT 类型。是否返还应计利息。<br><span class="validity-note"><strong>有效性:</strong> 接受 BOOL 或 INT；0 为 false，非零为 true。</span></p>
+<p class="param-item"><code>rebateAccrual</code> BOOL 或 INT 类型。是否返还应计利息。<br><span class="validity-note"><strong>有效性:</strong> 接受 BOOL 或 INT；0 为 false，非零为 true。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createCalendar("CAL_CFETS")
+cdsTemplate = caplib::createCdsTemplate(
+    "DOC_CDS_TPL", "1d", "CASH_SETTLEMENT", 0.0, 1.0,
+    "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD",
+    "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, false)
+print(cdsTemplate)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildcreditdefaultswap build and cache a cds instrument. nominal double, currency string, issuedate date, maturity date, protectionlegpayreceive string, protectionlegsettlementtype string, protectionlegreferenceprice double, protectionlegleverage double, creditprotectiontype string, protectionlegrecoveryrate double, couponrate double, creditpremiumtype string, daycountconvention string, frequency string, businessdayconvention string, calendars string, upfrontrate double, rebateaccrual bool, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildcreditdefaultswap build and cache a cds instrument. nominal double, currency string, issuedate date, maturity date, protectionlegpayreceive string, protectionlegsettlementtype string, protectionlegreferenceprice double, protectionlegleverage double, creditprotectiontype string, protectionlegrecoveryrate double, couponrate double, creditpremiumtype string, daycountconvention string, frequency string, businessdayconvention string, calendars string, upfrontrate double, rebateaccrual bool, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildcreditdefaultswap"></a>
@@ -1280,7 +2085,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>issueDate</code> DATE 类型。发行日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>maturity</code> DATE 类型。到期期限或到期日。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>protectionLegPayReceive</code> STRING 类型。保护腿支付或收取方向。<br><span class="validity-note"><strong>有效性:</strong> 仅接受精确值 <code>PAY</code> 或 <code>RECEIVE</code>。</span></p>
@@ -1298,15 +2103,24 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>upfrontRate</code> DOUBLE 类型。前端费用率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>rebateAccrual</code> INT 类型。是否返还应计利息。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+caplib::buildCreditDefaultSwap(
+    1000000.0, currency, 2019.06.20, 2024.06.20,
+    "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4,
+    0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY",
+    "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0,
+    "CR_CDS_NAME", "CR_CDS", false)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>资产域市场数据与设置</h2>
 
-<article class="api-card" data-search="createbondyieldcurvebuildsettings create and cache bond yield-curve build settings. curvename string, curvetype string, interpmethod string, extrapmethod string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createbondyieldcurvebuildsettings create and cache bond yield-curve build settings. curvename string, curvetype string, interpmethod string, extrapmethod string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createbondyieldcurvebuildsettings"></a>
@@ -1326,13 +2140,21 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>curveType</code> STRING 类型。曲线值类型，例如零利率、贴现因子或利差。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ZERO_RATE</code>, <code>LOG_DISCOUNT</code>, <code>FORWARD_RATE</code>。</span></p>
 <p class="param-item"><code>interpMethod</code> STRING 类型。插值方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>SABR_INTERP</code>, <code>SVI_INTERP</code>, <code>LOG_MONEYNESS_CUBIC_SPLINE_INTERP</code>, <code>SABR_NORMAL_INTERP</code>, <code>QUADRATIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。</span></p>
 <p class="param-item"><code>extrapMethod</code> STRING 类型。外推方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+cnyTreasStdCfetsName = "CAL_CFETS"
+
+cnyTreasStdCfets = "CAL_CFETS"
+caplib::createBondYieldCurveBuildSettings(
+    cnyTreasStdCfetsName, "ZERO_RATE", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CNY_TREAS_STD_CFETS_BUILD_SETTINGS", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfimktdataset create and cache a fixed-income market-data set. asofdate date, discountcurve string, creditcurve string, underlyingdiscountcurve string, underlyingincomecurve string, underlyingforwardcurve string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfimktdataset create and cache a fixed-income market-data set. asofdate date, discountcurve string, creditcurve string, underlyingdiscountcurve string, underlyingincomecurve string, underlyingforwardcurve string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfimktdataset"></a>
@@ -1355,13 +2177,25 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>underlyingIncomeCurve</code> STRING 类型。标的收益曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>underlyingForwardCurve</code> STRING 类型。标的远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+discountCurve = caplib::createFlatIrYieldCurve(
+    asOfDate, "CNY", 0.02, "FI_TREAS_CURVE", false)
+creditCurve = caplib::createCreditCurve(
+    asOfDate, [2022.02.21, 2027.02.21], [0.002, 0.003],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "FI_CREDIT_CURVE", "FI_CREDIT_CURVE", false)
+caplib::createFiMktDataSet(
+    asOfDate, discountCurve, creditCurve,
+    discountCurve, discountCurve, discountCurve,
+    "FI_MKT_NAME", "FI_MKT", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createbondmktdataset create and cache a bond market-data set. asofdate date, discountcurve string, creditcurve string, forwardcurve string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createbondmktdataset create and cache a bond market-data set. asofdate date, discountcurve string, creditcurve string, forwardcurve string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createbondmktdataset"></a>
@@ -1382,13 +2216,24 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>forwardCurve</code> STRING 类型。远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+currency = "CNY"
+discountCurve = caplib::createFlatIrYieldCurve(asOfDate, "CNY", 0.02, "CNY_DISCOUNT", false)
+creditCurve = caplib::createCreditCurve(
+    asOfDate, [2022.02.21, 2027.02.21], [0.002, 0.003],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "FI_CREDIT_CURVE", "FI_CREDIT_CURVE", false)
+caplib::createBondMktDataSet(
+    asOfDate, discountCurve, creditCurve, discountCurve,
+    "FI_BOND_MKT_NAME", "FI_BOND_MKT", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfirisksettings create and cache fixed-income 风险设置。ircurvesettings string, cscurvesettings string, thetasettings string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfirisksettings create and cache fixed-income 风险设置。ircurvesettings string, cscurvesettings string, thetasettings string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfirisksettings"></a>
@@ -1408,13 +2253,21 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>csCurveSettings</code> STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>thetaSettings</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 1.0e-4, 0, "FI_IR_RISK", false)
+csCurveRisk = caplib::createCreditCurveRiskSettings(
+    1, 1, 1.0e-4, 0, 1, 1.0e-4, 0, "FI_CREDIT_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0/365.0, "FI_THETA_RISK", false)
+caplib::createFiRiskSettings(
+    irCurveRisk, csCurveRisk, thetaRisk, "FI_RISK_NAME", "FI_RISK", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createvanillabondrisksettings create and cache vanilla-bond 风险设置。dv01 string, cs01 string, theta bool, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createvanillabondrisksettings create and cache vanilla-bond 风险设置。dv01 string, cs01 string, theta bool, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createvanillabondrisksettings"></a>
@@ -1434,13 +2287,16 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>cs01</code> STRING 类型。是否计算 CS01 信用利差风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>theta</code> BOOL 类型。是否计算 Theta 风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createVanillaBondRiskSettings(
+    "", "", 1, "FI_VANILLA_BOND_RISK_NAME", "FI_VANILLA_BOND_RISK", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createcdspricingsettings create and cache cds 定价设置。pricingcurrency string, includecurrentflow bool, cashflows bool, includesettlementflow bool, numericalfix string, accrualbias string, fwdsincpnperiod string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createcdspricingsettings create and cache cds 定价设置。pricingcurrency string, includecurrentflow bool, cashflows bool, includesettlementflow bool, numericalfix string, accrualbias string, fwdsincpnperiod string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createcdspricingsettings"></a>
@@ -1456,7 +2312,7 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <p class="return-description">创建的 PricingSettings 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>pricingCurrency</code> STRING 类型。定价输出使用的币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>pricingCurrency</code> STRING 类型。定价输出使用的币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>includeCurrentFlow</code> INT 类型。估值输出中是否包含当前现金流。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p>
 <p class="param-item"><code>cashFlows</code> INT 类型。定价结果中是否包含详细现金流输出。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p>
 <p class="param-item"><code>includeSettlementFlow</code> INT 类型。估值输出中是否包含结算现金流。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p>
@@ -1464,13 +2320,19 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>accrualBias</code> STRING 类型。应计利息偏差处理方式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>HALFDAYBIAS</code>, <code>NOBIAS</code>。</span></p>
 <p class="param-item"><code>fwdsInCpnPeriod</code> STRING 类型。控制票息期间内远期利率处理方式的约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FLAT</code>, <code>PIECEWISE</code>。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+caplib::createCdsPricingSettings(
+    currency, 0, 1, 0, "TAYLOR", "HALFDAYBIAS", "PIECEWISE",
+    "CR_PRICING_NAME", "CR_PRICING", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createcrmktdataset create and cache a credit market-data set. asofdate date, discountcurve string, creditcurve string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createcrmktdataset create and cache a credit market-data set. asofdate date, discountcurve string, creditcurve string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createcrmktdataset"></a>
@@ -1490,13 +2352,47 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2020.02.21
+currency = "CNY"
+caplib::createCalendar("CAL_CFETS")
+
+caplib::createCdsTemplate(
+    "CFETS-SHCH-GTJA", "1d", "CASH_SETTLEMENT", 0.0, 1.0,
+    "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD",
+    "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
+
+discountCurve = caplib::createIrYieldCurve(
+    asOfDate,
+    [2020.03.22, 2020.05.21, 2020.08.22, 2021.02.21, 2022.02.21,
+     2023.02.21, 2024.02.21, 2025.02.21, 2027.02.21, 2030.02.21],
+    [0.0166, 0.0183, 0.0198, 0.0212, 0.0234,
+     0.0256, 0.0268, 0.0280, 0.0294, 0.0305],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CN_TREAS", "CR_DISCOUNT_CURVE", false)
+
+creditParCurve = caplib::createCreditParCurve(
+    asOfDate, currency, "BOND_CREDIT",
+    ["CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA", "CFETS-SHCH-GTJA"],
+    ["CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP", "CREDIT_DEFAULT_SWAP"],
+    ["1Y", "3Y", "5Y"],
+    [0.0080, 0.0100, 0.0120],
+    ["SPOTSTART", "SPOTSTART", "SPOTSTART"],
+    "CR_CREDIT_PAR_CURVE", true)
+creditCurve = caplib::buildCreditCurve(
+    asOfDate, creditParCurve[0], discountCurve, "BOND_CREDIT",
+    "BOOTSTRAPPING_METHOD", "CR_CREDIT_CURVE", true)
+
+crMkt = caplib::createCrMktDataSet(
+    asOfDate, discountCurve, creditCurve[0], "CR_MKT_NAME", "CR_MKT", true)
+print(crMkt)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createcrrisksettings create and cache credit 风险设置。ircurvesettings string, cscurvesettings string, thetasettings string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createcrrisksettings create and cache credit 风险设置。ircurvesettings string, cscurvesettings string, thetasettings string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createcrrisksettings"></a>
@@ -1516,14 +2412,23 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>csCurveSettings</code> STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>thetaSettings</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// 数值同 test/cr/test_createCrRiskSettings.dos 的 setup
+irRisk = caplib::createIrCurveRiskSettings(
+    1, 0, 0, 1.0e-4, 5.0e-1, 0, 1, 1.0e-4, 0, "CR_IR_RISK", false)
+creditRisk = caplib::createCreditCurveRiskSettings(
+    1, 0, 1.0e-4, 0, 1, 1.0e-4, 0, "CR_CREDIT_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0 / 365.0, "CR_THETA_RISK", false)
+caplib::createCrRiskSettings(
+    irRisk, creditRisk, thetaRisk, "CR_RISK_NAME", "CR_RISK", true)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>曲线查询与平坦曲线工具</h2>
-<article class="api-card" data-search="createassetyieldcurve 根据对齐的日期与命名支柱以及所选插值、外推、日计数和复利方式创建资产收益率曲线。referencedate date pillardates date[] pillarvalues double[] interp string extrap string dayCountConvention string compounding string pillarnames string[] curvename string handle string returnjson bool">
+<article class="api-card" data-search="createassetyieldcurve 根据对齐的日期与命名支柱以及所选插值、外推、日计数和复利方式创建资产收益率曲线。 date pillardates date[] pillarvalues double[] interp string extrap string dayCountConvention string compounding string pillarnames string[] curvename string handle string returnjson bool">
   <div class="api-card-head">
     <div><a id="createassetyieldcurve"></a><h3><code>createAssetYieldCurve</code></h3>
       <h4 class="api-subheading">语法</h4>
@@ -1547,9 +2452,18 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br/><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.07.22
+pillarDates = [2021.07.26, 2022.07.22]
+pillarValues = [0.02, 0.025]
+caplib::createAssetYieldCurve(
+    asOfDate, pillarDates, pillarValues,
+    "LINEAR_INTERP", "FLAT_EXTRAP", "ACT_365_FIXED",
+    "CONTINUOUS_COMPOUNDING", ["1D", "3Y"],
+    "AN_ASSET_YIELD_CURVE", "AN_ASSET_YIELD_CURVE", false)</code></pre></div>
 </article>
-<article class="api-card" data-search="createflatiryieldcurve 创建零利率 ir 曲线，在整个期限范围应用同一连续复利年利率。referencedate date currency string rate double handle string returnjson bool">
+<article class="api-card" data-search="createflatiryieldcurve 创建零利率 ir 曲线，在整个期限范围应用同一连续复利年利率。 date currency string rate double handle string returnjson bool">
   <div class="api-card-head">
     <div><a id="createflatiryieldcurve"></a><h3><code>createFlatIrYieldCurve</code></h3>
       <h4 class="api-subheading">语法</h4>
@@ -1562,14 +2476,18 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
   <p class="return-description">创建的 IrYieldCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open><summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>currency</code> STRING 类型。币种代码。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>rate</code> DOUBLE 类型。利率或票息率。<br/><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br/><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createFlatIrYieldCurve(asOfDate, "CNY", 0.02, "AN_FLAT_IR_CURVE", false)</code></pre></div>
 </article>
-<article class="api-card" data-search="createflatcreditcurve 在生成期限结构的两端应用同一风险率/利差值，创建平坦 creditcurve。referencedate date hazardrate double handle string returnjson bool">
+<article class="api-card" data-search="createflatcreditcurve 在生成期限结构的两端应用同一风险率/利差值，创建平坦 creditcurve。 date hazardrate double handle string returnjson bool">
   <div class="api-card-head">
     <div><a id="createflatcreditcurve"></a><h3><code>createFlatCreditCurve</code></h3>
       <h4 class="api-subheading">语法</h4>
@@ -1586,7 +2504,11 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br/><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createFlatCreditCurve(asOfDate, 0.002, "AN_FLAT_CREDIT_CURVE", false)</code></pre></div>
 </article>
 <article class="api-card" data-search="getdiscountfactor 根据缓存的 iryieldcurve 计算给定日期的贴现因子，或计算多个日期的贴现因子。ircurvehandle string dates date[]">
   <div class="api-card-head">
@@ -1603,7 +2525,15 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
     <div class="param-list"><p class="param-item"><code>irCurveHandle</code> STRING 类型。所引用具体类的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须非空并解析为所需 protobuf 类的现有 ObjectCache 条目。</span></p>
 <p class="param-item"><code>dates</code> DATE 向量 类型。请求曲线值的日期；结果第 i 个元素对应 dates[i]。<br><span class="validity-note"><strong>有效性:</strong> 必须是无空值 DATE 向量。单日使用单元素向量，多日使用更长向量；不接受 DATE 标量。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+irAsOfDate = 2022.03.09
+irCurrency = "CNY"
+irCurve = caplib::createIrYieldCurve(
+    irAsOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", irCurrency, "CNY_SHIBOR_3M", "IR_CHAIN_CURVE", false)
+caplib::getDiscountFactor(irCurve, [2025.03.10])</code></pre></div>
 </article>
 <article class="api-card" data-search="getzerorate 根据缓存的 iryieldcurve 计算一个或多个指定日期的零利率。ircurvehandle string dates date[]">
   <div class="api-card-head">
@@ -1620,7 +2550,15 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
     <div class="param-list"><p class="param-item"><code>irCurveHandle</code> STRING 类型。所引用具体类的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须非空并解析为所需 protobuf 类的现有 ObjectCache 条目。</span></p>
 <p class="param-item"><code>dates</code> DATE 向量 类型。请求曲线值的日期；结果第 i 个元素对应 dates[i]。<br><span class="validity-note"><strong>有效性:</strong> 必须是无空值 DATE 向量。单日使用单元素向量，多日使用更长向量；不接受 DATE 标量。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+irAsOfDate = 2022.03.09
+irCurrency = "CNY"
+irCurve = caplib::createIrYieldCurve(
+    irAsOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", irCurrency, "CNY_SHIBOR_3M", "IR_CHAIN_CURVE", false)
+caplib::getZeroRate(irCurve, [2025.03.10])</code></pre></div>
 </article>
 <article class="api-card" data-search="getfwdrate 根据缓存的 iryieldcurve，计算从每个指定日期开始、对应给定年化期限的远期利率。ircurvehandle string dates date[] tenor double">
   <div class="api-card-head">
@@ -1638,7 +2576,15 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
 <p class="param-item"><code>dates</code> DATE 向量 类型。请求曲线值的日期；结果第 i 个元素对应 dates[i]。<br><span class="validity-note"><strong>有效性:</strong> 必须是无空值 DATE 向量。单日使用单元素向量，多日使用更长向量；不接受 DATE 标量。</span></p>
 <p class="param-item"><code>tenor</code> DOUBLE 类型。以年化比例表示的远期间隔。<br><span class="validity-note"><strong>有效性:</strong> 业务有效值须严格为正且有限；包装器仅检查 DOUBLE 类型。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+irAsOfDate = 2022.03.09
+irCurrency = "CNY"
+irCurve = caplib::createIrYieldCurve(
+    irAsOfDate, [2022.03.10, 2025.03.10], [0.02, 0.025],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", irCurrency, "CNY_SHIBOR_3M", "IR_CHAIN_CURVE", false)
+caplib::getFwdRate(irCurve, [2025.03.10], 0.25)</code></pre></div>
 </article>
 <article class="api-card" data-search="getsurvivalprobability 根据缓存的 creditcurve 计算一个或多个指定日期的存活概率。creditcurvehandle string dates date[]">
   <div class="api-card-head">
@@ -1655,7 +2601,12 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
     <div class="param-list"><p class="param-item"><code>creditCurveHandle</code> STRING 类型。所引用具体类的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须非空并解析为所需 protobuf 类的现有 ObjectCache 条目。</span></p>
 <p class="param-item"><code>dates</code> DATE 向量 类型。请求曲线值的日期；结果第 i 个元素对应 dates[i]。<br><span class="validity-note"><strong>有效性:</strong> 必须是无空值 DATE 向量。单日使用单元素向量，多日使用更长向量；不接受 DATE 标量。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// 平坦信用曲线：SP(t) = exp(-h*t)，h = 0.002
+asOfDate = 2020.02.21
+flatCreditCurve = caplib::createFlatCreditCurve(asOfDate, 0.002, "FLAT_CREDIT_CURVE", false)
+caplib::getSurvivalProbability(flatCreditCurve, [2020.02.21, 2021.02.20])</code></pre></div>
 </article>
 <article class="api-card" data-search="getcreditspread 根据缓存的 creditcurve 计算一个或多个指定日期的信用利差。creditcurvehandle string dates date[]">
   <div class="api-card-head">
@@ -1672,7 +2623,12 @@ pricingJson = pricingResult[1];</code></pre></section><div id="api-reference" cl
     <div class="param-list"><p class="param-item"><code>creditCurveHandle</code> STRING 类型。所引用具体类的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须非空并解析为所需 protobuf 类的现有 ObjectCache 条目。</span></p>
 <p class="param-item"><code>dates</code> DATE 向量 类型。请求曲线值的日期；结果第 i 个元素对应 dates[i]。<br><span class="validity-note"><strong>有效性:</strong> 必须是无空值 DATE 向量。单日使用单元素向量，多日使用更长向量；不接受 DATE 标量。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// 平坦信用曲线的信用利差恒等于风险率 0.002
+asOfDate = 2020.02.21
+flatCreditCurve = caplib::createFlatCreditCurve(asOfDate, 0.002, "FLAT_CREDIT_CURVE", false)
+caplib::getCreditSpread(flatCreditCurve, [2020.05.21, 2021.02.20])</code></pre></div>
 </article>
 </section>
 <script>

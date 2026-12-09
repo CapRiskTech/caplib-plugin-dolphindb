@@ -10,23 +10,17 @@
 <body>
   <nav class="top-nav"><a class="brand" href="index.html">CAPLIB</a><span class="top-label">用户指南与 API 参考</span><span class="lang-switch"><a href="../equity.html">English</a><span class="lang-active">中文</span></span></nav>
   <div class="shell">
-    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child active" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child active" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="../market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
+    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child active" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child active" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
     <main class="content">
       <header class="page-header">
         <p class="kicker">DolphinDB caplib 插件</p>
         <h1>权益</h1>
         <p class="lede">权益市场数据、股息曲线、波动率曲面、期权工具和权益定价。</p>
       </header>
-      <section id="user-guide" class="panel"><h2>用户指南</h2><p>权益市场数据、股息曲线、波动率曲面、期权工具和权益定价。本页包含 36 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin(&quot;caplib&quot;)
+      <section id="user-guide" class="panel"><h2>用户指南</h2><p>权益市场数据、股息曲线、波动率曲面、期权工具和权益定价。本页包含 36 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
 
-eqRisk = caplib::createEqRiskSettings(0, 0, 0, 0, &quot;EQ_NO_RISK&quot;, true);
-eqMkt = caplib::createEqMktDataSet(
-    2025.01.02, &quot;EQ_UNDERLYING&quot;, 100.0,
-    &quot;USD_DISC&quot;, &quot;EQ_DIV&quot;, &quot;EQ_VOL&quot;, &quot;&quot;, &quot;&quot;, 0.0, &quot;EQ_MKT&quot;, true);
-
-pricingResult = caplib::priceEqEuropeanOption(
-    &quot;EO_INST&quot;, 2025.01.02, eqMkt[0], &quot;BSM_ANALYTICAL&quot;, eqRisk[0], &quot;&quot;, &quot;&quot;, true);
-resultJson = pricingResult[1];</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
+eqRisk = caplib::createEqRiskSettings(0, 0, 0, 0, "DOC_EQ_RISK", false)
+print(eqRisk)</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
 <section class="api-group"><h2>权益分析与工具</h2>
 
 <article class="api-card" data-search="buildeqindexdividendcurve build and cache an equity index dividend curve from futures or option quotes. asofdate date, termdates date[], futureprices double[], optionprices table, spot double, discountcurvehandle string, handle string handle_or_json returnjson bool">
@@ -35,7 +29,7 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
       <a id="buildeqindexdividendcurve"></a>
       <h3><code>buildEqIndexDividendCurve</code></h3>
       <h4 class="api-subheading">语法</h4>
-      <p class="full-signature"><code>caplib::buildEqIndexDividendCurve(asOfDate, termDates, futurePrices, optionPrices TABLE, spot, discountCurveHandle, handle[, returnJson])</code></p>
+      <p class="full-signature"><code>caplib::buildEqIndexDividendCurve(asOfDate, termDates, futurePrices, optionPrices, spot, discountCurveHandle, handle[, returnJson])</code></p>
       <h4 class="api-subheading">详情</h4>
       <p class="api-description">构建股指股息收益率曲线。函数解析引用的 ObjectCache 条目，调用相关构建服务并缓存返回的 <code>DividendCurve</code>。</p>
     </div>
@@ -54,10 +48,36 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2020.02.21
+underlyingPrice = 2.958
+
+// CNY discount curve for the index
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+
+// Option quotes used to back out implied dividends (no index futures)
+quoteTermDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+idxOptionPrices = table(
+    [quoteTermDates[0], quoteTermDates[0], quoteTermDates[1], quoteTermDates[1]] as expiry,
+    [2.9, 2.9, 2.9, 2.9] as strike,
+    ["CALL", "PUT", "CALL", "PUT"] as optionType,
+    [0.02, 0.02, 0.03, 0.03] as price)
+
+result = caplib::buildEqIndexDividendCurve(asOfDate, quoteTermDates, array(DOUBLE, 0),
+    idxOptionPrices, underlyingPrice, irCurve, "EQ_IDX_DIV_CURVE", true)
+print(result)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildeqvolatilitysurface build and cache an equity volatility surface from definition, quote matrix, rates, dividend curve, and build settings. referencedate date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprices double[], discountcurvehandle string, dividendcurvehandle string, buildsettingshandle string, pricingsettingshandle string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="buildeqvolatilitysurface build and cache an equity volatility surface from definition, quote matrix, rates, dividend curve, and build settings. date, underlying string, definitionhandle string, quotematrixhandle string, underlyingprices double[], discountcurvehandle string, dividendcurvehandle string, buildsettingshandle string, pricingsettingshandle string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildeqvolatilitysurface"></a>
@@ -85,7 +105,57 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings for the calibration step
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings("CNY", "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+
+result = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURFACE", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createeqoptionquotematrix create and cache an equity option quote matrix using absolute term and absolute strike quotes. exercisetype string, underlyingtype string, asofdate date, termdates date[], payofftypes string matrix/vector, optionprices double matrix/vector, optionstrikes double matrix/vector, underlying string, handle string handle_or_json returnjson bool">
@@ -115,7 +185,33 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+underlying = "EURUSD"
+caplib::createEqOptionQuoteMatrix(
+    "EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [
+        ["PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "CALL", "CALL", "CALL", "CALL", "CALL"],
+        ["PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "CALL", "CALL", "CALL", "CALL", "CALL"],
+        ["PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "CALL", "CALL", "CALL", "CALL", "CALL"],
+        ["PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "PUT", "CALL", "CALL", "CALL", "CALL", "CALL"]
+    ],
+    [
+        [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+        [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+        [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+        [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]
+    ],
+    [
+        [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+        [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+        [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+        [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]
+    ],
+    underlying, "EQ_OPTION_QUOTES", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqeuropeanoption price an equity european option using the standard eq pricing wrapper. eqpricing7(europeanoption) pricing_result returnjson bool">
@@ -143,7 +239,73 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// European call on the 50ETF spot
+europeanOption = caplib::createEuropeanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    1000000.0, currency, "SPOT", currency, underlying, "EQ_EUROPEAN", false)
+result = caplib::priceEqEuropeanOption(europeanOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createeqmktdataset create and cache an equity market-data set. asofdate date, underlying string, underlyingprice double, dchandle string, divhandle string, volhandle string, quantodchandle string, quantofxvolhandle string, quantocorrelation double, handle string handle_or_json returnjson bool">
@@ -174,7 +336,65 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings for the surface build
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings("CNY", "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+result = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createeqrisksettings create and cache equity 风险设置。irdelta bool, pricedelta bool, volvega bool, theta bool, handle string handle_or_json returnjson bool">
@@ -200,7 +420,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createEqRiskSettings(1, 1, 1, 1, "EQ_RISK", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createeuropeanoption create and cache a european option instrument. payofftype string, strike double, expiry date, delivery date, nominal double, payoffcurrency string, underlyingtype string, underlyingcurrency string, underlying string, handle string handle_or_json returnjson bool">
@@ -224,14 +446,22 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>expiry</code> DATE 类型。到期日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>delivery</code> DATE 类型。交割或结算日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createEuropeanOption(
+    "CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    1000000.0, currency, "SPOT", currency, underlying, "EQ_EO", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createamericanoption create and cache an american option instrument. payofftype string, strike double, expiry date, delivery date, settlementdays int, nominal double, payoffcurrency string, underlyingtype string, underlyingcurrency string, underlying string, handle string handle_or_json returnjson bool">
@@ -256,14 +486,22 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>delivery</code> DATE 类型。交割或结算日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createAmericanOption(
+    "CALL", underlyingPrice, 2020.08.19, 2020.08.20, 1,
+    1000000.0, currency, "FUTURE", currency, underlying, "CM_AM_INST", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createdigitaloption create and cache a 数字期权 instrument. payofftype string, strike double, expiry date, delivery date, cash double, asset double, nominal double, payoffcurrency string, underlyingtype string, underlyingcurrency string, underlying string, handle string handle_or_json returnjson bool">
@@ -289,14 +527,22 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>cash</code> DOUBLE 类型。现金收益或现金返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>asset</code> DOUBLE 类型。资产收益或资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createDigitalOption(
+    "CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    0.0, 1.0, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DG_INST", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createasianoption create and cache an asian option instrument. asianoptionargs13[, fixingschedule3] handle_or_json returnjson bool">
@@ -323,9 +569,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>avgMethod</code> STRING 类型。平均价格或平均观察值计算方法。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code><empty></code>, <code>ARITHMETIC</code>, <code>ARITHMETIC_AVERAGE_METHOD</code>, <code>GEOMETRIC</code>, <code>GEOMETRIC_AVERAGE_METHOD</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>obsType</code> STRING 类型。观察方式。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code><empty></code>, <code>CONTINUOUS</code>, <code>CONTINUOUS_OBSERVATION_TYPE</code>, <code>DISCRETE</code>, <code>DISCRETE_OBSERVATION_TYPE</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -333,7 +579,20 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createAsianOption(
+    "CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE",
+    1000000.0, currency, "SPOT", currency, underlying, "EQ_ASIAN",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createonetouchoption create and cache a 单触碰期权 instrument. onetouchargs15[, fixingschedule3] handle_or_json returnjson bool">
@@ -362,9 +621,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>asset</code> DOUBLE 类型。资产收益或资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -372,7 +631,16 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createOneTouchOption(
+    2020.08.19, 2020.08.20, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    1.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_OT_INST", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createdoubletouchoption create and cache a 双触碰期权 instrument. doubletouchargs17[, fixingschedule3] handle_or_json returnjson bool">
@@ -403,9 +671,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>asset</code> DOUBLE 类型。资产收益或资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -413,7 +681,17 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createDoubleTouchOption(
+    2020.08.19, 2020.08.20, "DOWN_IN", underlyingPrice * 0.95,
+    "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    1.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DT_INST", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createsinglebarrieroption create and cache a 单障碍期权 instrument. singlebarrierargs17[, fixingschedule3] handle_or_json returnjson bool">
@@ -444,9 +722,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>assetRebate</code> DOUBLE 类型。资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -454,7 +732,17 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createSingleBarrierOption(
+    "CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_SB_INST", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createdoublebarrieroption create and cache a 双障碍期权 instrument. doublebarrierargs21[, fixingschedule3] handle_or_json returnjson bool">
@@ -489,9 +777,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>upperAssetRebate</code> DOUBLE 类型。上障碍资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -499,7 +787,17 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createDoubleBarrierOption(
+    "CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DB_INST", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createcollaroption create and cache a collar option instrument. payofftype string, lowergearing double, uppergearing double, lowerstrike double, upperstrike double, expiry date, delivery date, nominal double, payoffcurrency string, underlyingtype string, underlyingcurrency string, underlying string, handle string handle_or_json returnjson bool">
@@ -526,14 +824,20 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>expiry</code> DATE 类型。到期日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>delivery</code> DATE 类型。交割或结算日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+result = caplib::createCollarOption("CALL", 0.9, 1.1, underlyingPrice * 0.9, underlyingPrice * 1.1,
+    2020.08.19, 2020.08.20, 1000000.0, "CNY", "SPOT", "CNY", underlying, "EQ_COLLAR", false)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createsinglesharkfinoption create and cache a single shark-fin option instrument. singlesharkfinargs19[, fixingschedule3] handle_or_json returnjson bool">
@@ -566,9 +870,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>assetRebate</code> DOUBLE 类型。资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -576,7 +880,21 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createSingleSharkFinOption(
+    "CALL", underlyingPrice, 2020.08.19, 2020.08.20, 1.0,
+    "RELATIVE_PERFORM_TYPE", "UP_OUT", underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_SF_INST",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createdoublesharkfinoption create and cache a double shark-fin option instrument. doublesharkfinargs22[, fixingschedule3] handle_or_json returnjson bool">
@@ -612,9 +930,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>upperAssetRebate</code> DOUBLE 类型。上障碍资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -622,7 +940,22 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createDoubleSharkFinOption(
+    underlyingPrice, underlyingPrice, 2020.08.19, 2020.08.20, 1.0, 1.0,
+    "ABSOLUTE_PERFORM_TYPE", underlyingPrice * 0.95, underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_DS_INST",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createrangeaccrualoption create and cache a 区间累计期权 instrument. rangeaccrualargs12[, fixingschedule3] handle_or_json returnjson bool">
@@ -648,9 +981,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>lowerBarrier</code> DOUBLE 类型。下障碍水平。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>upperBarrier</code> DOUBLE 类型。上障碍水平。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -658,7 +991,20 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createRangeAccrualOption(
+    2020.08.19, 2020.08.20, 0.0, 0.01,
+    underlyingPrice * 0.95, underlyingPrice * 1.05,
+    1000000.0, currency, "FUTURE", currency, underlying, "CM_RA_INST",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createairbagoption create and cache an 安全气囊期权 instrument. airbagargs17[, fixingschedule3] handle_or_json returnjson bool">
@@ -689,9 +1035,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>barrierValue</code> DOUBLE 类型。障碍水平。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>barrierObsType</code> STRING 类型。障碍观察约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code><empty></code>, <code>CONTINUOUS</code>, <code>CONTINUOUS_OBSERVATION_TYPE</code>, <code>DISCRETE</code>, <code>DISCRETE_OBSERVATION_TYPE</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -699,7 +1045,21 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createAirbagOption(
+    "CALL", 2020.08.19, 2020.08.20,
+    underlyingPrice, underlyingPrice * 1.05, 1.0, 1.0, underlyingPrice,
+    "DOWN_IN", underlyingPrice * 0.8, "DISCRETE_OBSERVATION_TYPE",
+    1000000.0, currency, "FUTURE", currency, underlying, "CM_AB_INST",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createpingpongoption create and cache a 乒乓期权 instrument. pingpongargs17[, fixingschedule3] handle_or_json returnjson bool">
@@ -730,9 +1090,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>asset</code> DOUBLE 类型。资产收益或资产返还金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>fixingDates</code> DATE 向量 类型。观察或定盘日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -740,7 +1100,21 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>fixingWeights</code> DOUBLE 向量 类型。观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createPingPongOption(
+    2020.08.19, 2020.08.20, "DOWN_IN", underlyingPrice * 0.95,
+    "UP_IN", underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.015, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_PP_INST",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createphoenixautocallablenote create and cache a phoenix autocallable note. phoenixargs22[, autocallschedule6] handle_or_json returnjson bool">
@@ -776,9 +1150,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>delivery</code> DATE 类型。交割或结算日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>knockOutDates</code> DATE 向量 类型。敲出观察日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -789,7 +1163,25 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>knockInWeights</code> DOUBLE 向量 类型。敲入观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+couponDates = [2020.02.21]
+couponObsValues = [0.0]
+couponObsWeights = [0.0]
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createPhoenixAutoCallableNote(
+    "CALL", underlyingPrice, 0.12, "ACT_365_FIXED", 2020.02.22,
+    couponDates, "UP_OUT", underlyingPrice * 1.1, "DOWN_IN", underlyingPrice * 0.9,
+    "SELL", "PUT", underlyingPrice * 0.85, 2020.08.19, 2020.08.20,
+    1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_PH_INST",
+    couponDates, couponObsValues, couponObsWeights,
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createsnowballautocallablenote create and cache a snowball autocallable note. snowballargs22[, autocallschedule6] handle_or_json returnjson bool">
@@ -825,9 +1217,9 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>delivery</code> DATE 类型。交割或结算日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>payoffCurrency</code> STRING 类型。收益支付币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>SPOT</code>、<code>FUTURE</code>、<code>FORWARD</code>。仅接受这三个大写精确拼写；空字符串和别名均无效。</span></p>
-<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>underlyingCurrency</code> STRING 类型。标的资产币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>knockOutDates</code> DATE 向量 类型。敲出观察日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
@@ -838,7 +1230,26 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>knockInWeights</code> DOUBLE 向量 类型。敲入观察权重数组。<br><span class="validity-note"><strong>有效性:</strong> 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+couponDates = [2020.02.21]
+couponObsValues = [0.0]
+couponObsWeights = [0.0]
+currency = "CNY"
+dailyObsDates = [2020.02.21]
+dailyObsValues = [0.0]
+dailyObsWeights = [1.0]
+underlying = "EURUSD"
+underlyingPrice = 100.0
+caplib::createSnowballAutoCallableNote(
+    0.12, 2020.02.21, couponDates, "ACT_365_FIXED",
+    "UP_OUT", underlyingPrice * 1.05, "DOWN_IN", underlyingPrice * 0.8,
+    "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice,
+    2020.08.22, 2020.08.22, 1, 1000000.0,
+    currency, "FUTURE", currency, underlying, "CM_SN_INST",
+    couponDates, couponObsValues, couponObsWeights,
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqamericanoption price an equity american option. eqpricing7(americanoption) pricing_result returnjson bool">
@@ -866,7 +1277,73 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// American call on the 50ETF spot
+americanOption = caplib::createAmericanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_AMERICAN", false)
+result = caplib::priceEqAmericanOption(americanOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqasianoption price an equity asian option. eqpricing7(asianoption) pricing_result returnjson bool">
@@ -894,7 +1371,81 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical settings drive the surface build; Monte Carlo settings price the Asian payoff
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "EQ_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MC_MODEL", false)
+bsmMcSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "EQ_BSM_MC", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Discretely observed Asian call on the 50ETF spot
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+asianOption = caplib::createAsianOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE",
+    1000000.0, currency, "SPOT", currency, underlying, "EQ_ASIAN",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqAsianOption(asianOption, asOfDate, mktData,
+    bsmMcSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqdigitaloption price an equity 数字期权. eqpricing7(digitaloption) pricing_result returnjson bool">
@@ -922,7 +1473,73 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Asset-or-nothing digital call on the 50ETF spot
+digitalOption = caplib::createDigitalOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20,
+    0.0, 1.0, 1000000.0, currency, "SPOT", currency, underlying, "EQ_DIGITAL", false)
+result = caplib::priceEqDigitalOption(digitalOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqonetouchoption price an equity 单触碰期权. eqpricing7(onetouchoption) pricing_result returnjson bool">
@@ -950,7 +1567,74 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Up-and-in one-touch with cash payout at maturity
+oneTouchOption = caplib::createOneTouchOption(2020.08.19, 2020.08.20, "UP_IN",
+    underlyingPrice * 1.05, "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_ONE_TOUCH", false)
+result = caplib::priceEqOneTouchOption(oneTouchOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqdoubletouchoption price an equity 双触碰期权. eqpricing7(doubletouchoption) pricing_result returnjson bool">
@@ -978,7 +1662,75 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Double-touch with cash payout at maturity
+doubleTouchOption = caplib::createDoubleTouchOption(2020.08.19, 2020.08.20, "DOWN_IN",
+    underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_DOUBLE_TOUCH", false)
+result = caplib::priceEqDoubleTouchOption(doubleTouchOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqsinglebarrieroption price an equity 单障碍期权. eqpricing7(singlebarrieroption) pricing_result returnjson bool">
@@ -1006,7 +1758,75 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Up-and-in single-barrier call without rebates
+singleBarrierOption = caplib::createSingleBarrierOption("CALL", underlyingPrice,
+    2020.08.19, 2020.08.20, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_SINGLE_BARRIER", false)
+result = caplib::priceEqSingleBarrierOption(singleBarrierOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqdoublebarrieroption price an equity 双障碍期权. eqpricing7(doublebarrieroption) pricing_result returnjson bool">
@@ -1034,7 +1854,76 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Double-knock-in call without rebates
+doubleBarrierOption = caplib::createDoubleBarrierOption("CALL", underlyingPrice,
+    2020.08.19, 2020.08.20, "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying,
+    "EQ_DOUBLE_BARRIER", false)
+result = caplib::priceEqDoubleBarrierOption(doubleBarrierOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqsinglesharkfinoption price an equity single shark-fin option. eqpricing7(singlesharkfinoption) pricing_result returnjson bool">
@@ -1062,7 +1951,83 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical settings drive the surface build; PDE settings price the shark-fin payoff
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
+    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "EQ_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_PDE_MODEL", false)
+bsmPdeSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "EQ_BSM_PDE", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Discretely observed single shark-fin call
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+singleSharkFinOption = caplib::createSingleSharkFinOption("CALL", underlyingPrice,
+    2020.08.19, 2020.08.20, 1.0, "RELATIVE_PERFORM_TYPE", "UP_OUT", underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_SINGLE_SHARKFIN",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqSingleSharkFinOption(singleSharkFinOption, asOfDate, mktData,
+    bsmPdeSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqdoublesharkfinoption price an equity double shark-fin option. eqpricing7(doublesharkfinoption) pricing_result returnjson bool">
@@ -1090,7 +2055,84 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical settings drive the surface build; PDE settings price the shark-fin payoff
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
+    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "EQ_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_PDE_MODEL", false)
+bsmPdeSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "EQ_BSM_PDE", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Discretely observed double shark-fin note
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+doubleSharkFinOption = caplib::createDoubleSharkFinOption(underlyingPrice, underlyingPrice,
+    2020.08.19, 2020.08.20, 1.0, 1.0, "ABSOLUTE_PERFORM_TYPE",
+    underlyingPrice * 0.95, underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying,
+    "EQ_DOUBLE_SHARKFIN", dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqDoubleSharkFinOption(doubleSharkFinOption, asOfDate, mktData,
+    bsmPdeSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqpingpongoption price an equity 乒乓期权. eqpricing7(pingpongoption) pricing_result returnjson bool">
@@ -1118,7 +2160,82 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical settings (surface build) and Monte Carlo pricing settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "EQ_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MC_MODEL", false)
+bsmMcSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "EQ_BSM_MC", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Discretely observed ping-pong option between +/-5% barriers
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+pingPongOption = caplib::createPingPongOption(2020.08.19, 2020.08.20,
+    "DOWN_IN", underlyingPrice * 0.95, "UP_IN", underlyingPrice * 1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY", 0.015, 0.0,
+    1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_PINGPONG",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqPingPongOption(pingPongOption, asOfDate, mktData,
+    bsmMcSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqairbagoption price an equity 安全气囊期权. eqpricing7(airbagoption) pricing_result returnjson bool">
@@ -1146,7 +2263,83 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical settings drive the surface build; PDE settings price the airbag payoff
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
+    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "EQ_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_PDE_MODEL", false)
+bsmPdeSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "EQ_BSM_PDE", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Discretely observed airbag with a knock-in strike at the spot
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+airbagOption = caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.20,
+    underlyingPrice, underlyingPrice * 1.05, 1.0, 1.0, underlyingPrice,
+    "DOWN_IN", underlyingPrice * 0.8, "DISCRETE_OBSERVATION_TYPE",
+    1000000.0, currency, "SPOT", currency, underlying, "EQ_AIRBAG",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqAirbagOption(airbagOption, asOfDate, mktData,
+    bsmPdeSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqrangeaccrualoption price an equity 区间累计期权. eqpricing7(rangeaccrualoption) pricing_result returnjson bool">
@@ -1174,7 +2367,78 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical pricing settings and EQ risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Daily-observed range accrual within +/-5% barriers
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+rangeAccrualOption = caplib::createRangeAccrualOption(2020.08.19, 2020.08.20,
+    0.0, 0.01, underlyingPrice * 0.95, underlyingPrice * 1.05,
+    1000000.0, currency, "SPOT", currency, underlying, "EQ_RANGE_ACCRUAL",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqRangeAccrualOption(rangeAccrualOption, asOfDate, mktData,
+    bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqphoenixautocallablenote price an equity phoenix autocallable note. eqpricing7(phoenixautocallablenote) pricing_result returnjson bool">
@@ -1202,7 +2466,86 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical settings (surface build) and Monte Carlo pricing settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "EQ_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MC_MODEL", false)
+bsmMcSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "EQ_BSM_MC", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Monthly coupons with knock-out/knock-in barriers and a short put floor
+couponDates = [2020.03.23, 2020.04.22, 2020.05.22, 2020.06.22, 2020.07.23, 2020.08.22]
+couponObsValues = take(0.0, size(couponDates))
+couponObsWeights = take(1.0, size(couponDates))
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+phoenixNote = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.12,
+    "ACT_365_FIXED", 2020.02.22, couponDates, "UP_OUT", underlyingPrice * 1.1,
+    "DOWN_IN", underlyingPrice * 0.9, "SELL", "PUT", underlyingPrice * 0.85,
+    2020.08.19, 2020.08.20, 1, 1000000.0, currency, "SPOT", currency, underlying,
+    "EQ_PHOENIX", couponDates, couponObsValues, couponObsWeights,
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqPhoenixAutoCallableNote(phoenixNote, asOfDate, mktData,
+    bsmMcSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="priceeqsnowballautocallablenote price an equity snowball autocallable note. eqpricing7(snowballautocallablenote) pricing_result returnjson bool">
@@ -1230,7 +2573,86 @@ resultJson = pricingResult[1];</code></pre></section><div id="api-reference" cla
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, underlying and market curves
+asOfDate = 2020.02.21
+currency = "CNY"
+underlying = "50ETF.SSE"
+underlyingPrice = 2.958
+irCurve = caplib::createIrYieldCurve(asOfDate,
+    [2020.02.26, 2020.03.02, 2020.03.09, 2020.03.24, 2020.05.24, 2020.08.24, 2020.11.24,
+     2021.02.24, 2022.02.24, 2023.02.24, 2024.02.24, 2025.02.24, 2027.02.24, 2030.02.24],
+    [0.0135486283791684, 0.0197762034605164, 0.0197686053073393, 0.0224838821372655,
+     0.0241740300538751, 0.0256822601972516, 0.0265096948143765, 0.0271330931714993,
+     0.0274314991366822, 0.0284834397783798, 0.0297276346662025, 0.0308410887945891,
+     0.032692683803743, 0.034410206396147],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", currency, "CNY_SHIBOR_3M", "EQ_IR_CURVE", false)
+divCurve = caplib::createDividendCurve(asOfDate,
+    [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23],
+    [0.05361055758784821, 0.01338941242891319, -0.001765240983827533, -0.002594662370949712],
+    asOfDate, "CONTINUOUS", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EQ_DIV_50ETF", "EQ_DIV_CURVE", false)
+
+// BSM analytical settings (surface build) and Monte Carlo pricing settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
+bsmAnalyticalSettings = caplib::createPricingSettings(currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "EQ_BSM_ANALYTICAL", false)
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 1, "EQ_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MC_MODEL", false)
+bsmMcSettings = caplib::createPricingSettings(currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "EQ_BSM_MC", false)
+riskSettings = caplib::createEqRiskSettings(0, 0, 0, 0, "EQ_RISK", false)
+
+// Equity option quote matrix, surface definition and build settings
+termDates = [2020.02.26, 2020.03.25, 2020.06.24, 2020.09.23]
+payoffTypes = [take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5),
+               take("PUT", 10) join take("CALL", 5), take("PUT", 10) join take("CALL", 5)]
+optionPrices = [
+    [0.0002, 0.0002, 0.0002, 0.0002, 0.0004, 0.0008, 0.0015, 0.0023, 0.0065, 0.0184, 0.0053, 0.0012, 0.0005, 0.0001, 0.0001],
+    [0.0027, 0.0033, 0.0040, 0.0054, 0.0081, 0.0113, 0.0172, 0.0270, 0.0400, 0.0608, 0.0498, 0.0216, 0.0110, 0.0066, 0.0046],
+    [0.0201, 0.0230, 0.0281, 0.0345, 0.0433, 0.0541, 0.0668, 0.0818, 0.1004, 0.1229, 0.1325, 0.0935, 0.0659, 0.0470, 0.0330],
+    [0.0365, 0.0434, 0.0516, 0.0612, 0.0724, 0.0862, 0.1015, 0.1184, 0.1381, 0.1595, 0.1930, 0.1483, 0.1298, 0.0897, 0.0702]]
+optionStrikes = [
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4],
+    [2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.3, 3.4]]
+optionQuotes = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate,
+    termDates, payoffTypes, optionPrices, optionStrikes, underlying, "EQ_OPTION_QUOTES", false)
+volDef = caplib::createVolatilitySurfaceDefinition("STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA", -1.0e-5, 1.0e-5, "EQ_VOL_DEF", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", false)
+volSurface = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
+    [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
+    "EQ_VOL_SURF", false)
+
+// Quanto curves and the EQ market data set
+quantoIr = caplib::createIrYieldCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_FLAT_ZERO", "EQ_QUANTO_IR", false)
+quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0, 0.0],
+    "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
+mktData = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
+    irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", false)
+
+// Monthly coupons with knock-out/knock-in barriers and a short put at spot
+couponDates = [2020.03.23, 2020.04.22, 2020.05.22, 2020.06.22, 2020.07.23, 2020.08.22]
+couponObsValues = take(0.0, size(couponDates))
+couponObsWeights = take(1.0, size(couponDates))
+dailyObsDates = 2020.02.22..2020.08.19
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+snowballNote = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates,
+    "ACT_365_FIXED", "UP_OUT", underlyingPrice * 1.05, "DOWN_IN", underlyingPrice * 0.8,
+    "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice,
+    2020.08.19, 2020.08.20, 1, 1000000.0, currency, "SPOT", currency, underlying,
+    "EQ_SNOWBALL", couponDates, couponObsValues, couponObsWeights,
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceEqSnowballAutoCallableNote(snowballNote, asOfDate, mktData,
+    bsmMcSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <script>

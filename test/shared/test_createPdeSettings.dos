@@ -223,6 +223,38 @@ assert 1, typestr(rPD_ydz) != "VOID"
 rPD_zdn = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, 0.02, -1.0, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_ZDN", false)
 assert 1, typestr(rPD_zdn) != "VOID"
 
+// 用例目的：三个密度参数分别传入错误 STRING 类型，验证独立类型校验（预期：均抛异常）
+@testing:case="createPdeSettings rejects wrong type for xDensity", exception=1
+caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, "bad", 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_createPdeSettings_H", false)
+
+@testing:case="createPdeSettings rejects wrong type for yDensity", exception=1
+caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, "bad", 0.02, 1, 1, 1, 1, 1, 1, "TF_createPdeSettings_H", false)
+
+@testing:case="createPdeSettings rejects wrong type for zDensity", exception=1
+caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, 0.02, "bad", 1, 1, 1, 1, 1, 1, "TF_createPdeSettings_H", false)
+
+// 用例目的：三个密度参数分别传入 DOUBLE NULL，记录当前宽松接受行为
+@testing:case="createPdeSettings accepts null xDensity (no null validation)"
+rPD_xdn = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, double(), 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R4_XDN", false)
+assert 1, typestr(rPD_xdn) != "VOID"
+
+@testing:case="createPdeSettings accepts null yDensity (no null validation)"
+rPD_ydn = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, double(), 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R4_YDN", false)
+assert 1, typestr(rPD_ydn) != "VOID"
+
+@testing:case="createPdeSettings accepts null zDensity (no null validation)"
+rPD_zdn = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, 0.02, double(), 1, 1, 1, 1, 1, 1, "TF_PDE_R4_ZDN", false)
+assert 1, typestr(rPD_zdn) != "VOID"
+
+// 用例目的：xDensity 传 0 和负值，记录包装器不做正值范围校验的实际行为
+@testing:case="createPdeSettings accepts zero xDensity (no range validation)"
+rPD_xdz = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.0, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R4_XDZ", false)
+assert 1, typestr(rPD_xdz) != "VOID"
+
+@testing:case="createPdeSettings accepts negative xDensity (no range validation)"
+rPD_xdneg = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, -1.0, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R4_XDNEG", false)
+assert 1, typestr(rPD_xdneg) != "VOID"
+
 // 用例目的：参数 yMinMaxType 传入越界枚举值 999，验证枚举范围校验（预期：抛异常，防 enum 强转 UB）
 @testing:case="createPdeSettings rejects out-of-range yMinMaxType", exception=1
 caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 999, 1, 0.02, 0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_createPdeSettings_H", false)

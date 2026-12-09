@@ -35,7 +35,7 @@
       <header id="overview" class="page-header">
         <p class="kicker">DolphinDB Caplib 插件</p>
         <h1>DolphinDB Caplib 插件使用说明</h1>
-        <p class="lede">面向固定收益、利率、外汇、权益、商品和信用的曲线构建、工具定价与风险分析插件。</p>
+        <p class="lede">面向固定收益、利率、外汇、权益、商品、贵金属和信用的曲线构建、工具定价与风险分析插件。</p>
       </header>
 
       <section class="panel">
@@ -91,7 +91,7 @@ loadPlugin("caplib")</code></pre>
           <article class="workflow-card"><h3>4. 查看 JSON</h3><p>工厂和定价函数的可选 `returnJson=true` 返回 `[handle, protobufJson]`；默认仅返回句柄。</p></article>
         </div>
         <p><strong>ObjectCache 对象缓存：</strong>插件在 Server 进程内以 STRING 句柄保存曲线、模板、市场数据、金融工具和设置等 protobuf 对象。它不是数据库表或持久化对象，重启后需重新创建。create/build 接口写入对象，后续接口按句柄和 protobuf 类型读取；键不存在或类型不匹配时抛出异常。</p>
-        <p>接口语法中的方括号表示可选参数，例如 `[, returnJson]`。asOfDate DATE 类型。基准日或估值日，具体含义见各接口参数说明。</p>
+        <p><code>asOfDate</code> DATE 类型。基准日或估值日，具体业务含义见各接口参数说明。</p>
       </section>
 
       <section id="data-conversion" class="panel">
@@ -101,7 +101,7 @@ loadPlugin("caplib")</code></pre>
           <tr><td>STRING</td><td>表示枚举、币种、期限、对象名称或 ObjectCache 句柄</td></tr>
           <tr><td>DOUBLE</td><td>表示利率、价格、波动率、本金或风险扰动，通常必须是有限值</td></tr>
           <tr><td>BOOL</td><td>表示开关或 `returnJson` 标志</td></tr>
-          <tr><td>向量/矩阵</td><td>元素类型、形状和配对长度以逐接口参数表为准</td></tr>
+          <tr><td>向量/矩阵</td><td>元素类型、形状和配对长度以逐接口参数说明为准</td></tr>
         </tbody></table>
         <p>参数、句柄、解析、序列化或底层服务失败时会抛出 DolphinDB `RuntimeException`。</p>
       </section>
@@ -118,7 +118,7 @@ curve = caplib::createIrYieldCurve(
     "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
     "CONTINUOUS_COMPOUNDING", "CNY", "CNY_DISC", "CNY_DISC", false)
 
-zeroRate = caplib::getZeroRate(curve, 2026.07.02)
+zeroRate = caplib::getZeroRate(curve, [2026.07.02])
 print(zeroRate)</code></pre>
       </section>
 
@@ -140,7 +140,7 @@ print(zeroRate)</code></pre>
         <h3>Docker 与编译</h3>
         <p>Docker 部署见 <a href="https://github.com/CapRiskTech/caplib-plugin-dolphindb/blob/main/docker/README.md">部署说明</a>；源码编译依赖、ABI 和命令随源码仓提供。</p>
         <h3>License</h3>
-        <p>`dqlibc.lic` 可放在 `~/.dqlib/dqlibc.lic`、`/etc/dqlib/dqlibc.lic` 或与 `libdqlibc.so` 相同的目录。请通过 <a href="https://caprisktech.com">caprisktech.com</a> 申请。</p>
+        <p>`dqlibc.lic` 可放在 `~/.dqlib/dqlibc.lic`、`/etc/dqlib/dqlibc.lic` 或与 `libdqlibc.so` 相同的目录。请通过 <a href="https://www.caprisktech.com">caprisktech.com</a> 申请。</p>
         <h3>常见问题</h3>
         <p>`Invalid plugin file` 通常表示部署了源模板或版本不匹配；`GLIBCXX_* not found` 表示 C++ 运行库不兼容；`LICENSE_FILE_NOT_FOUND` 表示许可证不在搜索路径。</p>
         <h3>缩写</h3>

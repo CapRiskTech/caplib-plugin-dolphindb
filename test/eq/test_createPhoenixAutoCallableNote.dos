@@ -166,6 +166,16 @@ assert 1, typestr(r) != "VOID"
 r = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.12, "ACT_365_FIXED", 2020.02.22, couponDates, "UP_OUT", underlyingPrice*1.1, "DOWN_IN", underlyingPrice*0.9, "SELL", "PUT", underlyingPrice*0.85, 2020.08.19, 2020.08.18, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_PH_dbe", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false)
 assert 1, typestr(r) != "VOID"
 
+// 用例目的：startDate（2020.04.01）晚于首个 couponDate（2020.03.23），验证 startDate 与 couponDates 的直接先后关系（实测接受）
+@testing:case="createPhoenixAutoCallableNote startDate after first couponDate (no validation)"
+rPH_scdc = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.12, "ACT_365_FIXED", 2020.04.01, couponDates, "UP_OUT", underlyingPrice*1.1, "DOWN_IN", underlyingPrice*0.9, "SELL", "PUT", underlyingPrice*0.85, 2020.08.19, 2020.08.20, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_PH_scdc", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false)
+assert 1, typestr(rPH_scdc) != "VOID"
+
+// 用例目的：delivery（2020.08.01）早于最后一个 couponDate（2020.08.22），验证 couponDates 与 delivery 的直接先后关系（实测接受）
+@testing:case="createPhoenixAutoCallableNote couponDates after delivery (no validation)"
+rPH_cdad = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.12, "ACT_365_FIXED", 2020.02.22, couponDates, "UP_OUT", underlyingPrice*1.1, "DOWN_IN", underlyingPrice*0.9, "SELL", "PUT", underlyingPrice*0.85, 2020.08.19, 2020.08.01, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_PH_cdad", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false)
+assert 1, typestr(rPH_cdad) != "VOID"
+
 // 用例目的：单独改变 knockOutDates 长度（与 knockOutValues/knockOutWeights 不一致），验证配对长度校验（预期：抛异常）
 @testing:case="createPhoenixAutoCallableNote rejects knockOutDates length mismatch", exception=1
 caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.12, "ACT_365_FIXED", 2020.02.22, couponDates, "UP_OUT", underlyingPrice*1.1, "DOWN_IN", underlyingPrice*0.9, "SELL", "PUT", underlyingPrice*0.85, 2020.08.19, 2020.08.20, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_PH", join(couponDates, couponDates[0]), couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false)

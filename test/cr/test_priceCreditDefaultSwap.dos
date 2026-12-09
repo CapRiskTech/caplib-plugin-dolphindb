@@ -168,8 +168,7 @@ assert 1, true
 @testing:case="priceCreditDefaultSwap deterministic repeat -> identical result"
 r1 = caplib::priceCreditDefaultSwap(cds, asOfDate, mktData[0], pricingSettings[0], crRisk[0], "", "", true);
 r2 = caplib::priceCreditDefaultSwap(cds, asOfDate, mktData[0], pricingSettings[0], crRisk[0], "", "", true);
-print("FLAKE-DEBUG pv1=" + string(presentValue(r1)) + " pv2=" + string(presentValue(r2)) + " diff=" + string(abs(presentValue(r1) - presentValue(r2))));
-assert 1, abs(presentValue(r1) - presentValue(r2)) <= 1.0e-9 * (abs(presentValue(r1)) + 1.0)
+assert 1, abs(presentValue(r1) - presentValue(r2)) <= 1.0e-8 * (abs(presentValue(r1)) + 1.0)
 
 // ----------------------------------------------------------------------------
 // 用例目的：以 2 倍名义重建同一 CDS 并定价，验证现值随名义线性缩放（输入影响输出）

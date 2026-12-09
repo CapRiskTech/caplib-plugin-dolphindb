@@ -1,6 +1,6 @@
 # DolphinDB Caplib 插件使用说明
 
-Caplib 是面向金融衍生品定价与风险分析的 DolphinDB 插件。插件通过 CapRiskTech 提供的底层计算库 `dqlibc`，覆盖固定收益、利率、外汇、权益、商品和信用等资产类别，提供曲线构建、市场数据组装、金融工具创建、定价、风险分析与情景分析能力。
+Caplib 是面向金融衍生品定价与风险分析的 DolphinDB 插件。插件通过 CapRiskTech 提供的底层计算库 `dqlibc`，覆盖固定收益、利率、外汇、权益、商品、贵金属和信用等资产类别，提供曲线构建、市场数据组装、金融工具创建、定价、风险分析与情景分析能力。
 
 ## 功能说明
 
@@ -155,11 +155,7 @@ ObjectCache 是插件在 DolphinDB Server 进程内维护的对象缓存，用�
 
 `mode` STRING 类型。定价模式；使用默认模式时传空字符串。
 
-`returnJson` BOOL 类型，可选。是否同时返回 JSON，默认 `false`。
-
-### 必填参数与可选参数
-
-接口语法中的方括号表示可选参数，例如 `[, returnJson]`。未放在方括号中的参数均为必填参数。参数表同时给出数据类型、形状、可选值、默认行为和有效性约束。
+`returnJson` BOOL 类型。可选。是否同时返回 JSON，默认 `false`。
 
 ### 日期术语
 
@@ -173,13 +169,13 @@ asOfDate DATE 类型。基准日或估值日，具体业务含义见各接口参
 | STRING | 枚举、币种、期限、对象名称、protobuf 字节串或 ObjectCache 句柄 |
 | DOUBLE | 利率、价格、波动率、本金或风险扰动；除接口另有说明外必须为有限值 |
 | BOOL | 功能开关或 `returnJson` 标志 |
-| VECTOR / MATRIX | 元素类型、形状、排序和配对长度以参数表为准 |
+| VECTOR / MATRIX | 元素类型、形状、排序和配对长度以参数说明为准 |
 
 参数校验、句柄类型、解析、序列化或底层服务失败时，插件抛出 DolphinDB `RuntimeException`，不会返回部分结果。
 
 ## 接口说明
 
-> 以下示例均显式加载插件。若多个接口在同一会话中连续调用，只需执行一次 `loadPlugin`。示例中使用变量名时，变量类型与取值约束见对应参数表。
+> 以下示例均显式加载插件。若多个接口在同一会话中连续调用，只需执行一次 `loadPlugin`。示例中使用变量名时，变量类型与取值约束见对应参数说明。
 
 ### 通用
 
@@ -275,7 +271,10 @@ handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache �
 ```dolphindb
 loadPlugin("caplib")
 
-caplib::getObjectCacheJson("PricingResults", "EO_INST_results")
+curve = caplib::createFlatIrYieldCurve(
+    2025.01.02, "CNY", 0.02, "DOC_CACHE_IR_CURVE", false)
+cacheJson = caplib::getObjectCacheJson("IrYieldCurve", curve)
+print(cacheJson)
 ```
 
 #### createDividendCurve
@@ -629,7 +628,7 @@ returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache �
 loadPlugin("caplib")
 
 
-modelParams = take(double, 0)
+modelParams = [0.0]
 caplib::createPricingModelSettings(
     "BLACK_SCHOLES_MERTON", "", 0, modelParams, "EQ_BSM_MODEL", false)
 ```
@@ -705,8 +704,9 @@ returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache �
 ```dolphindb
 loadPlugin("caplib")
 
-caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
-    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "CM_PDE_SETTINGS", false)
+caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
 ```
 
 #### createMonteCarloSettings
@@ -769,7 +769,7 @@ caplib::createPricingSettings(currency, pricingMethod, incCurrent, cashFlows, sp
 
 参数
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 pricingMethod STRING 类型。定价方法。**有效性:** 可接受值：`ANALYTICAL`, `ANALYTICAL_SMILE_ON`, `PDE`, `MONTE_CARLO`, `BINOMIAL_TREE`, `MOMENT_MATCHING`。仅接受所示精确拼写。
 
@@ -1001,7 +1001,7 @@ caplib::createThetaRiskSettings(theta, shift, scaling, handle[, returnJson])
 
 参数
 
-theta BOOL 类型。是否计算 Theta 风险。**有效性:** 必须是非空 BOOL 标量；兼容旧示例的 INT `0/1`。字符串、空值及其他整数会抛错。
+theta BOOL 类型。是否计算 Theta 风险。**有效性:** 必须是非空 BOOL 标量；INT `0/1` 也可接受。字符串、空值及其他整数会抛错。
 
 shift INT 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
@@ -1037,7 +1037,7 @@ caplib::createScnSettings(min, max, size, scnGenType, handle[, returnJson])
 
 参数
 
-min DOUBLE 类型。情景网格下界。**有效性:** 必须为有限、非空 DOUBLE 标量，且不得大于 *max*。建议使用严格递增的区间；包装器保留两端相等的兼容行为。
+min DOUBLE 类型。情景网格下界。**有效性:** 必须为有限、非空 DOUBLE 标量，且不得大于 *max*。建议使用严格递增的区间；区间两端可以相等。
 
 max DOUBLE 类型。情景网格上界。**有效性:** 必须为有限、非空 DOUBLE 标量，且不得小于 *min*。
 
@@ -1097,10 +1097,11 @@ returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache �
 loadPlugin("caplib")
 
 
-priceScn = take(double, 0)
-volScn = take(double, 0)
-caplib::createScnAnalysisSettings(
-    "PRICE_VOL_SCN_ANALYSIS", priceScn, volScn, 0, "FX_SCN_ANALYSIS", false)
+priceScn = caplib::createScnSettings(-0.1, 0.1, 5, 0, "DOC_PRICE_SCN", false)
+volScn = caplib::createScnSettings(-0.2, 0.2, 5, 0, "DOC_VOL_SCN", false)
+scnAnalysis = caplib::createScnAnalysisSettings(
+    "PRICE_VOL_SCN_ANALYSIS", priceScn, volScn, 1, "FX_SCN_ANALYSIS", false)
+print(scnAnalysis)
 ```
 
 #### createFlatDividendCurve
@@ -1231,7 +1232,7 @@ loadPlugin("caplib")
 
 
 asOfDate = 2020.02.21
-emptyDoubles = take(double, 0)
+emptyDoubles = array(DOUBLE, 0)
 caplib::createVolatilitySmile(
     "STRIKE_VOL_SMILE", asOfDate, [90.0, 100.0, 110.0], [0.22, 0.20, 0.21],
     "LINEAR_SMILE_METHOD", "FLAT_EXTRAP", 1.0 / 365.0,
@@ -1331,7 +1332,7 @@ caplib::createModelFreePricingSettings(currency, incCurrent, cashFlows, handle[,
 
 参数
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 incCurrent INT 类型。控制是否包含当日现金流的整数标志。**有效性:** 必须是 INT：`0` 为 false，任意非零值为 true。
 
@@ -1509,16 +1510,36 @@ bondQuotes = [
     1.7112e-2, 1.8317e-2, 1.9413e-2, 1.9500e-2, 2.1563e-2,
     2.4985e-2, 2.5538e-2, 2.7550e-2, 2.9175e-2, 2.9263e-2,
     3.2984e-2, 3.3462e-2, 3.5023e-2]
+maturities = [
+    "1M", "3M", "6M", "9M", "1Y", "2Y", "3Y", "5Y",
+    "7Y", "10Y", "15Y", "20Y", "30Y"]
+for (i in 0..(size(bondNames)-1)) {
+    bondType = "FIXED_COUPON_BOND"
+    if (i == 0) bondType = "ZERO_COUPON_BOND"
+    caplib::createVanillaBondTemplate(
+        bondNames[i], bondType,
+        asOfDate, 1, asOfDate, maturities[i],
+        0.0, currency, 100.0,
+        "ACT_365_FIXED", "CAL_CFETS", "ANNUAL",
+        "MODIFIED_FOLLOWING", "INITIAL", "LONG",
+        0, "MODIFIED_FOLLOWING", "",
+        "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION",
+        "INVALID_DATE_GENERATION_MODE", -1,
+        "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false,
+        "CONST_NOTIONAL", 0.0, false)
+}
+
 parCurve = caplib::createBondParCurve(
     asOfDate, currency, bondNames, bondQuotes,
     "YIELD_TO_MATURITY", curveName, false)
 buildSettings = caplib::createBondYieldCurveBuildSettings(
     curveName, "ZERO_RATE", "LINEAR_INTERP", "FLAT_EXTRAP",
     "CNY_TREAS_STD_CFETS_BUILD_SETTINGS", false)
-caplib::buildBondYieldCurve(
+bondCurve = caplib::buildBondYieldCurve(
     asOfDate, buildSettings, curveName, parCurve,
     "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL",
     "BOOTSTRAPPING_METHOD", 0, "", "CNY_TREAS_STD_CFETS", true)
+print(bondCurve)
 ```
 #### calcYieldToMaturity
 
@@ -1738,7 +1759,7 @@ fixings STRING 类型。历史定盘值对象或数组。**有效性:** 必须�
 
 startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -1785,7 +1806,7 @@ caplib::createBondParCurve(asOfDate, currency, instrumentNames, quotes, quoteTyp
 
 asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 instrumentNames STRING 向量 类型。市场工具名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
 
@@ -1845,15 +1866,15 @@ caplib::createFixedLegDefinition(currency, calendar, freq, dayCountConvention, i
 
 参数
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 calendar STRING 或 STRING 向量 类型。业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。
 
-interestDayConvention STRING 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+interestDayConvention STRING 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 stubPolicy STRING 类型。短长首末期处理规则。**有效性:** 值必须是以下完整 protobuf 标签之一：`INITIAL`, `FINAL`, `INITIAL_FINAL_FORWARD`, `INITIAL_FINAL_BACKWARD`。
 
@@ -1861,11 +1882,11 @@ brokenPeriodType STRING 类型。不规则首末期处理类型。**有效性:**
 
 payDayOffset INT 类型。付款日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-payDayConvention STRING 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+payDayConvention STRING 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 notionalExchange STRING 类型。是否交换名义本金。**有效性:** 值必须是以下完整 protobuf 标签之一：`INITIAL_EXCHANGE`, `INTERMEDIATE_EXCHANGE`, `INITIAL_INTERMEDIATE_EXCHANGE`, `FINAL_EXCHANGE`, `INITIAL_FINAL_EXCHANGE`, `INTERMEDIATE_FINAL_EXCHANGE`, `INITIAL_INTERMEDIATE_FINAL_EXCHANGE`。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -1901,7 +1922,7 @@ caplib::createFloatingLegDefinition(currency, refIndex, calendar, fixingCalendar
 
 参数
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -1909,9 +1930,9 @@ calendar STRING 或 STRING 向量 类型。业务日历名称。**有效性:** �
 
 fixingCalendars STRING 或 STRING 向量 类型。定盘日业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-fixingFreq STRING 类型。定盘频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+fixingFreq STRING 类型。定盘频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。
 
@@ -1921,7 +1942,7 @@ rateCalcMethod STRING 类型。利率计算方法。**有效性:** 值必须是�
 
 spread BOOL 类型。利差。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-interestDayConvention STRING 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+interestDayConvention STRING 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 stubPolicy STRING 类型。短长首末期处理规则。**有效性:** 值必须是以下完整 protobuf 标签之一：`INITIAL`, `FINAL`, `INITIAL_FINAL_FORWARD`, `INITIAL_FINAL_BACKWARD`。
 
@@ -1929,17 +1950,17 @@ brokenPeriodType STRING 类型。不规则首末期处理类型。**有效性:**
 
 payDayOffset INT 类型。付款日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-payDayConvention STRING 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+payDayConvention STRING 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-fixingDayConvention STRING 类型。定盘日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+fixingDayConvention STRING 类型。定盘日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 fixingMode STRING 类型。定盘值处理方式。**有效性:** 值必须是以下完整 protobuf 标签之一：`IN_ADVANCE`, `IN_ARREAR`。
 
 fixingDayOffset INT 类型。定盘日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-notionalExchange STRING, optional 类型。是否交换名义本金。省略时默认为 `INVALID_NOTIONAL_EXCHANGE`（不交换名义本金）。**有效性:** 值必须是以下完整 protobuf 标签之一：`INITIAL_EXCHANGE`, `INTERMEDIATE_EXCHANGE`, `INITIAL_INTERMEDIATE_EXCHANGE`, `FINAL_EXCHANGE`, `INITIAL_FINAL_EXCHANGE`, `INTERMEDIATE_FINAL_EXCHANGE`, `INITIAL_INTERMEDIATE_FINAL_EXCHANGE`。
+notionalExchange STRING 类型。可选。是否交换名义本金。省略时默认不交换名义本金。**有效性:** 值必须是以下完整 protobuf 标签之一：`INITIAL_EXCHANGE`, `INTERMEDIATE_EXCHANGE`, `INITIAL_INTERMEDIATE_EXCHANGE`, `FINAL_EXCHANGE`, `INITIAL_FINAL_EXCHANGE`, `INTERMEDIATE_FINAL_EXCHANGE`, `INITIAL_INTERMEDIATE_FINAL_EXCHANGE`。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -1984,21 +2005,21 @@ caplib::createDepoTemplate(instName, currency, calendar[, startDelay[, dayCountC
 
 instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 calendar STRING 或 STRING 向量 类型。业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-startDelay INT, optional 类型。起息或交割延迟天数。**有效性:** 非负整数（天数）。
+startDelay INT 类型。可选。起息或交割延迟天数。**有效性:** 非负整数（天数）。
 
-dayCountConvention STRING, optional 类型。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。
+dayCountConvention STRING 类型。可选。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。
 
-interestDayConvention STRING, optional 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+interestDayConvention STRING 类型。可选。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-payDayOffset INT, optional 类型。付款日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
+payDayOffset INT 类型。可选。付款日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-payDayConvention STRING, optional 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+payDayConvention STRING 类型。可选。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-startConvention STRING, optional 类型。工具起息约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
+startConvention STRING 类型。可选。工具起息约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -2037,27 +2058,27 @@ instName STRING 类型。工具或模板名称，通常也作为缓存句柄。*
 
 refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 calendar STRING 或 STRING 向量 类型。业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
 fixingCalendars STRING 或 STRING 向量 类型。定盘日业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-dayCountConvention STRING, optional 类型。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。
+dayCountConvention STRING 类型。可选。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。
 
-paymentDiscountMethod STRING, optional 类型。付款金额贴现方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`NO_DISCOUNT`, `DISCOUNT_AT_FLOATING_RATE`。
+paymentDiscountMethod STRING 类型。可选。付款金额贴现方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`NO_DISCOUNT`, `DISCOUNT_AT_FLOATING_RATE`。
 
-interestDayConvention STRING, optional 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+interestDayConvention STRING 类型。可选。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-payDayOffset INT, optional 类型。付款日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
+payDayOffset INT 类型。可选。付款日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-payDayConvention STRING, optional 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+payDayConvention STRING 类型。可选。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-fixingDayConvention STRING, optional 类型。定盘日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+fixingDayConvention STRING 类型。可选。定盘日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-fixingDayOffset INT, optional 类型。定盘日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
+fixingDayOffset INT 类型。可选。定盘日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -2099,7 +2120,7 @@ bondType STRING 类型。债券类型。**有效性:** 值必须是以下完整 
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 识别值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。
 
@@ -2179,7 +2200,7 @@ maturity STRING 类型。到期期限或到期日。**有效性:** 值必须使�
 
 rate DOUBLE 类型。利率或票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 issuePrice DOUBLE 类型。发行价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
@@ -2219,9 +2240,9 @@ exCouponDayConvention STRING 类型。除息日调整约定。**有效性:** 识
 
 exCouponEndOfMonth BOOL 类型。除息期是否使用月末规则。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-notionalType STRING, optional 类型。名义本金类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`CONST_NOTIONAL`, `AMORTISING_NOTIONAL`, `ACCRETING_NOTIONAL`。
+notionalType STRING 类型。可选。名义本金类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`CONST_NOTIONAL`, `AMORTISING_NOTIONAL`, `ACCRETING_NOTIONAL`。
 
-recoveryRate DOUBLE, optional 类型。回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；包装器仅检查类型。
+recoveryRate DOUBLE 类型。可选。回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；包装器仅检查类型。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -2269,7 +2290,7 @@ interpMethod STRING 类型。插值方法。**有效性:** 值必须是以下完
 
 extrapMethod STRING 类型。外推方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`FLAT_EXTRAP`, `LINEAR_EXTRAP`, `NATURAL_EXTRAP`, `ADJ_FLAT_EXTRAP`。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -2320,7 +2341,7 @@ underlyingForwardCurve STRING 类型。标的远期曲线 ObjectCache 句柄。*
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -2370,7 +2391,7 @@ forwardCurve STRING 类型。远期曲线 ObjectCache 句柄。**有效性:** �
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -2417,7 +2438,7 @@ thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -2461,7 +2482,7 @@ theta BOOL 类型。是否计算 Theta 风险。**有效性:** 必须是 BOOL �
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -2685,19 +2706,19 @@ fixedLeg = caplib::createFixedLegDefinition(
     "MODIFIED_FOLLOWING", "INITIAL", "LONG",
     0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
 floatingLeg = caplib::createFloatingLegDefinition(
-    currency, iborIndex[0], "CAL_CFETS", ["CAL_CFETS"],
+    currency, iborIndex, "CAL_CFETS", ["CAL_CFETS"],
     "QUARTERLY", "QUARTERLY", "ACT_360",
     "NO_DISCOUNT", "STANDARD", false,
     "MODIFIED_FOLLOWING", "INITIAL", "LONG",
     0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING",
     "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "IR_FLOATING_LEG", false)
 swapTemplate = caplib::createIrVanillaSwapTemplate(
-    curveName, 1, fixedLeg[0], floatingLeg[0], "SPOTSTART", false)
+    curveName, 1, fixedLeg, floatingLeg, "SPOTSTART", false)
 
 // Pay-fixed 1Y swap on 1,000,000 CNY notional
 swap = caplib::buildIrVanillaInstrument(
     "PAY", 0.05, 0.0, 2022.03.07, 2023.03.07,
-    swapTemplate[0], 1000000.0, "", "IR_SWAP", false)
+    swapTemplate, 1000000.0, "", "IR_SWAP", false)
 
 // Analytical pricing settings and IR risk settings
 pricingModel = caplib::createPricingModelSettings(
@@ -2712,10 +2733,11 @@ riskSettings = caplib::createIrRiskSettings(irCurveRisk, thetaRisk, "IR_RISK", f
 
 // Market data set with the curve as both discount and forward curve
 mktData = caplib::createIrMktDataSet(
-    asOfDate, irCurve, [iborIndex[0]], [irCurve], "IR_MKT", false)
+    asOfDate, irCurve, [iborIndex], [irCurve], "IR_MKT", false)
 
 result = caplib::priceIrVanillaInstrument(
     swap, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 #### buildIrVanillaInstrument
 
@@ -2747,7 +2769,7 @@ nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正�
 
 legFixings STRING 类型。各现金流腿使用的定盘值对象或数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -2775,7 +2797,7 @@ fixedLeg = caplib::createFixedLegDefinition(
     "MODIFIED_FOLLOWING", "INITIAL", "LONG",
     0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
 floatingLeg = caplib::createFloatingLegDefinition(
-    currency, iborIndex[0], "CAL_CFETS", ["CAL_CFETS"],
+    currency, iborIndex, "CAL_CFETS", ["CAL_CFETS"],
     "QUARTERLY", "QUARTERLY", "ACT_360",
     "NO_DISCOUNT", "STANDARD", false,
     "MODIFIED_FOLLOWING", "INITIAL", "LONG",
@@ -2784,12 +2806,12 @@ floatingLeg = caplib::createFloatingLegDefinition(
 
 // Assemble the legs into a vanilla swap template
 swapTemplate = caplib::createIrVanillaSwapTemplate(
-    curveName, 1, fixedLeg[0], floatingLeg[0], "SPOTSTART", false)
+    curveName, 1, fixedLeg, floatingLeg, "SPOTSTART", false)
 
 // Build a pay-fixed 1Y swap on 1,000,000 CNY notional
 swap = caplib::buildIrVanillaInstrument(
     "PAY", 0.05, 0.0, 2022.03.07, 2023.03.07,
-    swapTemplate[0], 1000000.0, "", "IR_SWAP", false)
+    swapTemplate, 1000000.0, "", "IR_SWAP", false)
 ```
 #### getDiscountFactor
 
@@ -2931,7 +2953,7 @@ extrap STRING 类型。外推方法。**有效性:** 可接受值：`FLAT_EXTRAP
 
 compounding STRING 类型。复利约定。**有效性:** 可接受值：`CONTINUOUS_COMPOUNDING`, `DISCRETE_COMPOUNDING`, `SIMPLE_COMPOUNDING`。仅接受所示精确拼写。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -3022,7 +3044,7 @@ caplib::createIrParRateCurve(asOfDate, currency, curveName, instNames, instTypes
 
 asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -3083,7 +3105,7 @@ caplib::createIrYieldCurveBuildSettings(curveName, useOnTnFxSwap, discountCurren
 
 curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-useOnTnFxSwap BOOL 类型。是否使用 ON/TN 外汇掉期工具构建曲线。**有效性:** 必须是非空 BOOL 标量；兼容旧示例的 INT `0/1`。字符串、空值及其他整数会抛错。
+useOnTnFxSwap BOOL 类型。是否使用 ON/TN 外汇掉期工具构建曲线。**有效性:** 必须是非空 BOOL 标量；INT `0/1` 也可接受。字符串、空值及其他整数会抛错。
 
 discountCurrencyNames STRING 向量 类型。币种代码。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。
 
@@ -3210,6 +3232,7 @@ result = caplib::buildIrCrossCurrencyCurve(
     "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", [irCurve], fxSpot,
     "BOOTSTRAPPING_METHOD", false, 1.0e-4, "CENTRAL_DIFFERENCE_METHOD",
     "SINGLE_THREADING_MODE", ["XCCY_CURVE"], "XCCY_OUT", true)
+print(result)
 ```
 #### createIrMktDataSet
 
@@ -3262,7 +3285,7 @@ iborIndex = caplib::createIborIndex(
 
 // Market data set: irCurve discounts, iborIndex forward-set off the same curve
 mktData = caplib::createIrMktDataSet(
-    asOfDate, irCurve, [iborIndex[0]], [irCurve], "IR_MKT", false)
+    asOfDate, irCurve, [iborIndex], [irCurve], "IR_MKT", false)
 ```
 
 #### createIrCrossCcyMktDataSet
@@ -3328,7 +3351,7 @@ fxSpot = caplib::createFxSpotRate(
 
 // CNY base discount curve + forward curve, USD cross-currency discount curve
 mktData = caplib::createIrCrossCcyMktDataSet(
-    asOfDate, irCurve, [iborIndex[0]], [irCurve], usdCurve, fxSpot,
+    asOfDate, irCurve, [iborIndex], [irCurve], usdCurve, fxSpot,
     "IR_XCCY_MKT", false)
 ```
 
@@ -3481,12 +3504,12 @@ usdFixedLeg = caplib::createFixedLegDefinition(
     0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "XCCY_USD_LEG", false)
 swapTemplate = caplib::createIrVanillaInstrumentTemplate(
     "CROSS_CURRENCY_SWAP", "XCCY_SWAP_TPL", "SPOTSTART", 1,
-    [cnyFixedLeg[0], usdFixedLeg[0]], "XCCY_SWAP_TPL", false)
+    [cnyFixedLeg, usdFixedLeg], "XCCY_SWAP_TPL", false)
 
 // Pay-CNY 1Y cross-currency swap on 1,000,000 CNY notional
 xccySwap = caplib::buildIrVanillaInstrument(
     "PAY", 0.05, 0.0, 2022.03.07, 2023.03.07,
-    swapTemplate[0], 1000000.0, "", "XCCY_SWAP", false)
+    swapTemplate, 1000000.0, "", "XCCY_SWAP", false)
 
 // USDCNY spot rate, USD discount curve and cross-currency market data set
 fxSpot = caplib::createFxSpotRate(
@@ -3496,7 +3519,7 @@ usdCurve = caplib::createIrYieldCurve(
     "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
     "CONTINUOUS_COMPOUNDING", "USD", "USD_SOFR", "USD_CURVE", false)
 mktData = caplib::createIrCrossCcyMktDataSet(
-    asOfDate, irCurve, [iborIndex[0]], [irCurve], usdCurve, fxSpot,
+    asOfDate, irCurve, [iborIndex], [irCurve], usdCurve, fxSpot,
     "XCCY_MKT", false)
 
 // Analytical pricing settings and cross-currency IR risk settings
@@ -3515,6 +3538,7 @@ riskSettings = caplib::createXccyIrRiskSettings(
 
 result = caplib::priceIrCrossCurrencySwap(
     xccySwap, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 #### createInterestCalcScheduleDefinition
 
@@ -3542,7 +3566,7 @@ brokenPeriodType STRING 类型。不规则首末期处理类型。**有效性:**
 
 dateRollConvention STRING 类型。日期或日期数组。**有效性:** 值必须是以下完整 protobuf 标签之一：`EOM`, `FRN`, `IMM`, `IMM_CAD`, `IMM_AUD`, `IMM_NZD`, `SFE`, `NONE`, `TBILL`。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -3583,7 +3607,7 @@ payDayOffset INT 类型。付款日偏移天数。**有效性:** 必须是 INT�
 
 payDayConvention STRING 类型。付款日调整约定。**有效性:** 识别值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -3626,7 +3650,7 @@ fixingDayOffset INT 类型。定盘日偏移天数。**有效性:** 必须是 IN
 
 fixingDayConvention STRING 类型。定盘日调整约定。**有效性:** 识别值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -3661,19 +3685,19 @@ indexName STRING 类型。利率指数名称。**有效性:** 必须是非空 ST
 
 indexTenor STRING 类型。利率指数期限。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-indexCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+indexCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 calendarList STRING 或 STRING 向量 类型。业务日历名称列表。**有效性:** 每个名称必须是已注册的非空日历标识。
 
 startDelay INT 类型。起息或交割延迟天数。**有效性:** 非负整数（天数）。
 
-dayCountConvention STRING, optional 类型。计息惯例。**有效性:** 识别值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。
+dayCountConvention STRING 类型。可选。计息惯例。**有效性:** 识别值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。
 
-interestDayConvention STRING, optional 类型。计息日调整约定。**有效性:** 识别值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。
+interestDayConvention STRING 类型。可选。计息日调整约定。**有效性:** 识别值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。
 
-dateRollConvention STRING, optional 类型。日期或日期数组。**有效性:** 值必须是以下完整 protobuf 标签之一：`EOM`, `FRN`, `IMM`, `IMM_CAD`, `IMM_AUD`, `IMM_NZD`, `SFE`, `NONE`, `TBILL`。
+dateRollConvention STRING 类型。可选。日期或日期数组。**有效性:** 值必须是以下完整 protobuf 标签之一：`EOM`, `FRN`, `IMM`, `IMM_CAD`, `IMM_AUD`, `IMM_NZD`, `SFE`, `NONE`, `TBILL`。
 
-iborType STRING, optional 类型。IBOR 指数类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`STANDARD_IBOR_INDEX`, `OVERNIGHT_INDEX`。
+iborType STRING 类型。可选。IBOR 指数类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`STANDARD_IBOR_INDEX`, `OVERNIGHT_INDEX`。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -3712,7 +3736,7 @@ caplib::createIrLegDefinition(legType, currency, dayCountConvention, refIndex, p
 
 legType STRING 类型。现金流腿类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`FIXED_LEG`, `FLOATING_LEG`, `FRA_LEG`, `STRUCTURED_LEG`。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 识别值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。
 
@@ -3732,9 +3756,9 @@ fxReset BOOL 类型。是否使用外汇重置。**有效性:** 必须是 BOOL �
 
 calendar STRING 或 STRING 向量 类型。业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+freq STRING 类型。支付或计息频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-interestDayConvention STRING 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+interestDayConvention STRING 类型。计息日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 stubPolicy STRING 类型。短长首末期处理规则。**有效性:** 值必须是以下完整 protobuf 标签之一：`INITIAL`, `FINAL`, `INITIAL_FINAL_FORWARD`, `INITIAL_FINAL_BACKWARD`。
 
@@ -3742,19 +3766,19 @@ brokenPeriodType STRING 类型。不规则首末期处理类型。**有效性:**
 
 payDayOffset INT 类型。付款日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-payDayConvention STRING 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+payDayConvention STRING 类型。付款日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 fixingCalendars STRING 或 STRING 向量 类型。定盘日业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-fixingFreq STRING 类型。定盘频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+fixingFreq STRING 类型。定盘频率。**有效性:** 可接受值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。其他字符串使用函数默认值，不报错。
 
-fixingDayConvention STRING 类型。定盘日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串会回退到该函数的默认/无效哨兵。
+fixingDayConvention STRING 类型。定盘日调整约定。**有效性:** 可接受值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。其他字符串使用函数默认值，不报错。
 
 fixingMode STRING 类型。定盘值处理方式。**有效性:** 值必须是以下完整 protobuf 标签之一：`IN_ADVANCE`, `IN_ARREAR`。
 
 fixingDayOffset INT 类型。定盘日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -3785,8 +3809,6 @@ caplib::createIrVanillaInstrumentTemplate(instType, instName, startConvention, s
 ```
 
 详情
-> **服务端支持范围（实测）：** 下列 25 个类型会被静态数据服务拒收（`not find value`），不能用于本接口：FX_TIME_OPTION、FX_DIGITAL_OPTION、FX_QUANTO_OPTION、FX_TOUCH_OPTION、FX_BARRIER_OPTION、FX_VANILLA_STRATEGY、FX_TOUCH_QUANTO_OPTION、FX_DIGITAL_QUANTO_OPTION（FX 期权族）；EQ_EUROPEAN_OPTION、EQ_AMERICAN_OPTION、EQ_SPOT、EQ_VANILLA_OPTION、EQ_DIGITAL_OPTION、EQ_BARRIER_OPTION、EQ_RANGE_ACCRUAL_OPTION、EQ_TOUCH_OPTION、EQ_QUANTO_OPTION（权益）；CM_EUROPEAN_OPTION、CM_AMERICAN_OPTION、CM_VANILLA_OPTION、CM_ASIAN_OPTION、CM_DIGITAL_OPTION、CM_DIGITAL_ASIAN_OPTION（商品期权）；PM_SPOT、PM_SWAP（贵金属）。其余 IR 域类型（DEPOSIT、FRA、IR_VANILLA_SWAP、IR_CAP_FLOOR、IR_BOND、IR_FUTURE*、IR_EUROPEAN_SWAPTION 等）与 FX 即期/远期/掉期/NDF 均可注册。
-
 创建并缓存标准利率工具模板。函数验证并转换字段，构造 `InterestRateInstrumentTemplate` protobuf 并存入 ObjectCache，供后续分析使用。
 
 参数
@@ -3801,7 +3823,7 @@ startDelay INT 类型。起息或交割延迟天数。**有效性:** 非负整�
 
 legDefinitions STRING 向量 类型。现金流腿定义对象或句柄数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -3829,7 +3851,7 @@ fixedLeg = caplib::createFixedLegDefinition(
     "MODIFIED_FOLLOWING", "INITIAL", "LONG",
     0, "MODIFIED_FOLLOWING", "INVALID_NOTIONAL_EXCHANGE", "IR_FIXED_LEG", false)
 floatingLeg = caplib::createFloatingLegDefinition(
-    currency, iborIndex[0], "CAL_CFETS", ["CAL_CFETS"],
+    currency, iborIndex, "CAL_CFETS", ["CAL_CFETS"],
     "QUARTERLY", "QUARTERLY", "ACT_360",
     "NO_DISCOUNT", "STANDARD", false,
     "MODIFIED_FOLLOWING", "INITIAL", "LONG",
@@ -3839,7 +3861,7 @@ floatingLeg = caplib::createFloatingLegDefinition(
 // Vanilla swap template holding both legs
 swapTemplate = caplib::createIrVanillaInstrumentTemplate(
     "IR_VANILLA_SWAP", "CNY_SWAP_TPL", "SPOTSTART", 1,
-    [fixedLeg[0], floatingLeg[0]], "CNY_SWAP_TPL", false)
+    [fixedLeg, floatingLeg], "CNY_SWAP_TPL", false)
 ```
 
 #### createIrVanillaSwapTemplate
@@ -3847,7 +3869,7 @@ swapTemplate = caplib::createIrVanillaInstrumentTemplate(
 语法
 
 ```dolphindb
-caplib::createIrVanillaSwapTemplate(instName, startDelay INT or, leg1Definition, leg2Definition, startConvention[, returnJson])
+caplib::createIrVanillaSwapTemplate(instName, startDelay, leg1Definition, leg2Definition, startConvention[, returnJson])
 ```
 
 详情
@@ -3915,7 +3937,7 @@ caplib::createFlatIrYieldCurve(asOfDate, currency, rate, handle[, returnJson])
 
 asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 rate DOUBLE 类型。利率或票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
 
@@ -4008,6 +4030,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -4093,6 +4118,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -4120,9 +4148,9 @@ caplib::createFxOptionQuoteMatrix(leftCcy, rightCcy, asOfDate, terms, quoteNames
 
 参数
 
-leftCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+leftCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-rightCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+rightCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
@@ -4147,6 +4175,9 @@ loadPlugin("caplib")
 
 // EURUSD smile quotes (ATM and 25-delta risk reversal / butterfly)
 asOfDate = 2021.03.30
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, ["1W", "1M", "3M"], ["ATM", "D25_RR", "D25_BF"],
     matrix([0.05515, 0.06115, 0.06135], [-0.00290, -0.00248, -0.00180], [0.00135, 0.00147, 0.00205]),
@@ -4169,11 +4200,11 @@ caplib::createFlatFxVolatilitySurface(asOfDate, currencyPair, vol, handle[, retu
 
 asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。
+currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种。
 
 vol DOUBLE 类型。波动率数值。**有效性:** 必须非负且有限；包装器通常仅检查类型。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -4208,9 +4239,9 @@ caplib::createFxVolatilitySurface(asOfDate, leftCcy, rightCcy, termDates, strike
 
 asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-leftCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+leftCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-rightCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+rightCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
 
@@ -4272,9 +4303,9 @@ caplib::buildFxVolatilitySurface(asOfDate, leftCcy, rightCcy, marketConventionsH
 
 asOfDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-leftCcy STRING 类型。货币对的左侧币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+leftCcy STRING 类型。货币对的左侧币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-rightCcy STRING 类型。货币对的右侧币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+rightCcy STRING 类型。货币对的右侧币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 marketConventionsHandle STRING 类型。FxMarketConventions 的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4342,6 +4373,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -4436,6 +4470,7 @@ forwardInst = caplib::createFxForward(
     "EUR", 1000000.0, "USD", 1176100.0, 2021.07.01, 2021.06.30, "FX_FWD", false)
 result = caplib::priceFxForward(
     forwardInst, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxSwap
@@ -4521,6 +4556,7 @@ swapInst = caplib::createFxSwap(
     "USD", 1000000.0, "EUR", 1176100.0, 2021.07.01, 2021.06.30, "FX_SWAP_INST", false)
 result = caplib::priceFxSwap(
     swapInst, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxNonDeliverableForward
@@ -4605,6 +4641,7 @@ ndfInst = caplib::createFxNonDeliverableForward(
     "USD", 10000.0, "CNH", 66916.0, "USD", 2021.07.01, 2021.06.30, "FX_NDF_INST", false)
 result = caplib::priceFxNonDeliverableForward(
     ndfInst, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 #### priceFxEuropeanOption
 
@@ -4695,6 +4732,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -4711,6 +4751,7 @@ europeanOption = caplib::createEuropeanOption("CALL", eurusdSpot, 2021.09.26, 20
     1000000.0, currency, "SPOT", currency, underlying, "FX_EUROPEAN", false)
 result = caplib::priceFxEuropeanOption(
     europeanOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxAmericanOption
@@ -4802,6 +4843,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -4818,6 +4862,7 @@ americanOption = caplib::createAmericanOption("CALL", eurusdSpot, 2021.09.26, 20
     1, 1000000.0, currency, "SPOT", currency, underlying, "FX_AMERICAN", false)
 result = caplib::priceFxAmericanOption(
     americanOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxAsianOption
@@ -4909,6 +4954,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -4932,6 +4980,7 @@ asianOption = caplib::createAsianOption("CALL", eurusdSpot, 2021.09.26, 2021.09.
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxAsianOption(
     asianOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxDigitalOption
@@ -5023,6 +5072,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5039,6 +5091,7 @@ digitalOption = caplib::createDigitalOption("CALL", eurusdSpot, 2021.09.26, 2021
     0.0, 1.0, 1000000.0, currency, "SPOT", currency, underlying, "FX_DIGITAL", false)
 result = caplib::priceFxDigitalOption(
     digitalOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxOneTouchOption
@@ -5130,6 +5183,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5147,6 +5203,7 @@ oneTouchOption = caplib::createOneTouchOption(2021.09.26, 2021.09.27, "UP_IN",
     1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_ONE_TOUCH", false)
 result = caplib::priceFxOneTouchOption(
     oneTouchOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxDoubleTouchOption
@@ -5238,6 +5295,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5256,6 +5316,7 @@ doubleTouchOption = caplib::createDoubleTouchOption(2021.09.26, 2021.09.27,
     1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_DOUBLE_TOUCH", false)
 result = caplib::priceFxDoubleTouchOption(
     doubleTouchOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxSingleBarrierOption
@@ -5347,6 +5408,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5364,6 +5428,7 @@ singleBarrierOption = caplib::createSingleBarrierOption("CALL", eurusdSpot, 2021
     0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_BARRIER", false)
 result = caplib::priceFxSingleBarrierOption(
     singleBarrierOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxDoubleBarrierOption
@@ -5455,6 +5520,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5474,6 +5542,7 @@ doubleBarrierOption = caplib::createDoubleBarrierOption("CALL", eurusdSpot, 2021
     "FX_DOUBLE_BARRIER", false)
 result = caplib::priceFxDoubleBarrierOption(
     doubleBarrierOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxSingleSharkFinOption
@@ -5567,6 +5636,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5591,6 +5663,7 @@ singleSharkFinOption = caplib::createSingleSharkFinOption("CALL", eurusdSpot,
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxSingleSharkFinOption(
     singleSharkFinOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxDoubleSharkFinOption
@@ -5684,6 +5757,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5708,6 +5784,7 @@ doubleSharkFinOption = caplib::createDoubleSharkFinOption(eurusdSpot, eurusdSpot
     "FX_DOUBLE_SHARKFIN", dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxDoubleSharkFinOption(
     doubleSharkFinOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxPingPongOption
@@ -5800,6 +5877,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5824,6 +5904,7 @@ pingPongOption = caplib::createPingPongOption(2021.09.26, 2021.09.27,
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxPingPongOption(
     pingPongOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxAirbagOption
@@ -5917,6 +5998,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -5940,6 +6024,7 @@ airbagOption = caplib::createAirbagOption("CALL", 2021.09.26, 2021.09.27,
     "FX_AIRBAG", dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxAirbagOption(
     airbagOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxRangeAccrualOption
@@ -6031,6 +6116,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -6054,6 +6142,7 @@ rangeAccrualOption = caplib::createRangeAccrualOption(2021.09.26, 2021.09.27,
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxRangeAccrualOption(
     rangeAccrualOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxPhoenixAutoCallableNote
@@ -6146,6 +6235,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -6174,6 +6266,7 @@ phoenixNote = caplib::createPhoenixAutoCallableNote("CALL", eurusdSpot, 0.12,
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxPhoenixAutoCallableNote(
     phoenixNote, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceFxSnowballAutoCallableNote
@@ -6266,6 +6359,9 @@ quoteValues = matrix(
     [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
     [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
     [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
 optionQuotes = caplib::createFxOptionQuoteMatrix(
     "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
     "EURUSD_OPTION_QUOTES", false)
@@ -6294,6 +6390,7 @@ snowballNote = caplib::createSnowballAutoCallableNote(0.12, 2021.03.31, couponOb
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceFxSnowballAutoCallableNote(
     snowballNote, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### createFxSpotTemplate
@@ -6312,7 +6409,7 @@ caplib::createFxSpotTemplate(instName, currencyPair, spotDayConvention, calendar
 
 instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。
+currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种。
 
 spotDayConvention STRING 类型。即期日调整约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。
 
@@ -6358,15 +6455,15 @@ caplib::createFxSpotRate(value, baseCurrency, targetCurrency, refDate, spotDate,
 
 value DOUBLE 类型。报价、利率或即期汇率数值。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
 
-baseCurrency STRING 类型。外汇货币对中的基准币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+baseCurrency STRING 类型。外汇货币对中的基准币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-targetCurrency STRING 类型。外汇货币对中的目标币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+targetCurrency STRING 类型。外汇货币对中的目标币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 refDate DATE 类型。参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
 spotDate DATE 类型。即期结算日。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -6404,7 +6501,7 @@ instName STRING 类型。工具或模板名称，通常也作为缓存句柄。*
 
 fixingOffset STRING 或 INT 类型。定盘偏移期限。**有效性:** INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 `Y/M/W/D`（或完整英文单位），省略单位时按天计，负号会被保留。
 
-currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。
+currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种。
 
 deliveryDayConvention STRING 类型。交割日调整约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。
 
@@ -6451,7 +6548,7 @@ instName STRING 类型。工具或模板名称，通常也作为缓存句柄。*
 
 startConvention STRING 类型。工具起息约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
 
-currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。
+currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种。
 
 calendars STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
@@ -6502,7 +6599,7 @@ instName STRING 类型。工具或模板名称，通常也作为缓存句柄。*
 
 fixingOffset STRING 或 INT 类型。定盘偏移期限。**有效性:** INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 `Y/M/W/D`（或完整英文单位），省略单位时按天计，负号会被保留。
 
-currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。
+currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种。
 
 deliveryDayConvention STRING 类型。交割日调整约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。
 
@@ -6510,7 +6607,7 @@ fixingDayConvention STRING 类型。定盘日调整约定。**有效性:** 值�
 
 calendars STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-settlementCurrency STRING 类型。结算币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+settlementCurrency STRING 类型。结算币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -6547,11 +6644,11 @@ caplib::createFxForward(buyCurrency, buyAmount, sellCurrency, sellAmount, delive
 
 参数
 
-buyCurrency STRING 类型。买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+buyCurrency STRING 类型。买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 buyAmount DOUBLE 类型。买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-sellCurrency STRING 类型。卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+sellCurrency STRING 类型。卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 sellAmount DOUBLE 类型。卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
@@ -6559,7 +6656,7 @@ deliveryDate DATE 类型。交割或结算日期。**有效性:** 必须是非�
 
 expiryDate DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -6591,11 +6688,11 @@ caplib::createFxSwap(nearBuyCurrency, nearBuyAmount, nearSellCurrency, nearSellA
 
 参数
 
-nearBuyCurrency STRING 类型。近端买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+nearBuyCurrency STRING 类型。近端买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 nearBuyAmount DOUBLE 类型。近端买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-nearSellCurrency STRING 类型。近端卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+nearSellCurrency STRING 类型。近端卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 nearSellAmount DOUBLE 类型。近端卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
@@ -6603,11 +6700,11 @@ nearDeliveryDate DATE 类型。日期或日期数组。**有效性:** 必须是�
 
 nearExpiryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。
 
-farBuyCurrency STRING 类型。远端买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+farBuyCurrency STRING 类型。远端买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 farBuyAmount DOUBLE 类型。远端买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-farSellCurrency STRING 类型。远端卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+farSellCurrency STRING 类型。远端卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 farSellAmount DOUBLE 类型。远端卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
@@ -6615,7 +6712,7 @@ farDeliveryDate DATE 类型。日期或日期数组。**有效性:** 必须是�
 
 farExpiryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -6648,21 +6745,21 @@ caplib::createFxNonDeliverableForward(buyCurrency, buyAmount, sellCurrency, sell
 
 参数
 
-buyCurrency STRING 类型。买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+buyCurrency STRING 类型。买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 buyAmount DOUBLE 类型。买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-sellCurrency STRING 类型。卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+sellCurrency STRING 类型。卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 sellAmount DOUBLE 类型。卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-settlementCurrency STRING 类型。结算币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+settlementCurrency STRING 类型。结算币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 deliveryDate DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
 
 expiryDate DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -6694,7 +6791,7 @@ caplib::createFxMktConventions(ccyPair, atmType, shortDeltaType, longDeltaType, 
 
 参数
 
-ccyPair STRING 类型。货币对标识。**有效性:** 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。
+ccyPair STRING 类型。货币对标识。**有效性:** 必须标识两个非空且不同的币种。
 
 atmType STRING 类型。ATM 报价类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`ATM_FORWARD`, `ATM_DNS_PIPS`, `ATM_DNS_PERCENTAGE`, `ATM_SPOT`。
 
@@ -6708,7 +6805,7 @@ riskReversal STRING 类型。设置对象的缓存句柄或配置值。**有效�
 
 smileQuoteType STRING 类型。波动率微笑报价类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`BUTTERFLY_QUOTE`, `MARKET_STRANGLE_QUOTE`, `WINGS_RATIO_BF_QUOTE`。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -6754,7 +6851,7 @@ volSurface STRING 类型。波动率曲面 ObjectCache 句柄。**有效性:** �
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -6820,7 +6917,7 @@ thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -6856,7 +6953,7 @@ riskSettings = caplib::createFxRiskSettings(
 语法
 
 ```dolphindb
-caplib::buildEqIndexDividendCurve(asOfDate, termDates, futurePrices, optionPrices TABLE, spot, discountCurveHandle, handle[, returnJson])
+caplib::buildEqIndexDividendCurve(asOfDate, termDates, futurePrices, optionPrices, spot, discountCurveHandle, handle[, returnJson])
 ```
 
 详情
@@ -6914,6 +7011,7 @@ idxOptionPrices = table(
 
 result = caplib::buildEqIndexDividendCurve(asOfDate, quoteTermDates, array(DOUBLE, 0),
     idxOptionPrices, underlyingPrice, irCurve, "EQ_IDX_DIV_CURVE", true)
+print(result)
 ```
 
 #### buildEqVolatilitySurface
@@ -7009,6 +7107,7 @@ volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "EQ_VOL_BUILD", fa
 result = caplib::buildEqVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
     [underlyingPrice], irCurve, divCurve, volBuildSettings, bsmAnalyticalSettings,
     "EQ_VOL_SURFACE", true)
+print(result)
 ```
 
 #### createEqOptionQuoteMatrix
@@ -7184,6 +7283,7 @@ europeanOption = caplib::createEuropeanOption("CALL", underlyingPrice, 2020.08.1
     1000000.0, currency, "SPOT", currency, underlying, "EQ_EUROPEAN", false)
 result = caplib::priceEqEuropeanOption(europeanOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### createEqMktDataSet
@@ -7287,6 +7387,7 @@ quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], 
     "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", underlying, "EQ_QUANTO_FX_VOL", false)
 result = caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice,
     irCurve, divCurve, volSurface, quantoIr, quantoFxVol, 0.0, "EQ_MKT", true)
+print(result)
 ```
 
 #### createEqRiskSettings
@@ -7349,13 +7450,13 @@ expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DAT
 
 delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7405,13 +7506,13 @@ delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 Do
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7465,11 +7566,11 @@ asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须�
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7523,13 +7624,13 @@ avgMethod STRING 类型。平均价格或平均观察值计算方法。**有效�
 
 obsType STRING 类型。观察方式。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7598,13 +7699,13 @@ asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须�
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7673,13 +7774,13 @@ asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须�
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7743,19 +7844,19 @@ barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值�
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-cashRebate DOUBLE 类型。现金返还金额。**有效性:** 必须非负且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+cashRebate DOUBLE 类型。现金返还金额。**有效性:** 必须非负且有限。
 
-assetRebate DOUBLE 类型。资产返还金额。**有效性:** 必须非负且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+assetRebate DOUBLE 类型。资产返还金额。**有效性:** 必须非负且有限。
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7823,23 +7924,23 @@ barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值�
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-lowerCashRebate DOUBLE 类型。下障碍现金返还金额。**有效性:** 必须非负且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+lowerCashRebate DOUBLE 类型。下障碍现金返还金额。**有效性:** 必须非负且有限。
 
 lowerAssetRebate DOUBLE 类型。下障碍资产返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
 
-upperCashRebate DOUBLE 类型。上障碍现金返还金额。**有效性:** 必须非负且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+upperCashRebate DOUBLE 类型。上障碍现金返还金额。**有效性:** 必须非负且有限。
 
 upperAssetRebate DOUBLE 类型。上障碍资产返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7901,13 +8002,13 @@ expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DAT
 
 delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -7928,6 +8029,7 @@ underlying = "50ETF.SSE"
 underlyingPrice = 2.958
 result = caplib::createCollarOption("CALL", 0.9, 1.1, underlyingPrice * 0.9, underlyingPrice * 1.1,
     2020.08.19, 2020.08.20, 1000000.0, "CNY", "SPOT", "CNY", underlying, "EQ_COLLAR", false)
+print(result)
 ```
 
 #### createSingleSharkFinOption
@@ -7970,13 +8072,13 @@ assetRebate DOUBLE 类型。资产返还金额。**有效性:** 必须非负且�
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -8060,13 +8162,13 @@ upperAssetRebate DOUBLE 类型。上障碍资产返还金额。**有效性:** �
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -8127,17 +8229,17 @@ asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须�
 
 cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
 
-lowerBarrier DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+lowerBarrier DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限。
 
-upperBarrier DOUBLE 类型。上障碍水平。**有效性:** 必须非负且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+upperBarrier DOUBLE 类型。上障碍水平。**有效性:** 必须非负且有限。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -8212,11 +8314,11 @@ barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值�
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -8274,7 +8376,7 @@ delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 Do
 
 lowerBarrierType STRING 类型。下障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限。
 
 upperBarrierType STRING 类型。上障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
@@ -8290,13 +8392,13 @@ asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须�
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -8380,13 +8482,13 @@ delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 Do
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -8480,13 +8582,13 @@ delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 Do
 
 settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；实测包装器校验该约束，违规值抛 IllegalArgumentException（2026-10-15 全新容器实测）。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值：`SPOT`、`FUTURE`、`FORWARD`。仅接受这三个大写精确拼写；空字符串和别名均无效。
 
-underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -8638,6 +8740,7 @@ americanOption = caplib::createAmericanOption("CALL", underlyingPrice, 2020.08.1
     1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_AMERICAN", false)
 result = caplib::priceEqAmericanOption(americanOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqAsianOption
@@ -8751,6 +8854,7 @@ asianOption = caplib::createAsianOption("CALL", underlyingPrice, 2020.08.19, 202
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqAsianOption(asianOption, asOfDate, mktData,
     bsmMcSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqDigitalOption
@@ -8856,6 +8960,7 @@ digitalOption = caplib::createDigitalOption("CALL", underlyingPrice, 2020.08.19,
     0.0, 1.0, 1000000.0, currency, "SPOT", currency, underlying, "EQ_DIGITAL", false)
 result = caplib::priceEqDigitalOption(digitalOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqOneTouchOption
@@ -8962,6 +9067,7 @@ oneTouchOption = caplib::createOneTouchOption(2020.08.19, 2020.08.20, "UP_IN",
     1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_ONE_TOUCH", false)
 result = caplib::priceEqOneTouchOption(oneTouchOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqDoubleTouchOption
@@ -9069,6 +9175,7 @@ doubleTouchOption = caplib::createDoubleTouchOption(2020.08.19, 2020.08.20, "DOW
     1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_DOUBLE_TOUCH", false)
 result = caplib::priceEqDoubleTouchOption(doubleTouchOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqSingleBarrierOption
@@ -9176,6 +9283,7 @@ singleBarrierOption = caplib::createSingleBarrierOption("CALL", underlyingPrice,
     0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "EQ_SINGLE_BARRIER", false)
 result = caplib::priceEqSingleBarrierOption(singleBarrierOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqDoubleBarrierOption
@@ -9284,6 +9392,7 @@ doubleBarrierOption = caplib::createDoubleBarrierOption("CALL", underlyingPrice,
     "EQ_DOUBLE_BARRIER", false)
 result = caplib::priceEqDoubleBarrierOption(doubleBarrierOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqSingleSharkFinOption
@@ -9399,6 +9508,7 @@ singleSharkFinOption = caplib::createSingleSharkFinOption("CALL", underlyingPric
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqSingleSharkFinOption(singleSharkFinOption, asOfDate, mktData,
     bsmPdeSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqDoubleSharkFinOption
@@ -9515,6 +9625,7 @@ doubleSharkFinOption = caplib::createDoubleSharkFinOption(underlyingPrice, under
     "EQ_DOUBLE_SHARKFIN", dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqDoubleSharkFinOption(doubleSharkFinOption, asOfDate, mktData,
     bsmPdeSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqPingPongOption
@@ -9629,6 +9740,7 @@ pingPongOption = caplib::createPingPongOption(2020.08.19, 2020.08.20,
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqPingPongOption(pingPongOption, asOfDate, mktData,
     bsmMcSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqAirbagOption
@@ -9744,6 +9856,7 @@ airbagOption = caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.20,
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqAirbagOption(airbagOption, asOfDate, mktData,
     bsmPdeSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqRangeAccrualOption
@@ -9854,6 +9967,7 @@ rangeAccrualOption = caplib::createRangeAccrualOption(2020.08.19, 2020.08.20,
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqRangeAccrualOption(rangeAccrualOption, asOfDate, mktData,
     bsmAnalyticalSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqPhoenixAutoCallableNote
@@ -9972,6 +10086,7 @@ phoenixNote = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.1
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqPhoenixAutoCallableNote(phoenixNote, asOfDate, mktData,
     bsmMcSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceEqSnowballAutoCallableNote
@@ -10090,6 +10205,7 @@ snowballNote = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDa
     dailyObsDates, dailyObsValues, dailyObsWeights, false)
 result = caplib::priceEqSnowballAutoCallableNote(snowballNote, asOfDate, mktData,
     bsmMcSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 ### 商品
@@ -10171,6 +10287,7 @@ volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "CM_VOL_BUILD", fa
 underlyingPrices = [66460.0, 66380.0]
 result = caplib::buildCmVolatilitySurface(asOfDate, underlying, volDef, optionQuotes,
     underlyingPrices, irCurve, fwdCurve, volBuildSettings, "CM_VOL_SURF", true)
+print(result)
 ```
 
 #### buildPmYieldCurve
@@ -10253,6 +10370,7 @@ parCurve = caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD",
 result = caplib::buildPmYieldCurve(asOfDate, parCurve, discountCurve, pmCashTemplate, 1544.06, 0,
     "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "ZERO_RATE", "XAU_XAUUSD", 1.0e-4,
     "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", "PM_YIELD_CURVE", true)
+print(result)
 ```
 
 #### buildPmVolatilitySurface
@@ -10341,6 +10459,7 @@ volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "PM_VOL_BUILD", fa
 
 result = caplib::buildPmVolatilitySurface(asOfDate, underlying, volDef, "PM_QUOTE_MATRIX", spotPrice,
     "PM_DEPO_CURVE", fwdCurve, volBuildSettings, "PM_MKT_CONV", underlying, "PM_VOL_SURF", true)
+print(result)
 ```
 
 #### createCmMktDataSet
@@ -10428,6 +10547,7 @@ quantoFxVol = caplib::createVolatilityCurve(asOfDate, [2020.02.22, 2030.02.24], 
 
 result = caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice,
     irCurve, fwdCurve, volSurface, quantoIr, quantoFxVol, 0.0, "CM_MKT", true)
+print(result)
 ```
 
 #### createCmRiskSettings
@@ -10559,6 +10679,7 @@ europeanOption = caplib::createEuropeanOption("CALL", underlyingPrice, 2020.08.1
     1000000.0, currency, "FUTURE", currency, underlying, "CM_EUROPEAN", false)
 result = caplib::priceCmEuropeanOption(europeanOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmAmericanOption
@@ -10652,6 +10773,7 @@ americanOption = caplib::createAmericanOption("CALL", underlyingPrice, 2020.08.1
     1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_AMERICAN", false)
 result = caplib::priceCmAmericanOption(americanOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmAsianOption
@@ -10750,6 +10872,7 @@ asianOption = caplib::createAsianOption("CALL", underlyingPrice, 2020.08.19, 202
     currency, "FUTURE", currency, underlying, "CM_ASIAN", obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmAsianOption(asianOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmDigitalOption
@@ -10843,6 +10966,7 @@ digitalOption = caplib::createDigitalOption("CALL", underlyingPrice, 2020.08.19,
     0.0, 1.0, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DIGITAL", false)
 result = caplib::priceCmDigitalOption(digitalOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmOneTouchOption
@@ -10937,6 +11061,7 @@ oneTouchOption = caplib::createOneTouchOption(2020.08.19, 2020.08.20, "UP_IN", u
     currency, "FUTURE", currency, underlying, "CM_ONE_TOUCH", false)
 result = caplib::priceCmOneTouchOption(oneTouchOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmDoubleTouchOption
@@ -11032,6 +11157,7 @@ doubleTouchOption = caplib::createDoubleTouchOption(2020.08.19, 2020.08.20,
     currency, "FUTURE", currency, underlying, "CM_DOUBLE_TOUCH", false)
 result = caplib::priceCmDoubleTouchOption(doubleTouchOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmSingleBarrierOption
@@ -11126,6 +11252,7 @@ singleBarrierOption = caplib::createSingleBarrierOption("CALL", underlyingPrice,
     0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_SINGLE_BARRIER", false)
 result = caplib::priceCmSingleBarrierOption(singleBarrierOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmDoubleBarrierOption
@@ -11221,6 +11348,7 @@ doubleBarrierOption = caplib::createDoubleBarrierOption("CALL", underlyingPrice,
     0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "FUTURE", currency, underlying, "CM_DOUBLE_BARRIER", false)
 result = caplib::priceCmDoubleBarrierOption(doubleBarrierOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmSingleSharkFinOption
@@ -11278,8 +11406,9 @@ fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0,
 
 // BSM PDE pricing settings and CM risk settings
 modelParams = [0.0]
-pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
-    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "CM_PDE_SETTINGS", false)
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
 bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
 pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
 riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
@@ -11321,6 +11450,7 @@ singleSharkFinOption = caplib::createSingleSharkFinOption("CALL", underlyingPric
     "CM_SINGLE_SHARK_FIN", obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmSingleSharkFinOption(singleSharkFinOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmDoubleSharkFinOption
@@ -11378,8 +11508,9 @@ fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0,
 
 // BSM PDE pricing settings and CM risk settings
 modelParams = [0.0]
-pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
-    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "CM_PDE_SETTINGS", false)
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
 bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
 pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
 riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
@@ -11423,6 +11554,7 @@ doubleSharkFinOption = caplib::createDoubleSharkFinOption(underlyingPrice, under
     obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmDoubleSharkFinOption(doubleSharkFinOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmPingPongOption
@@ -11523,6 +11655,7 @@ pingPongOption = caplib::createPingPongOption(2020.08.19, 2020.08.20,
     obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmPingPongOption(pingPongOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmAirbagOption
@@ -11580,8 +11713,9 @@ fwdCurve = caplib::createDividendCurve(asOfDate, [2020.02.22, 2030.02.24], [0.0,
 
 // BSM PDE pricing settings and CM risk settings
 modelParams = [0.0]
-pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
-    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "CM_PDE_SETTINGS", false)
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0,
+    1, -1.0, 1.0, 1, 1, -1.0, 1.0, 1,
+    0.001, 0.001, 0.001, 2, 1, 1, 3, 1, 1, "CM_PDE_SETTINGS", false)
 bsmPdeModel = caplib::createPricingModelSettings("BLACK_SCHOLES_MERTON", "", 0, modelParams, "CM_BSM_PDE_MODEL", false)
 pricingSettings = caplib::createPricingSettings(currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "CM_BSM_PDE", false)
 riskSettings = caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", false)
@@ -11624,6 +11758,7 @@ airbagOption = caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.20,
     obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmAirbagOption(airbagOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmRangeAccrualOption
@@ -11722,6 +11857,7 @@ rangeAccrualOption = caplib::createRangeAccrualOption(2020.08.19, 2020.08.20, 0.
     obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmRangeAccrualOption(rangeAccrualOption, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmPhoenixAutoCallableNote
@@ -11825,6 +11961,7 @@ phoenixNote = caplib::createPhoenixAutoCallableNote("CALL", underlyingPrice, 0.1
     couponDates, couponValues, couponWeights, obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmPhoenixAutoCallableNote(phoenixNote, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### priceCmSnowballAutoCallableNote
@@ -11928,6 +12065,7 @@ snowballNote = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDa
     couponDates, couponValues, couponWeights, obsDates, obsValues, obsWeights, false)
 result = caplib::priceCmSnowballAutoCallableNote(snowballNote, asOfDate, mktData,
     pricingSettings, riskSettings, "", "", true)
+print(result)
 ```
 
 #### createPmCashTemplate
@@ -11968,6 +12106,7 @@ loadPlugin("caplib")
 // Register the business calendar referenced by the template
 caplib::createCalendar("CAL_CFETS")
 result = caplib::createPmCashTemplate("XAUUSD", 2, "FOLLOWING", ["CAL_CFETS"], "ACT_360", true)
+print(result)
 ```
 
 #### createPmParRateCurve
@@ -11975,7 +12114,7 @@ result = caplib::createPmCashTemplate("XAUUSD", 2, "FOLLOWING", ["CAL_CFETS"], "
 语法
 
 ```dolphindb
-caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable MATRIX/TABLE, handle[, returnJson])
+caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable, handle[, returnJson])
 ```
 
 详情
@@ -11986,13 +12125,13 @@ caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable MATRIX/
 
 asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
 pillarsTable MATRIX/TABLE 类型。曲线节点输入表。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -12012,6 +12151,7 @@ pillarsTable = table(
     ["1W","2W","1M"] as instrument_term,
     [0.025, 0.025, 0.0248] as instrument_rate)
 result = caplib::createPmParRateCurve(asOfDate, "USD", "XAU_XAUUSD", pillarsTable, "PM_PAR_CURVE", true)
+print(result)
 ```
 
 #### createPmMktConventions
@@ -12042,7 +12182,7 @@ smileQuoteType STRING 类型。波动率微笑报价类型。**有效性:** 值�
 
 underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -12057,6 +12197,7 @@ loadPlugin("caplib")
 
 result = caplib::createPmMktConventions("ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
     "PERCENTAGE_SPOT_DELTA", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "XAUUSD", "PM_MKT_CONV", true)
+print(result)
 ```
 
 #### createPmOptionQuoteMatrix
@@ -12104,6 +12245,7 @@ payoffTypes = ["CALL"]
 deltas = [0.10]
 quotes = matrix([450.0])
 result = caplib::createPmOptionQuoteMatrix("AU.SHFE", asOfDate, terms, payoffTypes, deltas, quotes, "PM_OPTION_QUOTES", true)
+print(result)
 ```
 
 #### createCmOptionQuoteMatrix
@@ -12161,6 +12303,7 @@ prices = [
     [2688.0, 3118.0, 3578.0, 4078.0, 3828.0, 3408.0, 3024.0, 2680.0, 2358.0]]
 result = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate,
     termDates, payoffTypes, strikes, prices, "CU.SHFE", "CM_OPTION_QUOTES", true)
+print(result)
 ```
 
 ### 信用
@@ -12380,7 +12523,7 @@ caplib::createCreditParCurve(asOfDate, currency, curveName, instrumentNames, ins
 
 asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
@@ -12392,7 +12535,7 @@ maturities STRING 向量 类型。工具到期期限数组。**有效性:** 每�
 
 quotes DOUBLE 向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
 
-startConventions STRING 向量 类型。工具起息日约定数组。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`INVALID_INSTRUMENT_START_CONVENTION`, `SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
+startConventions STRING 向量 类型。工具起息日约定数组。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12591,7 +12734,7 @@ cdsPricingResult = caplib::priceCreditDefaultSwap(
 语法
 
 ```dolphindb
-caplib::createCdsTemplate(instName, startDelay, settlementType, referencePrice, leverage, creditProtectionType, recoveryRate, creditPremiumType, dayCountConvention, frequency, businessDayConvention, calendars, rebateAccrual BOOL or[, returnJson])
+caplib::createCdsTemplate(instName, startDelay, settlementType, referencePrice, leverage, creditProtectionType, recoveryRate, creditPremiumType, dayCountConvention, frequency, businessDayConvention, calendars, rebateAccrual[, returnJson])
 ```
 
 详情
@@ -12637,10 +12780,12 @@ returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache �
 ```dolphindb
 loadPlugin("caplib")
 
-caplib::createCdsTemplate(
-    "CFETS-SHCH-GTJA", 0, "CASH", 1.0,
-    1.0, "SENIOR", 0.4, "FLAT_SPREAD",
-    "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0, false)
+caplib::createCalendar("CAL_CFETS")
+cdsTemplate = caplib::createCdsTemplate(
+    "DOC_CDS_TPL", "1d", "CASH_SETTLEMENT", 0.0, 1.0,
+    "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD",
+    "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, false)
+print(cdsTemplate)
 ```
 
 #### buildCreditDefaultSwap
@@ -12659,7 +12804,7 @@ caplib::buildCreditDefaultSwap(nominal, currency, issueDate, maturity, protectio
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
 
-currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 issueDate DATE 类型。发行日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
 
@@ -12695,7 +12840,7 @@ rebateAccrual INT 类型。是否返还应计利息。**有效性:** 必须是 I
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -12732,7 +12877,7 @@ caplib::createCdsPricingSettings(pricingCurrency, includeCurrentFlow, cashFlows,
 
 参数
 
-pricingCurrency STRING 类型。定价输出使用的币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。
+pricingCurrency STRING 类型。定价输出使用的币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 includeCurrentFlow INT 类型。估值输出中是否包含当前现金流。**有效性:** 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。
 
@@ -12748,7 +12893,7 @@ fwdsInCpnPeriod STRING 类型。控制票息期间内远期利率处理方式的
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -12790,7 +12935,7 @@ creditCurve STRING 类型。信用曲线 ObjectCache 句柄。**有效性:** 必
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -12833,8 +12978,9 @@ creditCurve = caplib::buildCreditCurve(
     asOfDate, creditParCurve[0], discountCurve, "BOND_CREDIT",
     "BOOTSTRAPPING_METHOD", "CR_CREDIT_CURVE", true)
 
-caplib::createCrMktDataSet(
-    asOfDate, discountCurve, creditCurve, "CR_MKT_NAME", "CR_MKT", true)
+crMkt = caplib::createCrMktDataSet(
+    asOfDate, discountCurve, creditCurve[0], "CR_MKT_NAME", "CR_MKT", true)
+print(crMkt)
 ```
 
 #### createCrRiskSettings
@@ -12859,7 +13005,7 @@ thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效
 
 name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
 
-handle STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。**有效性:** 必须是非空 ObjectCache 键。
+handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -12994,7 +13140,7 @@ caplib::getCreditSpread(flatCreditCurve, [2020.05.21, 2021.02.20])
 语法
 
 ```dolphindb
-caplib::buildHistSimFxSpotRate(simDate, referenceSpot, histStart, histEnd, useTemplate, fxSpotTemplate, handle[, returnJson])
+caplib::buildHistSimFxSpotRate(simDate, referenceSpot, histStart, histEnd, useTemplate, fxSpotTemplate, handle)
 ```
 
 详情
@@ -13017,7 +13163,6 @@ fxSpotTemplate STRING 类型。FxSpotTemplate 句柄；useTemplate 为 false 时
 
 handle STRING 类型。结果 FxSpotRate 的缓存键。**有效性:** 必须是非空 ObjectCache 键。
 
-returnJson BOOL 类型，可选。默认为 false。**有效性:** 必须是 BOOL 标量。
 
 返回值
 
@@ -13034,7 +13179,7 @@ startSpot = caplib::createFxSpotRate(6.99, "USD", "CNY", asOfDate, asOfDate, "MR
 endSpot   = caplib::createFxSpotRate(7.01, "USD", "CNY", asOfDate, asOfDate, "MR_SPOT_END", false)
 
 sim = caplib::buildHistSimFxSpotRate(asOfDate, refSpot, startSpot, endSpot,
-    false, "", "MR_SPOT_SIM", false)
+    false, "", "MR_SPOT_SIM")
 ```
 
 #### buildHistSimFxVolSurface
@@ -13042,7 +13187,7 @@ sim = caplib::buildHistSimFxSpotRate(asOfDate, refSpot, startSpot, endSpot,
 语法
 
 ```dolphindb
-caplib::buildHistSimFxVolSurface(simDate, referenceVolSurf, histStart, histEnd, volSurfaceDates, volSurfaceStrikes, spot, domCurve, forCurve, settings, handle[, returnJson])
+caplib::buildHistSimFxVolSurface(simDate, referenceVolSurf, histStart, histEnd, volSurfaceDates, volSurfaceStrikes, spot, domCurve, forCurve, settings, handle)
 ```
 
 详情
@@ -13073,7 +13218,6 @@ settings STRING 类型。VolatilitySurfaceBuildSettings 句柄，可传空字符
 
 handle STRING 类型。结果 FxVolatilitySurface 的缓存键。**有效性:** 必须是非空 ObjectCache 键。
 
-returnJson BOOL 类型，可选。默认为 false。**有效性:** 必须是 BOOL 标量。
 
 返回值
 
@@ -13094,15 +13238,21 @@ conv = caplib::createFxMktConventions("EURUSD", "ATM_DNS_PIPS", "PIPS_SPOT_DELTA
 terms = [2021.06.30, 2021.09.30]
 strikes = matrix([1.00, 1.00], [1.1761, 1.1761], [1.35, 1.35])
 refSurf = caplib::createFxVolatilitySurface(asOfDate, "EUR", "USD", terms, strikes,
-    matrix([0.06, 0.06], [0.06, 0.06], [0.06, 0.06]), surfDef[0], conv[0], "MR_SURF_REF", false)
+    matrix([0.06, 0.06], [0.06, 0.06], [0.06, 0.06]), surfDef, conv, "MR_SURF_REF", false)
 
 spot = caplib::createFxSpotRate(1.1761, "EUR", "USD", asOfDate, asOfDate, "MR_SURF_SPOT", false)
 dom  = caplib::createFlatIrYieldCurve(asOfDate, "EUR", 0.020, "MR_SURF_DOM", false)
 for_ = caplib::createFlatIrYieldCurve(asOfDate, "USD", 0.010, "MR_SURF_FOR", false)
 
-// 注意：服务端 HIST_SIM_FX_VOL_SURFACE 生成器（11006）对部分输入返回空错误
-sim = caplib::buildHistSimFxVolSurface(asOfDate, refSurf, refSurf, refSurf,
-    terms, [[1.00, 1.1761, 1.35], [1.00, 1.1761, 1.35]], spot, dom, for_, "", "MR_SURF_SIM", false)
+try {
+    sim = caplib::buildHistSimFxVolSurface(asOfDate, refSurf, refSurf, refSurf,
+        terms, [[1.00, 1.1761, 1.35], [1.00, 1.1761, 1.35]],
+        spot, dom, for_, "", "MR_SURF_SIM")
+    print(sim)
+} catch(ex) {
+    // The current server build may reject this input set; print its error.
+    print(ex[1])
+}
 ```
 
 #### calcVaR
@@ -13170,9 +13320,9 @@ antithetic BOOL 类型。是否同时计算对偶样本的镜像期望损失。*
 loadPlugin("caplib")
 
 samples = [-100.0, -50.0, 0.0, 50.0, 100.0]
-e = caplib::calcExpectedShortfall(samples, 0.95, false)
-print(e.expected_shortfall)          // 期望损失值
-print(e.expected_shortfall_mirrored) // 镜像期望损失
+esResult = caplib::calcExpectedShortfall(samples, 0.95, false)
+print(esResult.expected_shortfall)          // 期望损失值
+print(esResult.expected_shortfall_mirrored) // 镜像期望损失
 ```
 
 ## 使用示例
@@ -13205,6 +13355,8 @@ spreadCurve = caplib::createCreditCurve(
     [0.0010, 0.0012, 0.0014, 0.0016],
     "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
     "CNY_MTN_AAA", "FI_CREDIT_CURVE", false)
+
+calCfets = caplib::createCalendar("CAL_CFETS")
 
 // Create the bond template used to build a vanilla bond.
 bondTemplate = caplib::createVanillaBondTemplate(
@@ -13290,7 +13442,7 @@ bash docker/build.sh --test
 | `Invalid plugin file` | 使用了包含 CMake 变量的源模板，或描述文件版本与 Server 不匹配 | 使用发行包内（或源码构建产物 `build/` 下）的 `PluginCaplib.txt`，并确保版本一致 |
 | `GLIBCXX_* not found` | C++ 运行库版本不兼容 | 使用匹配的 ABI0 运行环境；参考 Docker 部署说明 |
 | `LICENSE_FILE_NOT_FOUND` | `dqlibc.lic` 不在搜索路径 | 将许可证放到规定位置 |
-| 句柄类型错误 | ObjectCache 对象的 protobuf 类型与参数要求不匹配 | 检查句柄来源及参数表中的类型要求 |
+| 句柄类型错误 | ObjectCache 对象的 protobuf 类型与参数要求不匹配 | 检查句柄来源及参数说明中的类型要求 |
 | 接口抛出异常 | 参数校验或底层服务失败 | 查看异常消息；插件不会返回部分结果 |
 
 ### 缩写与术语

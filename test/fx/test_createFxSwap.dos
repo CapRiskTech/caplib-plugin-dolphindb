@@ -96,6 +96,11 @@ caplib::createFxSwap("EUR", 1000000.0, "USD", 1176100.0, 2021.04.01, 2021.03.31,
 @testing:case="createFxSwap rejects near delivery date after far delivery date", exception=1
 caplib::createFxSwap("EUR", 1000000.0, "USD", 1176100.0, 2021.07.01, 2021.06.30, "USD", 1000000.0, "EUR", 1176100.0, 2021.04.01, 2021.03.31, "TF_FXSWP", false)
 
+// 用例目的：近端 expiry（2021.06.29）晚于远端 expiry（2021.06.01），但近远端 delivery 顺序及各自 expiry<=delivery 均正常，验证远近端 expiry 交叉关系（实测接受）
+@testing:case="createFxSwap accepts near expiry after far expiry (no cross validation)"
+rSwp_eo = caplib::createFxSwap("EUR", 1000000.0, "USD", 1176100.0, 2021.06.30, 2021.06.29, "USD", 1000000.0, "EUR", 1176100.0, 2021.07.01, 2021.06.01, "TF_FXSWP_EXPIRY_ORDER", false)
+assert 1, rSwp_eo == "TF_FXSWP_EXPIRY_ORDER"
+
 // 用例目的：参数 farBuyCurrency 传入错误类型（该传字符串的传整数），验证类型校验（预期：抛异常）
 @testing:case="createFxSwap rejects wrong type for farBuyCurrency", exception=1
 caplib::createFxSwap("EUR", 1000000.0, "USD", 1176100.0, 2021.04.01, 2021.03.31, 1, 1000000.0, "EUR", 1176100.0, 2021.07.01, 2021.06.30, "TF_FXSWP", false)

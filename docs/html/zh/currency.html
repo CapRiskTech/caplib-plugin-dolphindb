@@ -10,7 +10,7 @@
 <body>
   <nav class="top-nav"><a class="brand" href="index.html">CAPLIB</a><span class="top-label">用户指南与 API 参考</span><span class="lang-switch"><a href="../currency.html">English</a><span class="lang-active">中文</span></span></nav>
   <div class="shell">
-    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child active" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child active" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="../market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
+    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child active" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child active" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
     <main class="content">
       <header class="page-header">
         <p class="kicker">DolphinDB caplib 插件</p>
@@ -20,11 +20,11 @@
       <section id="user-guide" class="panel"><h2>用户指南</h2><p>外汇计算器、报价矩阵、波动率曲面、现金类产品和期权定价。本页包含 35 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
 
 asOfDate = 2025.01.02
-spot = caplib::createFxSpotRate(1.10, "EUR", "USD", asOfDate, asOfDate, "EURUSD_SPOT", false)
-usdCurve = caplib::createFlatIrYieldCurve(asOfDate, "USD", 0.02, "USD_DISC", false)
-eurCurve = caplib::createFlatIrYieldCurve(asOfDate, "EUR", 0.01, "EUR_DISC", false)
-vol = caplib::createFlatFxVolatilitySurface(asOfDate, "EURUSD", 0.10, "EURUSD_VOL", false)
-fxMkt = caplib::createFxMktDataSet(asOfDate, usdCurve, eurCurve, spot, vol, "FX_MKT_NAME", "FX_MKT", false)
+spot = caplib::createFxSpotRate(1.10, "EUR", "USD", asOfDate, asOfDate, "DOC_EURUSD_SPOT", false)
+usdCurve = caplib::createFlatIrYieldCurve(asOfDate, "USD", 0.02, "DOC_USD_DISC", false)
+eurCurve = caplib::createFlatIrYieldCurve(asOfDate, "EUR", 0.01, "DOC_EUR_DISC", false)
+vol = caplib::createFlatFxVolatilitySurface(asOfDate, "EURUSD", 0.10, "DOC_EURUSD_VOL", false)
+fxMkt = caplib::createFxMktDataSet(asOfDate, usdCurve, eurCurve, spot, vol, "DOC_FX_MKT_NAME", "DOC_FX_MKT", false)
 print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
 <section class="api-group"><h2>外汇分析</h2>
 
@@ -54,7 +54,57 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>domesticDiscountCurveHandle</code> STRING 类型。domestic IrYieldCurve 的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>foreignDiscountCurveHandle</code> STRING 类型。foreign IrYieldCurve 的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.03.30
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// Smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+builtVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+
+caplib::calcFxAtmStrike(
+    "ATM_DNS_PIPS", 2021.09.26, builtVolSurface, eurusdSpotRate, usdCurve, eurCurve)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="calcfxdeltatostrike deltatype string delta double expirydate date volsurfacehandle string fxspotratehandle string domesticdiscountcurvehandle string foreigndiscountcurvehandle string">
@@ -81,7 +131,57 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>domesticDiscountCurveHandle</code> STRING 类型。domestic IrYieldCurve 的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>foreignDiscountCurveHandle</code> STRING 类型。foreign IrYieldCurve 的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+asOfDate = 2021.03.30
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// Smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+builtVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+
+caplib::calcFxDeltaToStrike(
+    "PIPS_SPOT_DELTA", 0.25, 2021.09.26, builtVolSurface, eurusdSpotRate, usdCurve, eurCurve)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createfxoptionquotematrix create and cache an fx 期权报价矩阵。leftccy string, rightccy string, asofdate date, terms string[], quotenames string[], quotes double matrix, handle string handle_or_json returnjson bool">
@@ -100,8 +200,8 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <p class="return-description">创建的 FxOptionQuoteMatrix 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>leftCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
-<p class="param-item"><code>rightCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>leftCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
+<p class="param-item"><code>rightCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>terms</code> STRING 向量 类型。报价期限数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，字符串解析不保留负号。</span></p>
 <p class="param-item"><code>quoteNames</code> STRING 向量 类型。报价名称或微笑报价标签。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
@@ -109,10 +209,20 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// EURUSD smile quotes (ATM and 25-delta risk reversal / butterfly)
+asOfDate = 2021.03.30
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, ["1W", "1M", "3M"], ["ATM", "D25_RR", "D25_BF"],
+    matrix([0.05515, 0.06115, 0.06135], [-0.00290, -0.00248, -0.00180], [0.00135, 0.00147, 0.00205]),
+    "EURUSD_OPTION_QUOTES", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createflatfxvolatilitysurface create and cache a flat fx volatility surface. referencedate date, currencypair string, vol double, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createflatfxvolatilitysurface create and cache a flat fx volatility surface. date, currencypair string, vol double, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createflatfxvolatilitysurface"></a>
@@ -129,15 +239,20 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。</span></p>
+<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种。</span></p>
 <p class="param-item"><code>vol</code> DOUBLE 类型。波动率数值。<br><span class="validity-note"><strong>有效性:</strong> 必须非负且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+asOfDate = 2020.02.21
+caplib::createFlatFxVolatilitySurface(
+    asOfDate, "USDCNH", 0.0, "USDCNH_FLAT_FX_VOL_SURF", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfxvolatilitysurface create and cache an fx volatility surface from explicit term dates and smile rows. referencedate date, leftccy string, rightccy string, termdates date[], strikes double matrix/vector, volatilities double matrix/vector, definitionhandle string, marketconventionshandle string, handle string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxvolatilitysurface create and cache an fx volatility surface from explicit term dates and smile rows. date, leftccy string, rightccy string, termdates date[], strikes double matrix/vector, volatilities double matrix/vector, definitionhandle string, marketconventionshandle string, handle string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxvolatilitysurface"></a>
@@ -154,8 +269,8 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>leftCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
-<p class="param-item"><code>rightCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>leftCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
+<p class="param-item"><code>rightCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>termDates</code> DATE 向量 类型。报价期限对应的到期日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
 <p class="param-item"><code>strikes</code> DOUBLE 矩阵/向量 类型。行权价数组或矩阵。<br><span class="validity-note"><strong>有效性:</strong> 必须有限；价格型标的通常要求非负，利率型标的可为负。包装器仅检查类型/形状。</span></p>
 <p class="param-item"><code>volatilities</code> DOUBLE 矩阵/向量 类型。波动率数组或矩阵。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须非负且有限；除明确说明外包装器不强制非空。</span></p>
@@ -164,10 +279,30 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Volatility surface definition and FX market conventions
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "LINEAR_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "ABSOLUTE_STRIKE",
+    1.0e-4, 1.0e4, "FX_LINEAR_VOL_SURF_DEF", false)
+fxMktConventions = caplib::createFxMktConventions(
+    "EURUSD", "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+
+// Three-strike flat smile for a single term date
+asOfDate = 2021.03.30
+eurusdSpot = 1.1761
+termDates = [2021.06.30]
+strikes = [1.00, eurusdSpot, 1.35]
+volatilities = [0.06, 0.06, 0.06]
+fxVolSurface = caplib::createFxVolatilitySurface(
+    asOfDate, "EUR", "USD", termDates, strikes, volatilities,
+    volDef, fxMktConventions, "EURUSD_VOL_SURF", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="buildfxvolatilitysurface referencedate date leftccy string rightccy string marketconventionshandle string quotematrixhandle string spotrate double spotrefdate date spotdate date domesticdiscountcurvehandle string foreigndiscountcurvehandle string definitionhandle string buildsettingshandle string handle string returnjson bool">
+<article class="api-card" data-search="buildfxvolatilitysurface date leftccy string rightccy string marketconventionshandle string quotematrixhandle string spotrate double spotrefdate date spotdate date domesticdiscountcurvehandle string foreigndiscountcurvehandle string definitionhandle string buildsettingshandle string handle string returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="buildfxvolatilitysurface"></a>
@@ -184,8 +319,8 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。该计算使用的日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>leftCcy</code> STRING 类型。货币对的左侧币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
-<p class="param-item"><code>rightCcy</code> STRING 类型。货币对的右侧币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>leftCcy</code> STRING 类型。货币对的左侧币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
+<p class="param-item"><code>rightCcy</code> STRING 类型。货币对的右侧币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>marketConventionsHandle</code> STRING 类型。FxMarketConventions 的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>quoteMatrixHandle</code> STRING 类型。FxOptionQuoteMatrix 的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>spotRate</code> DOUBLE 类型。外汇即期汇率。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
@@ -198,7 +333,56 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>handle</code> STRING 类型。所构建曲面的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。是否同时返回 JSON 的标志。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date and spot rate
+asOfDate = 2021.03.30
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+
+// FX market conventions and SVI smile definition
+fxMktConventions = caplib::createFxMktConventions(
+    "EURUSD", "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+
+// Six-tenor EURUSD option quote matrix (ATM + 25/10-delta RR and BF)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+
+// Build the smile surface from the quote matrix
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", true)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxforward price an fx forward. fxcashpricing7(fxforward) pricing_result returnjson bool">
@@ -226,7 +410,52 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+flatVolSurface = caplib::createFlatFxVolatilitySurface(
+    asOfDate, "EURUSD", 0.0, "EURUSD_FLAT_FX_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, flatVolSurface, "", "EURUSD_MKT", false)
+
+// Analytical pricing settings and FX risk settings
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), "", "", "", "FX_CASH_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+volRisk = caplib::createVolRiskSettings(
+    1, 1, 1.0e-2, 0, 0, 1.0e-2, 0, "FX_VOL_RISK", false)
+priceVolRisk = caplib::createPriceVolRiskSettings(
+    1, 1.0e-2, 1.0e-2, 0, 0, 1.0e-2, 1.0e-2, 0, "FX_PRICE_VOL_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0 / 365.0, "FX_THETA_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, volRisk, priceVolRisk, thetaRisk, "", "FX_RISK", false)
+
+// Forward: buy EUR 1,000,000 against USD at 1.1761
+forwardInst = caplib::createFxForward(
+    "EUR", 1000000.0, "USD", 1176100.0, 2021.07.01, 2021.06.30, "FX_FWD", false)
+result = caplib::priceFxForward(
+    forwardInst, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxswap price an fx swap. fxcashpricing7(fxswap) pricing_result returnjson bool">
@@ -254,7 +483,53 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+flatVolSurface = caplib::createFlatFxVolatilitySurface(
+    asOfDate, "EURUSD", 0.0, "EURUSD_FLAT_FX_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, flatVolSurface, "", "EURUSD_MKT", false)
+
+// Analytical pricing settings and FX risk settings
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), "", "", "", "FX_CASH_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+volRisk = caplib::createVolRiskSettings(
+    1, 1, 1.0e-2, 0, 0, 1.0e-2, 0, "FX_VOL_RISK", false)
+priceVolRisk = caplib::createPriceVolRiskSettings(
+    1, 1.0e-2, 1.0e-2, 0, 0, 1.0e-2, 1.0e-2, 0, "FX_PRICE_VOL_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0 / 365.0, "FX_THETA_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, volRisk, priceVolRisk, thetaRisk, "", "FX_RISK", false)
+
+// Swap: near leg buy EUR / sell USD at spot, far leg reversed in 3 months
+swapInst = caplib::createFxSwap(
+    "EUR", 1000000.0, "USD", 1176100.0, 2021.04.01, 2021.03.31,
+    "USD", 1000000.0, "EUR", 1176100.0, 2021.07.01, 2021.06.30, "FX_SWAP_INST", false)
+result = caplib::priceFxSwap(
+    swapInst, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxnondeliverableforward price an fx non-deliverable forward. fxcashpricing7(fxnondeliverableforward) pricing_result returnjson bool">
@@ -282,7 +557,52 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+usdcnhSpot = 6.7
+
+// CNH (domestic) and USD (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+cnhCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.01, 2021.09.30, 2022.03.31, 2023.03.31, 2026.03.31, 2031.03.31],
+    [0.01825, 0.02770, 0.02958, 0.03150, 0.03497, 0.03814],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "CNH", "CNH_USDCNH_FX", "CNH_USDCNH_FX", false)
+usdcnhSpotRate = caplib::createFxSpotRate(
+    usdcnhSpot, "USD", "CNH", asOfDate, 2021.04.01, "USDCNH_SPOT_RATE", false)
+flatVolSurface = caplib::createFlatFxVolatilitySurface(
+    asOfDate, "USDCNH", 0.0, "USDCNH_FLAT_FX_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, cnhCurve, usdCurve, usdcnhSpotRate, flatVolSurface, "", "USDCNH_MKT", false)
+
+// Analytical pricing settings and FX risk settings
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), "", "", "", "FX_CASH_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+volRisk = caplib::createVolRiskSettings(
+    1, 1, 1.0e-2, 0, 0, 1.0e-2, 0, "FX_VOL_RISK", false)
+priceVolRisk = caplib::createPriceVolRiskSettings(
+    1, 1.0e-2, 1.0e-2, 0, 0, 1.0e-2, 1.0e-2, 0, "FX_PRICE_VOL_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0 / 365.0, "FX_THETA_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, volRisk, priceVolRisk, thetaRisk, "", "FX_RISK", false)
+
+// NDF: buy USD 10,000 against CNH, cash-settled in USD
+ndfInst = caplib::createFxNonDeliverableForward(
+    "USD", 10000.0, "CNH", 66916.0, "USD", 2021.07.01, 2021.06.30, "FX_NDF_INST", false)
+result = caplib::priceFxNonDeliverableForward(
+    ndfInst, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 
@@ -311,7 +631,78 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// European call on EURUSD spot
+europeanOption = caplib::createEuropeanOption("CALL", eurusdSpot, 2021.09.26, 2021.09.27,
+    1000000.0, currency, "SPOT", currency, underlying, "FX_EUROPEAN", false)
+result = caplib::priceFxEuropeanOption(
+    europeanOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxamericanoption price an fx american option. fxoptionpricing7(americanoption) pricing_result returnjson bool">
@@ -339,7 +730,78 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// American call on EURUSD spot
+americanOption = caplib::createAmericanOption("CALL", eurusdSpot, 2021.09.26, 2021.09.27,
+    1, 1000000.0, currency, "SPOT", currency, underlying, "FX_AMERICAN", false)
+result = caplib::priceFxAmericanOption(
+    americanOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxasianoption price an fx asian option. fxoptionpricing7(asianoption) pricing_result returnjson bool">
@@ -367,7 +829,85 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Discrete daily observation schedule
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Arithmetic-average Asian call with fixed strike
+asianOption = caplib::createAsianOption("CALL", eurusdSpot, 2021.09.26, 2021.09.27,
+    "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE",
+    1000000.0, currency, "SPOT", currency, underlying, "FX_ASIAN",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxAsianOption(
+    asianOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxdigitaloption price an fx 数字期权. fxoptionpricing7(digitaloption) pricing_result returnjson bool">
@@ -395,7 +935,78 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Cash-or-nothing digital call
+digitalOption = caplib::createDigitalOption("CALL", eurusdSpot, 2021.09.26, 2021.09.27,
+    0.0, 1.0, 1000000.0, currency, "SPOT", currency, underlying, "FX_DIGITAL", false)
+result = caplib::priceFxDigitalOption(
+    digitalOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxonetouchoption price an fx 单触碰期权. fxoptionpricing7(onetouchoption) pricing_result returnjson bool">
@@ -423,7 +1034,79 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// One-touch knock-in paying at maturity, barrier 5% above spot
+oneTouchOption = caplib::createOneTouchOption(2021.09.26, 2021.09.27, "UP_IN",
+    eurusdSpot*1.05, "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_ONE_TOUCH", false)
+result = caplib::priceFxOneTouchOption(
+    oneTouchOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxdoubletouchoption price an fx 双触碰期权. fxoptionpricing7(doubletouchoption) pricing_result returnjson bool">
@@ -451,7 +1134,80 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Double-touch with barriers 5% below and above spot
+doubleTouchOption = caplib::createDoubleTouchOption(2021.09.26, 2021.09.27,
+    "DOWN_IN", eurusdSpot*0.95, "UP_IN", eurusdSpot*1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    1.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_DOUBLE_TOUCH", false)
+result = caplib::priceFxDoubleTouchOption(
+    doubleTouchOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxsinglebarrieroption price an fx 单障碍期权. fxoptionpricing7(singlebarrieroption) pricing_result returnjson bool">
@@ -479,7 +1235,79 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Up-and-in single-barrier call, barrier 5% above spot
+singleBarrierOption = caplib::createSingleBarrierOption("CALL", eurusdSpot, 2021.09.26,
+    2021.09.27, "UP_IN", eurusdSpot*1.05, "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_BARRIER", false)
+result = caplib::priceFxSingleBarrierOption(
+    singleBarrierOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxdoublebarrieroption price an fx 双障碍期权. fxoptionpricing7(doublebarrieroption) pricing_result returnjson bool">
@@ -507,7 +1335,81 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Double-barrier call with barriers 5% below and above spot
+doubleBarrierOption = caplib::createDoubleBarrierOption("CALL", eurusdSpot, 2021.09.26,
+    2021.09.27, "DOWN_IN", eurusdSpot*0.95, "UP_IN", eurusdSpot*1.05,
+    "CONTINUOUS_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying,
+    "FX_DOUBLE_BARRIER", false)
+result = caplib::priceFxDoubleBarrierOption(
+    doubleBarrierOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxsinglesharkfinoption price an fx single shark-fin option. fxoptionpricing7(singlesharkfinoption) pricing_result returnjson bool">
@@ -535,7 +1437,88 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM PDE pricing settings and FX risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
+    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "FX_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 1, modelParams, "FX_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "FX_BSM_PDE", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Discrete daily observation schedule
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Up-and-out single shark-fin call, barrier 5% above spot
+singleSharkFinOption = caplib::createSingleSharkFinOption("CALL", eurusdSpot,
+    2021.09.26, 2021.09.27, 1.0, "RELATIVE_PERFORM_TYPE", "UP_OUT", eurusdSpot*1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_SHARKFIN",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxSingleSharkFinOption(
+    singleSharkFinOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxdoublesharkfinoption price an fx double shark-fin option. fxoptionpricing7(doublesharkfinoption) pricing_result returnjson bool">
@@ -563,7 +1546,88 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM PDE pricing settings and FX risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
+    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "FX_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 1, modelParams, "FX_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "FX_BSM_PDE", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Discrete daily observation schedule
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Double shark-fin with barriers 5% below and above spot
+doubleSharkFinOption = caplib::createDoubleSharkFinOption(eurusdSpot, eurusdSpot,
+    2021.09.26, 2021.09.27, 1.0, 1.0, "ABSOLUTE_PERFORM_TYPE",
+    eurusdSpot*0.95, eurusdSpot*1.05, "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.0, 0.0, 0.0, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying,
+    "FX_DOUBLE_SHARKFIN", dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxDoubleSharkFinOption(
+    doubleSharkFinOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxpingpongoption price an fx 乒乓期权. fxoptionpricing7(pingpongoption) pricing_result returnjson bool">
@@ -591,7 +1655,87 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM Monte Carlo pricing settings and FX risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 365, "FX_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "FX_BSM_MC", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Discrete daily observation schedule
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Ping-pong with barriers 5% below and above spot
+pingPongOption = caplib::createPingPongOption(2021.09.26, 2021.09.27,
+    "DOWN_IN", eurusdSpot*0.95, "UP_IN", eurusdSpot*1.05,
+    "DISCRETE_OBSERVATION_TYPE", "PAY_AT_MATURITY",
+    0.015, 0.0, 1, 1000000.0, currency, "SPOT", currency, underlying, "FX_PING_PONG",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxPingPongOption(
+    pingPongOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxairbagoption price an fx 安全气囊期权. fxoptionpricing7(airbagoption) pricing_result returnjson bool">
@@ -619,7 +1763,87 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM PDE pricing settings and FX risk settings
+modelParams = [0.0]
+pdeSettings = caplib::createPdeSettings(201, 401, -5.0, 5.0, 0, 0, 0.0, 0.0, 0,
+    0, 0.0, 0.0, 0, 0.001, 0.001, 0.001, 2, 0, 0, 3, 0, 0, "FX_PDE_SETTINGS", false)
+bsmPdeModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 1, modelParams, "FX_BSM_PDE_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "PDE", 0, 0, take(0, 0), bsmPdeModel, pdeSettings, "", "FX_BSM_PDE", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Discrete daily observation schedule
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Airbag call with knock-in barrier 20% below spot
+airbagOption = caplib::createAirbagOption("CALL", 2021.09.26, 2021.09.27,
+    eurusdSpot, eurusdSpot*1.05, 1.0, 1.0, eurusdSpot, "DOWN_IN", eurusdSpot*0.8,
+    "DISCRETE_OBSERVATION_TYPE", 1000000.0, currency, "SPOT", currency, underlying,
+    "FX_AIRBAG", dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxAirbagOption(
+    airbagOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxrangeaccrualoption price an fx 区间累计期权. fxoptionpricing7(rangeaccrualoption) pricing_result returnjson bool">
@@ -647,7 +1871,85 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM analytical pricing settings and FX risk settings
+modelParams = [0.0]
+bsmModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "ANALYTICAL", 0, 0, take(0, 0), bsmModel, "", "", "FX_BSM_ANALYTICAL", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Discrete daily observation schedule
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Range accrual paying 1% per day inside the range
+rangeAccrualOption = caplib::createRangeAccrualOption(2021.09.26, 2021.09.27,
+    0.0, 0.01, eurusdSpot*0.95, eurusdSpot*1.05, 1000000.0, currency, "SPOT",
+    currency, underlying, "FX_RANGE_ACCRUAL",
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxRangeAccrualOption(
+    rangeAccrualOption, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxphoenixautocallablenote price an fx phoenix autocallable note. fxoptionpricing7(phoenixautocallablenote) pricing_result returnjson bool">
@@ -675,7 +1977,91 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM Monte Carlo pricing settings and FX risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 365, "FX_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "FX_BSM_MC", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Semi-annual coupon observation and daily monitoring schedules
+couponObsDates = [2021.06.30, 2021.09.26]
+couponObsValues = take(0.0, size(couponObsDates))
+couponObsWeights = take(1.0, size(couponObsDates))
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Phoenix auto-callable note, 12% coupon, ±10% barriers, 0.85-strike short put
+phoenixNote = caplib::createPhoenixAutoCallableNote("CALL", eurusdSpot, 0.12,
+    "ACT_365_FIXED", 2021.04.01, couponObsDates, "UP_OUT", eurusdSpot*1.1,
+    "DOWN_IN", eurusdSpot*0.9, "SELL", "PUT", eurusdSpot*0.85, 2021.09.26, 2021.09.27,
+    1, 1000000.0, currency, "SPOT", currency, underlying, "FX_PHOENIX",
+    couponObsDates, couponObsValues, couponObsWeights,
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxPhoenixAutoCallableNote(
+    phoenixNote, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="pricefxsnowballautocallablenote price an fx snowball autocallable note. fxoptionpricing7(snowballautocallablenote) pricing_result returnjson bool">
@@ -703,7 +2089,91 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 可为空以使用默认模式；非空值会原样传给下游服务，插件未定义本地枚举或字符范围。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date, currency pair and spot rate
+asOfDate = 2021.03.30
+currency = "USD"
+underlying = "EURUSD"
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// BSM Monte Carlo pricing settings and FX risk settings
+modelParams = [0.0]
+mcSettings = caplib::createMonteCarloSettings(8096, 1, 1023, 1, 1, 0, 365, "FX_MC_SETTINGS", false)
+bsmMcModel = caplib::createPricingModelSettings(
+    "BLACK_SCHOLES_MERTON", underlying, 0, modelParams, "FX_BSM_MC_MODEL", false)
+pricingSettings = caplib::createPricingSettings(
+    currency, "MONTE_CARLO", 0, 0, take(0, 0), bsmMcModel, "", mcSettings, "FX_BSM_MC", false)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, "", "", "", "", "FX_OPTION_RISK", false)
+
+// Build the smile surface from a six-tenor option quote matrix
+fxMktConventions = caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", false)
+volDef = caplib::createVolatilitySurfaceDefinition(
+    "STRIKE_VOL_SMILE", "SVI_SMILE_METHOD",
+    "FLAT_EXTRAP", "LINEAR_IN_VARIANCE", "FLAT_IN_VOLATILITY",
+    "ACT_365_FIXED", "LOG_NORMAL_VOL_TYPE", "DELTA",
+    -1.0e-4, 1.0e-4, "FX_VOL_SURF_DEF", false)
+quoteTerms = ["ON", "1W", "1M", "3M", "6M", "1Y"]
+quoteNames = ["ATM", "D25_RR", "D25_BF", "D10_RR", "D10_BF"]
+quoteValues = matrix(
+    [0.06035, 0.05515, 0.06115, 0.06135, 0.06250, 0.06330],
+    [-0.00310, -0.00290, -0.00248, -0.00180, -0.00135, -0.00100],
+    [0.00115, 0.00135, 0.00147, 0.00205, 0.00250, 0.00325],
+    [-0.00565, -0.00520, -0.00450, -0.00330, -0.00240, -0.00185],
+    [0.00310, 0.00385, 0.00450, 0.00625, 0.00815, 0.01120])
+caplib::createCalendar("CAL_CFETS")
+caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_CFETS"], "2d", false)
+optionQuotes = caplib::createFxOptionQuoteMatrix(
+    "EUR", "USD", asOfDate, quoteTerms, quoteNames, quoteValues,
+    "EURUSD_OPTION_QUOTES", false)
+volBuildSettings = caplib::createVolSurfBuildSettings(1, 0.5, "FX_VOL_BUILD_SETTINGS", false)
+fxVolSurface = caplib::buildFxVolatilitySurface(
+    asOfDate, "EUR", "USD", fxMktConventions, optionQuotes,
+    eurusdSpot, asOfDate, 2021.04.01, usdCurve, eurCurve,
+    volDef, volBuildSettings, "EURUSD_BUILT_VOL_SURF", false)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, fxVolSurface, "", "EURUSD_MKT", false)
+
+// Semi-annual coupon observation and daily monitoring schedules
+couponObsDates = [2021.06.30, 2021.09.26]
+couponObsValues = take(0.0, size(couponObsDates))
+couponObsWeights = take(1.0, size(couponObsDates))
+dailyObsDates = 2021.03.31..2021.09.26
+dailyObsValues = take(0.0, size(dailyObsDates))
+dailyObsWeights = take(1.0, size(dailyObsDates))
+
+// Snowball auto-callable note, 12% coupon, +5%/-20% barriers, short ATM put
+snowballNote = caplib::createSnowballAutoCallableNote(0.12, 2021.03.31, couponObsDates,
+    "ACT_365_FIXED", "UP_OUT", eurusdSpot*1.05, "DOWN_IN", eurusdSpot*0.8,
+    "SELL", "PUT", eurusdSpot, 1.0, eurusdSpot, 2021.09.26, 2021.09.27,
+    1, 1000000.0, currency, "SPOT", currency, underlying, "FX_SNOWBALL",
+    couponObsDates, couponObsValues, couponObsWeights,
+    dailyObsDates, dailyObsValues, dailyObsWeights, false)
+result = caplib::priceFxSnowballAutoCallableNote(
+    snowballNote, asOfDate, mktData, pricingSettings, riskSettings, "", "", true)
+print(result)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>外汇市场对象工厂</h2>
@@ -725,17 +2195,25 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。</span></p>
+<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种。</span></p>
 <p class="param-item"><code>spotDayConvention</code> STRING 类型。即期日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>calendars</code> STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>spotDelay</code> STRING 或 INT 类型。即期结算延迟。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the business calendars used for spot date adjustment
+caplib::createCalendar("CAL_EUTA")
+caplib::createCalendar("CAL_GBLO")
+
+// EURUSD spot template with a 2-business-day spot delay
+spotTemplate = caplib::createFxSpotTemplate(
+    "EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", ["CAL_EUTA", "CAL_GBLO"], "2d", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfxspotrate create and cache an fx spot-rate object. value double, basecurrency string, targetcurrency string, refdate date, spotdate date, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxspotrate create and cache an fx spot-rate object. value double, basecurrency string, targetcurrency string, refdate date, spotdate date, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxspotrate"></a>
@@ -743,7 +2221,7 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
       <h4 class="api-subheading">语法</h4>
       <p class="full-signature"><code>caplib::createFxSpotRate(value, baseCurrency, targetCurrency, refDate, spotDate, handle[, returnJson])</code></p>
       <h4 class="api-subheading">详情</h4>
-      <p class="api-description">创建并缓存外汇即期汇率，构造 <code>FxSpotRate</code> 对象并写入 ObjectCache，供后续定价与风险分析使用。对象的静态数据键为 <code>FX_SPOT/&lt;targetCurrency&gt;&lt;baseCurrency&gt;</code>；buildIrCrossCurrencyCurve 等接口按该键解析静态数据，跨币种曲线构建前需用 createFxSpotTemplate 注册对应货币对的模板。注意 protobuf 的 base/target 字段序与 python 包装器相反：create_foreign_exchange_rate(value, left, right) 生成 base=right、target=left。创建并缓存外汇即期汇率，构造 <code>FxSpotRate</code> 对象并写入 ObjectCache，供后续定价与风险分析使用。</p>
+      <p class="api-description">创建并缓存外汇即期汇率，构造 FxSpotRate 对象并写入 ObjectCache，供后续定价与风险分析使用。</p>
     </div>
 
   </div>
@@ -752,14 +2230,20 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>value</code> DOUBLE 类型。报价、利率或即期汇率数值。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
-<p class="param-item"><code>baseCurrency</code> STRING 类型。外汇货币对中的基准币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
-<p class="param-item"><code>targetCurrency</code> STRING 类型。外汇货币对中的目标币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>baseCurrency</code> STRING 类型。外汇货币对中的基准币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
+<p class="param-item"><code>targetCurrency</code> STRING 类型。外汇货币对中的目标币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>refDate</code> DATE 类型。参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>spotDate</code> DATE 类型。即期结算日。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// EURUSD spot quote as of 2021.03.30, spot settlement on 2021.04.01
+asOfDate = 2021.03.30
+eurusdSpot = 1.1761
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createfxforwardtemplate create and cache an fx forward template and register it as sdt_fx_forward static data. instname string, fixingoffset string or int, currencypair string, deliverydayconvention string, fixingdayconvention string, calendars string or string[] handle_or_json returnjson bool">
@@ -780,13 +2264,22 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>fixingOffset</code> STRING 或 INT 类型。定盘偏移期限。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
-<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。</span></p>
+<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种。</span></p>
 <p class="param-item"><code>deliveryDayConvention</code> STRING 类型。交割日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>calendars</code> STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the business calendars used for date adjustment
+caplib::createCalendar("CAL_EUTA")
+caplib::createCalendar("CAL_GBLO")
+
+// EURUSD forward template: fixing 2 business days before delivery
+forwardTemplate = caplib::createFxForwardTemplate(
+    "EURUSD_FWD_TPL", "-2d", "EURUSD", "FOLLOWING", "PRECEDING",
+    ["CAL_EUTA", "CAL_GBLO"], false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createfxswaptemplate create and cache an fx swap template and register it as sdt_fx_swap static data. instname string, startconvention string, currencypair string, calendars string or string[], startdayconvention string, enddayconvention string, fixingoffset string or int, fixingdayconvention string handle_or_json returnjson bool">
@@ -797,7 +2290,7 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
       <h4 class="api-subheading">语法</h4>
       <p class="full-signature"><code>caplib::createFxSwapTemplate(instName, startConvention, currencyPair, calendars, startDayConvention, endDayConvention, fixingOffset, fixingDayConvention[, returnJson])</code></p>
       <h4 class="api-subheading">详情</h4>
-      <p class="api-description">创建并缓存外汇掉期模板。函数验证并转换字段，构造 <code>FxSwapTemplate</code> protobuf 并存入 ObjectCache，供后续分析使用。，按第二个参数的类型区分：传入 STRING <code>startConvention</code> 时为文档签名的前 6 参（<code>instName, startConvention, currencyPair, calendars, startDayConvention, endDayConvention</code>），此时 <code>fixingOffset</code> 取 <code>0d</code>、<code>fixingDayConvention</code> 由 <code>startDayConvention</code> 派生；传入 INT <code>startDelay</code> 时为旧式 <code>currencyPair, startDelay, deliveryDayConvention, calendar, instName, tag</code> 形式。</p>
+      <p class="api-description">创建并缓存外汇掉期模板，构造 FxSwapTemplate 对象并写入 ObjectCache，供后续构建外汇掉期使用。</p>
     </div>
 
   </div>
@@ -807,7 +2300,7 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>startConvention</code> STRING 类型。工具起息约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
-<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。</span></p>
+<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种。</span></p>
 <p class="param-item"><code>calendars</code> STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>startDayConvention</code> STRING 类型。起始日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>endDayConvention</code> STRING 类型。结束日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
@@ -815,7 +2308,16 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the business calendars used for date adjustment
+caplib::createCalendar("CAL_EUTA")
+caplib::createCalendar("CAL_GBLO")
+
+// EURUSD swap template: spot-starting legs, fixing 2 business days before settlement
+swapTemplate = caplib::createFxSwapTemplate(
+    "EURUSD_SWP_TPL", "SPOTSTART", "EURUSD", ["CAL_EUTA", "CAL_GBLO"],
+    "FOLLOWING", "FOLLOWING", "-2d", "PRECEDING", false)</code></pre></div>
 </article>
 
 <article class="api-card" data-search="createfxndftemplate create and cache an fx ndf template and register it as sdt_fx_ndf static data. instname string, fixingoffset string or int, currencypair string, deliverydayconvention string, fixingdayconvention string, calendars string or string[], settlementcurrency string handle_or_json returnjson bool">
@@ -836,17 +2338,26 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>fixingOffset</code> STRING 或 INT 类型。定盘偏移期限。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
-<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。</span></p>
+<p class="param-item"><code>currencyPair</code> STRING 类型。货币对标识，通常为基准币种/目标币种格式。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种。</span></p>
 <p class="param-item"><code>deliveryDayConvention</code> STRING 类型。交割日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>calendars</code> STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>settlementCurrency</code> STRING 类型。结算币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>settlementCurrency</code> STRING 类型。结算币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Register the business calendars used for date adjustment
+caplib::createCalendar("CAL_HKHK")
+caplib::createCalendar("CAL_GBLO")
+
+// USDCNH NDF template: fixing 2 business days before delivery, settled in USD
+ndfTemplate = caplib::createFxNdfTemplate(
+    "USDCNH_NDF_TPL", "-2d", "USDCNH", "FOLLOWING", "PRECEDING",
+    ["CAL_HKHK", "CAL_GBLO"], "USD", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfxforward create and cache an fx forward instrument. buycurrency string, buyamount double, sellcurrency string, sellamount double, deliverydate date, expirydate date, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxforward create and cache an fx forward instrument. buycurrency string, buyamount double, sellcurrency string, sellamount double, deliverydate date, expirydate date, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxforward"></a>
@@ -862,19 +2373,23 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <p class="return-description">创建的 FxForward 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>buyCurrency</code> STRING 类型。买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>buyCurrency</code> STRING 类型。买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>buyAmount</code> DOUBLE 类型。买入金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>sellCurrency</code> STRING 类型。卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>sellCurrency</code> STRING 类型。卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>sellAmount</code> DOUBLE 类型。卖出金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>deliveryDate</code> DATE 类型。交割或结算日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>expiryDate</code> DATE 类型。到期日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createFxForward(
+    "EUR", 1000000.0, "USD", 1176100.0,
+    2021.07.01, 2021.06.30, "FX_FWD", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfxswap create and cache an fx swap instrument. nearbuycurrency string, nearbuyamount double, nearsellcurrency string, nearsellamount double, neardeliverydate date, nearexpirydate date, farbuycurrency string, farbuyamount double, farsellcurrency string, farsellamount double, fardeliverydate date, farexpirydate date, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxswap create and cache an fx swap instrument. nearbuycurrency string, nearbuyamount double, nearsellcurrency string, nearsellamount double, neardeliverydate date, nearexpirydate date, farbuycurrency string, farbuyamount double, farsellcurrency string, farsellamount double, fardeliverydate date, farexpirydate date, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxswap"></a>
@@ -890,25 +2405,30 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <p class="return-description">创建的 FxSwap 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>nearBuyCurrency</code> STRING 类型。近端买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>nearBuyCurrency</code> STRING 类型。近端买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>nearBuyAmount</code> DOUBLE 类型。近端买入金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>nearSellCurrency</code> STRING 类型。近端卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>nearSellCurrency</code> STRING 类型。近端卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>nearSellAmount</code> DOUBLE 类型。近端卖出金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>nearDeliveryDate</code> DATE 类型。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。</span></p>
 <p class="param-item"><code>nearExpiryDate</code> DATE 类型。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。</span></p>
-<p class="param-item"><code>farBuyCurrency</code> STRING 类型。远端买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>farBuyCurrency</code> STRING 类型。远端买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>farBuyAmount</code> DOUBLE 类型。远端买入金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>farSellCurrency</code> STRING 类型。远端卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>farSellCurrency</code> STRING 类型。远端卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>farSellAmount</code> DOUBLE 类型。远端卖出金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
 <p class="param-item"><code>farDeliveryDate</code> DATE 类型。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。</span></p>
 <p class="param-item"><code>farExpiryDate</code> DATE 类型。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createFxSwap(
+    "EUR", 1000000.0, "USD", 1176100.0, 2021.04.01, 2021.03.31,
+    "USD", 1000000.0, "EUR", 1176100.0, 2021.07.01, 2021.06.30,
+    "FX_SWAP_INST", false)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfxnondeliverableforward create and cache an fx non-deliverable forward instrument. buycurrency string, buyamount double, sellcurrency string, sellamount double, settlementcurrency string, deliverydate date, expirydate date, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxnondeliverableforward create and cache an fx non-deliverable forward instrument. buycurrency string, buyamount double, sellcurrency string, sellamount double, settlementcurrency string, deliverydate date, expirydate date, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxnondeliverableforward"></a>
@@ -924,22 +2444,26 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <p class="return-description">创建的 FxNonDeliverableForward 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>buyCurrency</code> STRING 类型。买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>buyCurrency</code> STRING 类型。买入币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>buyAmount</code> DOUBLE 类型。买入金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>sellCurrency</code> STRING 类型。卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>sellCurrency</code> STRING 类型。卖出币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>sellAmount</code> DOUBLE 类型。卖出金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>settlementCurrency</code> STRING 类型。结算币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母；包装器不校验币种代码是否为有效 ISO 代码。</span></p>
+<p class="param-item"><code>settlementCurrency</code> STRING 类型。结算币种。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>deliveryDate</code> DATE 类型。交割或结算日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。</span></p>
 <p class="param-item"><code>expiryDate</code> DATE 类型。到期日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+caplib::createFxNonDeliverableForward(
+    "USD", 10000.0, "CNH", 66916.0, "USD",
+    2021.07.01, 2021.06.30, "FX_NDF_INST", false)</code></pre></div>
 </article>
 </section>
 <section class="api-group"><h2>资产域市场数据与设置</h2>
 
-<article class="api-card" data-search="createfxmktconventions create and cache fx market conventions. ccypair string, atmtype string, shortdeltatype string, longdeltatype string, deltacutoff string, riskreversal string, smilequotetype string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxmktconventions create and cache fx market conventions. ccypair string, atmtype string, shortdeltatype string, longdeltatype string, deltacutoff string, riskreversal string, smilequotetype string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxmktconventions"></a>
@@ -955,20 +2479,26 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
   <p class="return-description">创建的 FxMarketConventions 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>ccyPair</code> STRING 类型。货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种；包装器不验证 ISO 代码。</span></p>
+    <div class="param-list"><p class="param-item"><code>ccyPair</code> STRING 类型。货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须标识两个非空且不同的币种。</span></p>
 <p class="param-item"><code>atmType</code> STRING 类型。ATM 报价类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ATM_FORWARD</code>, <code>ATM_DNS_PIPS</code>, <code>ATM_DNS_PERCENTAGE</code>, <code>ATM_SPOT</code>。</span></p>
 <p class="param-item"><code>shortDeltaType</code> STRING 类型。短期限 Delta 报价类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>。</span></p>
 <p class="param-item"><code>longDeltaType</code> STRING 类型。长期限 Delta 报价类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>。</span></p>
 <p class="param-item"><code>deltaCutoff</code> STRING 类型。Delta 报价切换阈值。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>。</span></p>
 <p class="param-item"><code>riskReversal</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>RR_CALL_PUT</code>, <code>RR_PUT_CALL</code>。</span></p>
 <p class="param-item"><code>smileQuoteType</code> STRING 类型。波动率微笑报价类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>BUTTERFLY_QUOTE</code>, <code>MARKET_STRANGLE_QUOTE</code>, <code>WINGS_RATIO_BF_QUOTE</code>。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+
+underlying = "EURUSD"
+caplib::createFxMktConventions(
+    underlying, "ATM_DNS_PIPS", "PIPS_SPOT_DELTA", "PIPS_FORWARD_DELTA",
+    "1Y", "RR_CALL_PUT", "BUTTERFLY_QUOTE", "EURUSD_MKT_CONV", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfxmktdataset create and cache an fx market-data set. asofdate date, domdiscountcurve string, fordiscountcurve string, spot string, volsurface string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxmktdataset create and cache an fx market-data set. asofdate date, domdiscountcurve string, fordiscountcurve string, spot string, volsurface string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxmktdataset"></a>
@@ -990,13 +2520,39 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>spot</code> STRING 类型。当前现货价格。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>volSurface</code> STRING 类型。波动率曲面 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Valuation date and spot rate
+asOfDate = 2021.03.30
+eurusdSpot = 1.1761
+
+// USD (domestic) and EUR (foreign) discount curves
+usdCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [0.00016, 0.00028, 0.00042, 0.00108, 0.00798, 0.01624],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "USD", "USD_DEPO", "USD_DEPO", false)
+eurCurve = caplib::createIrYieldCurve(asOfDate,
+    [2021.04.06, 2021.09.30, 2022.03.30, 2023.03.30, 2026.03.30, 2031.03.31],
+    [-0.00814, -0.00759, -0.00814, -0.00801, -0.0068, -0.00355],
+    "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP",
+    "CONTINUOUS_COMPOUNDING", "EUR", "EUR_EURUSD_FX", "EUR_EURUSD_FX", false)
+eurusdSpotRate = caplib::createFxSpotRate(
+    eurusdSpot, "EUR", "USD", asOfDate, 2021.04.01, "EURUSD_SPOT_RATE", false)
+
+// Flat volatility surface as a minimal vol source
+flatVolSurface = caplib::createFlatFxVolatilitySurface(
+    asOfDate, "USDCNH", 0.0, "USDCNH_FLAT_FX_VOL_SURF", false)
+
+// EURUSD market data set (domestic USD, foreign EUR)
+mktData = caplib::createFxMktDataSet(
+    asOfDate, usdCurve, eurCurve, eurusdSpotRate, flatVolSurface, "", "EURUSD_MKT", true)</code></pre></div>
 </article>
 
-<article class="api-card" data-search="createfxrisksettings create and cache fx 风险设置。ircurvesettings string, pricesettings string, volsettings string, pricevolsettings string, thetasettings string, name string, tag string handle_or_json returnjson bool">
+<article class="api-card" data-search="createfxrisksettings create and cache fx 风险设置。ircurvesettings string, pricesettings string, volsettings string, pricevolsettings string, thetasettings string, name string, string handle_or_json returnjson bool">
   <div class="api-card-head">
     <div>
       <a id="createfxrisksettings"></a>
@@ -1018,10 +2574,25 @@ print(fxMkt)</code></pre></section><div id="api-reference" class="filter-box"><i
 <p class="param-item"><code>priceVolSettings</code> STRING 类型。价格-波动率联合风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>thetaSettings</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
 <p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键或标签。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
+<p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
-<div class="api-example"><h4>示例</h4><p>完整可执行示例见<a href="index.html#example">文档首页“使用示例”</a>。</p></div>
+<div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
+
+// Component risk settings (curve, price, vol, price-vol, theta)
+irCurveRisk = caplib::createIrCurveRiskSettings(
+    1, 1, 0, 1.0e-4, 5.0e-1, 0, 0, 1.0e-4, 0, "FX_IR_CURVE_RISK", false)
+priceRisk = caplib::createPriceRiskSettings(
+    1, 1, 0, 1.0e-2, 5.0e-1, 0, 1.0e-2, 0, "FX_PRICE_RISK", false)
+volRisk = caplib::createVolRiskSettings(
+    1, 1, 1.0e-2, 0, 0, 1.0e-2, 0, "FX_VOL_RISK", false)
+priceVolRisk = caplib::createPriceVolRiskSettings(
+    1, 1.0e-2, 1.0e-2, 0, 0, 1.0e-2, 1.0e-2, 0, "FX_PRICE_VOL_RISK", false)
+thetaRisk = caplib::createThetaRiskSettings(1, 1, 1.0 / 365.0, "FX_THETA_RISK", false)
+
+// FX risk settings bundle
+riskSettings = caplib::createFxRiskSettings(
+    irCurveRisk, priceRisk, volRisk, priceVolRisk, thetaRisk, "", "FX_RISK", false)</code></pre></div>
 </article>
 </section>
 <script>
