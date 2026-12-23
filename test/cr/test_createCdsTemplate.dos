@@ -138,12 +138,12 @@ assert 1, typestr(rCdsTBdc) != "VOID"
 // Review round-3 gap-fill: leverage/recoveryRate/rebateAccrual 校验 / 枚举逐值
 // ----------------------------------------------------------------------------
 
-// 用例目的：参数 leverage 传入 0 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 leverage 传入 0 —— 实测函数宽松接受，记录实际行为
 @testing:case="createCdsTemplate accepts zero leverage (no validation)"
 rCdsTR3Lev0 = caplib::createCdsTemplate("TF_CDS_TPL_R3_LEV0", "1d", "CASH_SETTLEMENT", 0.0, 0.0, "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD", "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
 assert 1, typestr(rCdsTR3Lev0) != "VOID"
 
-// 用例目的：参数 leverage 传入负值 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 leverage 传入负值 —— 实测函数宽松接受，记录实际行为
 @testing:case="createCdsTemplate accepts negative leverage (no validation)"
 rCdsTR3LevN = caplib::createCdsTemplate("TF_CDS_TPL_R3_LEVN", "1d", "CASH_SETTLEMENT", 0.0, -1.0, "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD", "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
 assert 1, typestr(rCdsTR3LevN) != "VOID"
@@ -156,12 +156,12 @@ caplib::createCdsTemplate("TF_CDS_TPL", "1d", "CASH_SETTLEMENT", 0.0, "bad", "PA
 @testing:case="createCdsTemplate rejects null leverage", exception=1
 caplib::createCdsTemplate("TF_CDS_TPL", "1d", "CASH_SETTLEMENT", 0.0, double(), "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD", "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
 
-// 用例目的：参数 recoveryRate 传入低于业务下界 0 的 -0.1 —— 文档业务范围为 [0,1] 但包装器仅检查类型，实测宽松接受，记录实际行为
+// 用例目的：参数 recoveryRate 传入低于业务下界 0 的 -0.1 —— 文档业务范围为 [0,1] 但函数仅检查类型，实测宽松接受，记录实际行为
 @testing:case="createCdsTemplate accepts recoveryRate below 0 (no business range validation)"
 rCdsTR3RecLo = caplib::createCdsTemplate("TF_CDS_TPL_R3_RECLO", "1d", "CASH_SETTLEMENT", 0.0, 1.0, "PAY_PROTECTION_AT_MATURITY", -0.1, "PAY_PREMIUM_UPTO_CURRENT_PERIOD", "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
 assert 1, typestr(rCdsTR3RecLo) != "VOID"
 
-// 用例目的：参数 recoveryRate 传入高于业务上界 1 的 1.5 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 recoveryRate 传入高于业务上界 1 的 1.5 —— 实测函数宽松接受，记录实际行为
 @testing:case="createCdsTemplate accepts recoveryRate above 1 (no business range validation)"
 rCdsTR3RecHi = caplib::createCdsTemplate("TF_CDS_TPL_R3_RECHI", "1d", "CASH_SETTLEMENT", 0.0, 1.0, "PAY_PROTECTION_AT_MATURITY", 1.5, "PAY_PREMIUM_UPTO_CURRENT_PERIOD", "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], false, true)
 assert 1, typestr(rCdsTR3RecHi) != "VOID"
@@ -189,7 +189,7 @@ caplib::createCdsTemplate("TF_CDS_TPL", "1d", "CASH_SETTLEMENT", 0.0, 1.0, "PAY_
 rCdsTR3RebI = caplib::createCdsTemplate("TF_CDS_TPL_R3_REBI", "1d", "CASH_SETTLEMENT", 0.0, 1.0, "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD", "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], 1, true)
 assert 1, typestr(rCdsTR3RebI) != "VOID"
 
-// 用例目的：参数 rebateAccrual 传入空值 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 rebateAccrual 传入空值 —— 实测函数宽松接受，记录实际行为
 @testing:case="createCdsTemplate accepts null rebateAccrual (no validation)"
 rCdsTR3RebN = caplib::createCdsTemplate("TF_CDS_TPL_R3_REBN", "1d", "CASH_SETTLEMENT", 0.0, 1.0, "PAY_PROTECTION_AT_MATURITY", 0.4, "PAY_PREMIUM_UPTO_CURRENT_PERIOD", "ACTUAL_360", "QUARTERLY", "MODIFIED_FOLLOWING", ["CAL_CFETS"], bool(), true)
 assert 1, typestr(rCdsTR3RebN) != "VOID"

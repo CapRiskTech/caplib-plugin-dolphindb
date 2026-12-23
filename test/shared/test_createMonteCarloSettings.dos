@@ -61,7 +61,7 @@ assert 1, typestr(result) != "VOID"
 // 用例目的：可选参数 returnJson 传入非 BOOL 标量，验证类型校验（预期：抛异常）
 @testing:case="createMonteCarloSettings rejects non-BOOL returnJson", exception=1
 caplib::createMonteCarloSettings(1, 1, 1, 1, 1, false, 1, "TF_createMonteCarloSettings_H", 1)
-// 用例目的：seed 传入负 INT，实测包装器不校验非负范围，记录接受行为
+// 用例目的：seed 传入负 INT，实测函数不校验非负范围，记录接受行为
 @testing:case="createMonteCarloSettings accepts negative seed (no range validation)"
 negativeSeedResult = caplib::createMonteCarloSettings(1, 1, -1, 1, 1, false, 1, "TF_MC_NEG_SEED", false)
 assert 1, negativeSeedResult == "TF_MC_NEG_SEED"
@@ -119,12 +119,12 @@ caplib::createMonteCarloSettings(0, 1, 1, 1, 1, false, 1, "TF_createMonteCarloSe
 @testing:case="createMonteCarloSettings rejects negative numSimulations", exception=1
 caplib::createMonteCarloSettings(-1, 1, 1, 1, 1, false, 1, "TF_createMonteCarloSettings_H", false)
 
-// 用例目的：numSteps 传 0 —— 文档要求严格为正但包装器通常仅检查类型，实测宽松接受，记录实际行为
+// 用例目的：numSteps 传 0 —— 文档要求严格为正但函数通常仅检查类型，实测宽松接受，记录实际行为
 @testing:case="createMonteCarloSettings accepts zero numSteps (no range validation)"
 rMCS_zs = caplib::createMonteCarloSettings(1, 1, 1, 1, 1, false, 0, "TF_createMonteCarloSettings_H", false)
 assert 1, typestr(rMCS_zs) != "VOID"
 
-// 用例目的：numSteps 传负值 -1 —— 文档要求严格为正但包装器通常仅检查类型，实测宽松接受，记录实际行为
+// 用例目的：numSteps 传负值 -1 —— 文档要求严格为正但函数通常仅检查类型，实测宽松接受，记录实际行为
 @testing:case="createMonteCarloSettings accepts negative numSteps (no range validation)"
 rMCS_ns = caplib::createMonteCarloSettings(1, 1, 1, 1, 1, false, -1, "TF_createMonteCarloSettings_H", false)
 assert 1, typestr(rMCS_ns) != "VOID"

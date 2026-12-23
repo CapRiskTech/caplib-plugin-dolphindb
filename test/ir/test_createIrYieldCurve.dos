@@ -199,12 +199,12 @@ caplib::createIrYieldCurve(asOfDate, curveDates, curveValues, "ZERO_RATE", "ACT_
 resNullH = caplib::createIrYieldCurve(asOfDate, curveDates, curveValues, "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", string(), false)
 assert 1, typestr(resNullH) != "VOID"
 
-// 用例目的：pillarValues 含 0 与负值（均为有限数值），包装器不拒绝，固定断言返回句柄
+// 用例目的：pillarValues 含 0 与负值（均为有限数值），函数不拒绝，固定断言返回句柄
 @testing:case="createIrYieldCurve accepts zero/negative pillarValues"
 resNegV = caplib::createIrYieldCurve(asOfDate, curveDates, [0.0, -0.01], "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "TF_IR_CURVE_NEGV", false)
 assert 1, typestr(resNegV) != "VOID" && resNegV == "TF_IR_CURVE_NEGV"
 
-// 用例目的：asOfDate 晚于最后一个 pillar date，文档注明包装器不检查此关系，固定断言返回句柄
+// 用例目的：asOfDate 晚于最后一个 pillar date，文档注明函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常，固定断言返回句柄
 @testing:case="createIrYieldCurve accepts asOfDate after pillarDates (wrapper does not check)"
 resLateYC = caplib::createIrYieldCurve(2030.01.01, curveDates, curveValues, "ZERO_RATE", "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "CONTINUOUS_COMPOUNDING", "CNY", "CNY_SHIBOR_3M", "TF_IR_CURVE_LATE", false)
 assert 1, typestr(resLateYC) != "VOID" && resLateYC == "TF_IR_CURVE_LATE"

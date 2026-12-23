@@ -101,12 +101,12 @@ for (utVal in ["SPOT", "FUTURE", "FORWARD"]) {
     assert 1, tmpH == "f_CL_" + utVal
 }
 
-// 用例目的：参数 lowerStrike 传入负值，记录实际行为（文档注包装器仅检查类型，故用普通用例）
+// 用例目的：参数 lowerStrike 传入负值，记录实际行为（文档注函数仅检查类型，故用普通用例）
 @testing:case="createCollarOption negative lowerStrike"
 observeResult = caplib::createCollarOption("CALL", 0.9, 1.1, -0.1, underlyingPrice*1.1, 2020.08.19, 2020.08.20, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_CL_nls", false)
 assert 1, observeResult == "f_CL_nls"
 
-// 用例目的：参数 upperStrike 传入负值，记录实际行为（文档注包装器仅检查类型，故用普通用例）
+// 用例目的：参数 upperStrike 传入负值，记录实际行为（文档注函数仅检查类型，故用普通用例）
 @testing:case="createCollarOption negative upperStrike"
 observeResult = caplib::createCollarOption("CALL", 0.9, 1.1, underlyingPrice*0.9, -0.1, 2020.08.19, 2020.08.20, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_CL_nus", false)
 assert 1, observeResult == "f_CL_nus"
@@ -119,7 +119,7 @@ caplib::createCollarOption("CALL", 0.9, 1.1, underlyingPrice*0.9, underlyingPric
 // 第三轮 review gap-fill：日期先后关系 / 行权价关联
 // ----------------------------------------------------------------------------
 
-// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createCollarOption delivery before expiry (no validation)"
 result = caplib::createCollarOption("CALL", 0.9, 1.1, underlyingPrice*0.9, underlyingPrice*1.1, 2020.08.19, 2020.08.18, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_CL_dbe", false)
 assert 1, typestr(result) != "VOID"

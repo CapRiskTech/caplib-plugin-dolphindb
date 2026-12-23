@@ -146,18 +146,18 @@ caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates, "ACT_365_F
 // 第三轮 review gap-fill：日期先后关系 / knockOut 与 knockIn 向量长度 / 枚举逐值
 // ----------------------------------------------------------------------------
 
-// 用例目的：startDate（2020.09.01）晚于 expiry（2020.08.19），验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：startDate（2020.09.01）晚于 expiry（2020.08.19），验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createSnowballAutoCallableNote startDate after expiry (no validation)"
 r = caplib::createSnowballAutoCallableNote(0.12, 2020.09.01, couponDates, "ACT_365_FIXED", "UP_OUT", underlyingPrice*1.05, "DOWN_IN", underlyingPrice*0.8, "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice, 2020.08.19, 2020.08.20, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_SN_sdae", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false)
 assert 1, typestr(r) != "VOID"
 
-// 用例目的：couponDates 晚于 expiry（2020.09.22 起的派息日），验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：couponDates 晚于 expiry（2020.09.22 起的派息日），验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createSnowballAutoCallableNote couponDates after expiry (no validation)"
 lateCouponDatesSN = [2020.09.23, 2020.10.23, 2020.11.23, 2020.12.23, 2021.01.22, 2021.02.22]
 r = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, lateCouponDatesSN, "ACT_365_FIXED", "UP_OUT", underlyingPrice*1.05, "DOWN_IN", underlyingPrice*0.8, "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice, 2020.08.19, 2020.08.20, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_SN_cdae", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false)
 assert 1, typestr(r) != "VOID"
 
-// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createSnowballAutoCallableNote delivery before expiry (no validation)"
 r = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates, "ACT_365_FIXED", "UP_OUT", underlyingPrice*1.05, "DOWN_IN", underlyingPrice*0.8, "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice, 2020.08.19, 2020.08.18, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_SN_dbe", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false)
 assert 1, typestr(r) != "VOID"
@@ -196,7 +196,7 @@ caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates, "ACT_365_F
 @testing:case="createSnowballAutoCallableNote rejects knockInWeights length mismatch", exception=1
 caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates, "ACT_365_FIXED", "UP_OUT", underlyingPrice*1.05, "DOWN_IN", underlyingPrice*0.8, "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice, 2020.08.19, 2020.08.20, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_SN", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, join(dailyObsWeights, 1.0), false)
 
-// 用例目的：dayCountConvention 逐值覆盖（实测：包装器接受全部 21 个文档标签，回退映射由底层解析器处理）
+// 用例目的：dayCountConvention 逐值覆盖（实测：函数接受全部 21 个文档标签，回退映射由底层解析器处理）
 @testing:case="createSnowballAutoCallableNote accepts dayCountConvention value ACT_ACT_ISMA (wrapper accepts all documented labels)"
 r = caplib::createSnowballAutoCallableNote(0.12, 2020.02.21, couponDates, "ACT_ACT_ISMA", "UP_OUT", underlyingPrice*1.05, "DOWN_IN", underlyingPrice*0.8, "SELL", "PUT", underlyingPrice, 1.0, underlyingPrice, 2020.08.19, 2020.08.20, 1, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_SN_dcc1", couponDates, couponObsValues, couponObsWeights, dailyObsDates, dailyObsValues, dailyObsWeights, false);
 assert 1, typestr(r) != "VOID"

@@ -135,7 +135,7 @@ caplib::createVolatilityCurve(asOfDate, curveDates, [0.20, 0.21], "ACT_365_FIXED
 // Review round-3 gap-fill: asOfDate / pillarDates date-relationship behavior
 // ----------------------------------------------------------------------------
 
-// 用例目的：asOfDate 晚于全部 pillarDates —— 文档声明包装器不检查先后关系，实测宽松接受，记录实际行为
+// 用例目的：asOfDate 晚于全部 pillarDates —— 文档声明函数不检查先后关系，实测宽松接受，记录实际行为
 @testing:case="createVolatilityCurve accepts asOfDate after pillarDates (no validation)"
 rVC_aop = caplib::createVolatilityCurve(2026.01.01, curveDates, [0.20, 0.21], "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "TF_UNDERLYING", "TF_VOL_CURVE_R3_AOP", false)
 assert 1, typestr(rVC_aop) != "VOID"

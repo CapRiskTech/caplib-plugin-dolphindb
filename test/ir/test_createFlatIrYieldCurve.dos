@@ -80,7 +80,7 @@ caplib::createFlatIrYieldCurve(irAsOfDate, "CNY", 0.02, "TF_FIR_RJ", "bad")
 @testing:case="createFlatIrYieldCurve rejects wrong type for handle", exception=1
 caplib::createFlatIrYieldCurve(irAsOfDate, "CNY", 0.02, 123, false)
 
-// 用例目的：rate 传 0，验证零利率合法（文档：可为负、零或正，包装器不拒绝 NaN/无穷），记录实际行为
+// 用例目的：rate 传 0，验证零利率合法（文档：可为负、零或正，函数不拒绝 NaN/无穷），记录实际行为
 @testing:case="createFlatIrYieldCurve accepts zero rate"
 resRateZero = caplib::createFlatIrYieldCurve(irAsOfDate, "CNY", 0.0, "TF_FIR_RATE_ZERO", false)
 assert 1, typestr(resRateZero) != "VOID" && resRateZero == "TF_FIR_RATE_ZERO"
@@ -90,7 +90,7 @@ assert 1, typestr(resRateZero) != "VOID" && resRateZero == "TF_FIR_RATE_ZERO"
 resRateNeg = caplib::createFlatIrYieldCurve(irAsOfDate, "CNY", -1.0, "TF_FIR_RATE_NEG", false)
 assert 1, typestr(resRateNeg) != "VOID" && resRateNeg == "TF_FIR_RATE_NEG"
 
-// 用例目的：asOfDate 传远期日期 —— 平价曲线本身无到期/结束日，包装器不检查该关系，固定断言返回句柄
+// 用例目的：asOfDate 传远期日期 —— 平价曲线本身无到期/结束日，函数不检查该关系，固定断言返回句柄
 @testing:case="createFlatIrYieldCurve accepts asOfDate far in future (flat curve has no maturity)"
 resLate = caplib::createFlatIrYieldCurve(2030.12.31, "CNY", 0.02, "TF_FIR_LATE", false)
 assert 1, typestr(resLate) != "VOID" && resLate == "TF_FIR_LATE"

@@ -159,12 +159,12 @@ for (ut in ["SPOT", "FUTURE", "FORWARD"]) {
     assert 1, typestr(h) != "VOID"
 }
 
-// 用例目的：strike 传入门检价 0，记录实际行为（包装器仅检查类型/形状，预期宽松接受）
+// 用例目的：strike 传入门检价 0，记录实际行为（函数仅检查类型/形状，预期宽松接受）
 @testing:case="createAsianOption strike zero behavior record"
 h = caplib::createAsianOption("CALL", 0.0, 2020.08.19, 2020.08.20, "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE", 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_AS_strike0", dailyObsDates, dailyObsValues, dailyObsWeights, false);
 assert 1, typestr(h) != "VOID"
 
-// 用例目的：strike 传入负值，记录实际行为（包装器仅检查类型/形状，预期宽松接受）
+// 用例目的：strike 传入负值，记录实际行为（函数仅检查类型/形状，预期宽松接受）
 @testing:case="createAsianOption strike negative behavior record"
 h = caplib::createAsianOption("CALL", -0.5, 2020.08.19, 2020.08.20, "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE", 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_AS_strike_neg", dailyObsDates, dailyObsValues, dailyObsWeights, false);
 assert 1, typestr(h) != "VOID"
@@ -177,7 +177,7 @@ caplib::createAsianOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20, "FIXE
 // 第三轮 review gap-fill：日期先后关系 / fixing 向量长度与权重行为
 // ----------------------------------------------------------------------------
 
-// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createAsianOption delivery before expiry (no validation)"
 result = caplib::createAsianOption("CALL", underlyingPrice, 2020.08.19, 2020.08.18, "FIXED_STRIKE", "ARITHMETIC_AVERAGE_METHOD", "DISCRETE_OBSERVATION_TYPE", 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_AS_dbe", dailyObsDates, dailyObsValues, dailyObsWeights, false)
 assert 1, typestr(result) != "VOID"

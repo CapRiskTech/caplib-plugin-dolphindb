@@ -230,7 +230,7 @@ caplib::priceEqDoubleBarrierOption(xinst, asOfDate, mktData[0], bsmAnalyticalSet
 @testing:case="priceEqDoubleBarrierOption rejects wrong object type for scnSettingsHandle", exception=1
 caplib::priceEqDoubleBarrierOption(xinst, asOfDate, mktData[0], bsmAnalyticalSettings, eqNoRisk[0], xinst, "", false)
 
-// 用例目的：asOfDate（asOfDate）晚于到期日后调用定价，记录插件实际行为（包装器不校验该关系）
+// 用例目的：asOfDate（asOfDate）晚于到期日后调用定价，记录插件实际行为（函数不校验该关系）
 @testing:case="priceEqDoubleBarrierOption asOfDate after expiry"
 caplib::priceEqDoubleBarrierOption(xinst, 2027.01.01, mktData[0], bsmAnalyticalSettings, eqNoRisk[0], "", "", true)
 assert 1, true

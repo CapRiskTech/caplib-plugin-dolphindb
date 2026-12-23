@@ -226,7 +226,7 @@ caplib::priceEqEuropeanOption(xinst, asOfDate, mktData[0], bsmAnalyticalSettings
 @testing:case="priceEqEuropeanOption rejects non-bool returnJson", exception=1
 caplib::priceEqEuropeanOption(xinst, asOfDate, mktData[0], bsmAnalyticalSettings, eqNoRisk[0], "", "", "true")
 
-// 用例目的：asOfDate 传 2027.01.01（晚于 setup 所用到期日 2020.08.19），记录实际行为（文档：包装器不检查此关系）
+// 用例目的：asOfDate 传 2027.01.01（晚于 setup 所用到期日 2020.08.19），记录实际行为（文档：函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常）
 @testing:case="priceEqEuropeanOption asOfDate after expiry"
 result = caplib::priceEqEuropeanOption(xinst, 2027.01.01, mktData[0], bsmAnalyticalSettings, eqNoRisk[0], "", "", true)
 assert 1, true

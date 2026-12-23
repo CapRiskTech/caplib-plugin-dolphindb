@@ -155,32 +155,32 @@ caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, true, 0.02, 0.0
 // Review round-3 gap-fill: xMin/xMax, yMin/yMax, zMin/zMax boundary-relationship behavior
 // ----------------------------------------------------------------------------
 
-// 用例目的：xMin == xMax —— 文档要求严格小于但包装器不检查，实测宽松接受，记录实际行为
+// 用例目的：xMin == xMax —— 文档要求严格小于但函数不检查，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts xMin equal to xMax (no validation)"
 rPD_xeq = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, -0.02, 0.02, 1, 1, -0.02, 0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_XEQ", false)
 assert 1, typestr(rPD_xeq) != "VOID"
 
-// 用例目的：xMin > xMax（倒置）—— 文档要求严格小于但包装器不检查，实测宽松接受，记录实际行为
+// 用例目的：xMin > xMax（倒置）—— 文档要求严格小于但函数不检查，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts xMin greater than xMax (no validation)"
 rPD_xrev = caplib::createPdeSettings(1, 1, 0.02, -0.02, 1, 1, -0.02, 0.02, 1, 1, -0.02, 0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_XREV", false)
 assert 1, typestr(rPD_xrev) != "VOID"
 
-// 用例目的：yMin == yMax —— 文档要求严格小于但包装器不检查，实测宽松接受，记录实际行为
+// 用例目的：yMin == yMax —— 文档要求严格小于但函数不检查，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts yMin equal to yMax (no validation)"
 rPD_yeq = caplib::createPdeSettings(1, 1, -0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, -0.02, 0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_YEQ", false)
 assert 1, typestr(rPD_yeq) != "VOID"
 
-// 用例目的：yMin > yMax（倒置）—— 文档要求严格小于但包装器不检查，实测宽松接受，记录实际行为
+// 用例目的：yMin > yMax（倒置）—— 文档要求严格小于但函数不检查，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts yMin greater than yMax (no validation)"
 rPD_yrev = caplib::createPdeSettings(1, 1, -0.02, 0.02, 1, 1, 0.02, -0.02, 1, 1, -0.02, 0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_YREV", false)
 assert 1, typestr(rPD_yrev) != "VOID"
 
-// 用例目的：zMin == zMax —— 文档要求严格小于但包装器不检查，实测宽松接受，记录实际行为
+// 用例目的：zMin == zMax —— 文档要求严格小于但函数不检查，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts zMin equal to zMax (no validation)"
 rPD_zeq = caplib::createPdeSettings(1, 1, -0.02, 0.02, 1, 1, -0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_ZEQ", false)
 assert 1, typestr(rPD_zeq) != "VOID"
 
-// 用例目的：zMin > zMax（倒置）—— 文档要求严格小于但包装器不检查，实测宽松接受，记录实际行为
+// 用例目的：zMin > zMax（倒置）—— 文档要求严格小于但函数不检查，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts zMin greater than zMax (no validation)"
 rPD_zrev = caplib::createPdeSettings(1, 1, -0.02, 0.02, 1, 1, -0.02, 0.02, 1, 1, 0.02, -0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_ZREV", false)
 assert 1, typestr(rPD_zrev) != "VOID"
@@ -213,12 +213,12 @@ caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, int(), 0.02, 0.02, 1, 1, 0.02, 0.
 @testing:case="createPdeSettings rejects null zSize", exception=1
 caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, int(), 0.02, 0.02, 1, 0.02, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_createPdeSettings_H", false)
 
-// 用例目的：yDensity 传 0 —— 文档要求严格为正但包装器通常仅检查类型，实测宽松接受，记录实际行为
+// 用例目的：yDensity 传 0 —— 文档要求严格为正但函数通常仅检查类型，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts zero yDensity (no range validation)"
 rPD_ydz = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, 0.0, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_YDZ", false)
 assert 1, typestr(rPD_ydz) != "VOID"
 
-// 用例目的：zDensity 传负值 -1 —— 文档要求严格为正但包装器通常仅检查类型，实测宽松接受，记录实际行为
+// 用例目的：zDensity 传负值 -1 —— 文档要求严格为正但函数通常仅检查类型，实测宽松接受，记录实际行为
 @testing:case="createPdeSettings accepts negative zDensity (no range validation)"
 rPD_zdn = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, 0.02, -1.0, 1, 1, 1, 1, 1, 1, "TF_PDE_R3_ZDN", false)
 assert 1, typestr(rPD_zdn) != "VOID"
@@ -246,7 +246,7 @@ assert 1, typestr(rPD_ydn) != "VOID"
 rPD_zdn = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.02, 0.02, double(), 1, 1, 1, 1, 1, 1, "TF_PDE_R4_ZDN", false)
 assert 1, typestr(rPD_zdn) != "VOID"
 
-// 用例目的：xDensity 传 0 和负值，记录包装器不做正值范围校验的实际行为
+// 用例目的：xDensity 传 0 和负值，记录函数不做正值范围校验的实际行为
 @testing:case="createPdeSettings accepts zero xDensity (no range validation)"
 rPD_xdz = caplib::createPdeSettings(1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 1, 0.02, 0.02, 1, 0.0, 0.02, 0.02, 1, 1, 1, 1, 1, 1, "TF_PDE_R4_XDZ", false)
 assert 1, typestr(rPD_xdz) != "VOID"

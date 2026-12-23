@@ -123,7 +123,7 @@ caplib::createCreditCurve(asOfDate, discountDates, take("a", size(discountDates)
 @testing:case="createCreditCurve rejects partially-null vector spreads", exception=1
 caplib::createCreditCurve(asOfDate, discountDates, join([0.002, double()], take(0.002, size(discountDates) - 2)), "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "TF_CC", "TF_CC", false)
 
-// 用例目的：参数 name 传入空值 —— 实测包装器宽松接受并返回句柄，记录实际行为
+// 用例目的：参数 name 传入空值 —— 实测函数宽松接受并返回句柄，记录实际行为
 @testing:case="createCreditCurve accepts null name (no validation)"
 rCcR3NmN = caplib::createCreditCurve(asOfDate, discountDates, take(0.002, size(discountDates)), "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", string(), "TF_CC_R3_NMN", false)
 assert 1, typestr(rCcR3NmN) != "VOID"
@@ -132,12 +132,12 @@ assert 1, typestr(rCcR3NmN) != "VOID"
 @testing:case="createCreditCurve rejects wrong type for name", exception=1
 caplib::createCreditCurve(asOfDate, discountDates, take(0.002, size(discountDates)), "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", 123, "TF_CC", false)
 
-// 用例目的：asOfDate 晚于全部节点日期 —— 文档注明包装器不检查日期先后关系，实测宽松接受不抛异常，记录实际行为
+// 用例目的：asOfDate 晚于全部节点日期 —— 文档注明函数不检查日期先后关系，实测宽松接受不抛异常，记录实际行为
 @testing:case="createCreditCurve accepts asOfDate later than pillar dates (no date validation)"
 rCcR3D1 = caplib::createCreditCurve(2031.01.01, discountDates, take(0.002, size(discountDates)), "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "TF_CC_NAME", "TF_CC_R3_D1", false)
 assert 1, typestr(rCcR3D1) != "VOID"
 
-// 用例目的：pillarDates 非递增（倒序）—— 文档注明包装器不检查排序，当前共享构造器在包装层校验并抛异常，记录实际行为（预期：抛异常）
+// 用例目的：pillarDates 非递增（倒序）—— 文档注明函数不检查排序，当前共享构造器在包装层校验并抛异常，记录实际行为（预期：抛异常）
 @testing:case="createCreditCurve rejects non-increasing pillarDates", exception=1
 caplib::createCreditCurve(asOfDate, reverse(discountDates), take(0.002, size(discountDates)), "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "TF_CC", "TF_CC", false)
 

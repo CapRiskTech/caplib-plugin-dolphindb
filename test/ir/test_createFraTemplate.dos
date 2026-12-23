@@ -130,7 +130,7 @@ assert 1, okEnum
 @testing:case="createFraTemplate rejects wrong type for returnJson", exception=1
 caplib::createFraTemplate("TF_FRA", iborIndex[0], "CNY", "CAL_CFETS", ["CAL_CFETS"], "QUARTERLY", "ACT_360", "NO_DISCOUNT", "MODIFIED_FOLLOWING", 0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING", -1, "bad")
 
-// 用例目的：refIndex 传入未创建句柄字符串，实测文档所述「包装器不校验句柄成员资格」、宽松接受——记录实际行为
+// 用例目的：refIndex 传入未创建句柄字符串，实测文档所述「函数不校验句柄成员资格」、宽松接受——记录实际行为
 @testing:case="createFraTemplate accepts nonexistent refIndex handle (no membership validation)"
 nfrR = caplib::createFraTemplate("TF_FRA", "NONEXISTENT_IBOR_HANDLE", "CNY", "CAL_CFETS", ["CAL_CFETS"], "QUARTERLY", "ACT_360", "NO_DISCOUNT", "MODIFIED_FOLLOWING", 0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING", -1, true)
 assert 1, typestr(nfrR) != "VOID"

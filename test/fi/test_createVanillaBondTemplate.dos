@@ -204,15 +204,15 @@ caplib::createVanillaBondTemplate("TF_FI_BOND_TPL", "FIXED_COUPON_BOND", asOfDat
 // Review round-3 gap-fill: issueDate/startDate/maturity 日期关系 + 可选参数边界 + 各枚举参数文档取值逐值覆盖
 // ----------------------------------------------------------------------------
 
-// 用例目的：issueDate（2022.01.01）晚于 startDate（2021.07.22）—— 实测插件/包装器不校验该日期关系、宽松接受，记录实际行为
+// 用例目的：issueDate（2022.01.01）晚于 startDate（2021.07.22）—— 实测插件/函数不校验该日期关系、宽松接受，记录实际行为
 @testing:case="createVanillaBondTemplate accepts issueDate later than startDate (no validation)"
 rVbtR3Is = caplib::createVanillaBondTemplate("TF_FI_BOND_TPL_R3_IS", "FIXED_COUPON_BOND", 2022.01.01, 1, asOfDate, "1Y", 0.0, currency, 100.0, "ACT_365_FIXED", "CAL_CFETS", "ANNUAL", "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "", "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION", "INVALID_DATE_GENERATION_MODE", -1, "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false, "CONST_NOTIONAL", 0.0, true)
 assert 1, typestr(rVbtR3Is) != "VOID"
-// 用例目的：startDate（2023.01.01）晚于模板正例对应的到期日（issueDate+1Y = 2022.07.22）—— 实测插件/包装器不校验该日期关系、宽松接受，记录实际行为
+// 用例目的：startDate（2023.01.01）晚于模板正例对应的到期日（issueDate+1Y = 2022.07.22）—— 实测插件/函数不校验该日期关系、宽松接受，记录实际行为
 @testing:case="createVanillaBondTemplate accepts startDate later than maturity end (no validation)"
 rVbtR3Sm = caplib::createVanillaBondTemplate("TF_FI_BOND_TPL_R3_SM", "FIXED_COUPON_BOND", asOfDate, 1, 2023.01.01, "1Y", 0.0, currency, 100.0, "ACT_365_FIXED", "CAL_CFETS", "ANNUAL", "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "", "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION", "INVALID_DATE_GENERATION_MODE", -1, "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false, "CONST_NOTIONAL", 0.0, true)
 assert 1, typestr(rVbtR3Sm) != "VOID"
-// 用例目的：issueDate（2023.01.01）晚于模板对应到期日（startDate+1Y = 2022.07.22）—— 实测插件/包装器不校验该日期关系、宽松接受，记录实际行为
+// 用例目的：issueDate（2023.01.01）晚于模板对应到期日（startDate+1Y = 2022.07.22）—— 实测插件/函数不校验该日期关系、宽松接受，记录实际行为
 @testing:case="createVanillaBondTemplate accepts issueDate later than maturity end (no validation)"
 rVbtR3Im = caplib::createVanillaBondTemplate("TF_FI_BOND_TPL_R3_IM", "FIXED_COUPON_BOND", 2023.01.01, 1, asOfDate, "1Y", 0.0, currency, 100.0, "ACT_365_FIXED", "CAL_CFETS", "ANNUAL", "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "", "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION", "INVALID_DATE_GENERATION_MODE", -1, "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false, "CONST_NOTIONAL", 0.0, true)
 assert 1, typestr(rVbtR3Im) != "VOID"
@@ -223,11 +223,11 @@ caplib::createVanillaBondTemplate("TF_FI_BOND_TPL_R3", "FIXED_COUPON_BOND", asOf
 // 用例目的：可选参数 recoveryRate 传入错误类型（该传数值的传字符串），验证类型校验（实测抛异常）
 @testing:case="createVanillaBondTemplate rejects wrong type for recoveryRate", exception=1
 caplib::createVanillaBondTemplate("TF_FI_BOND_TPL_R3", "FIXED_COUPON_BOND", asOfDate, 1, asOfDate, "1Y", 0.0, currency, 100.0, "ACT_365_FIXED", "CAL_CFETS", "ANNUAL", "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "", "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION", "INVALID_DATE_GENERATION_MODE", -1, "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false, "CONST_NOTIONAL", "bad", true)
-// 用例目的：可选参数 recoveryRate 传入低于 0 的值（-0.1，文档业务范围为 [0,1]）—— 实测包装器仅检查类型、宽松接受，记录实际行为
+// 用例目的：可选参数 recoveryRate 传入低于 0 的值（-0.1，文档业务范围为 [0,1]）—— 实测函数仅检查类型、宽松接受，记录实际行为
 @testing:case="createVanillaBondTemplate accepts negative recoveryRate (no validation)"
 rVbtR3Rrn = caplib::createVanillaBondTemplate("TF_FI_BOND_TPL_R3_RRN", "FIXED_COUPON_BOND", asOfDate, 1, asOfDate, "1Y", 0.0, currency, 100.0, "ACT_365_FIXED", "CAL_CFETS", "ANNUAL", "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "", "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION", "INVALID_DATE_GENERATION_MODE", -1, "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false, "CONST_NOTIONAL", -0.1, true)
 assert 1, typestr(rVbtR3Rrn) != "VOID"
-// 用例目的：可选参数 recoveryRate 传入高于 1 的值（1.5，文档业务范围为 [0,1]）—— 实测包装器仅检查类型、宽松接受，记录实际行为
+// 用例目的：可选参数 recoveryRate 传入高于 1 的值（1.5，文档业务范围为 [0,1]）—— 实测函数仅检查类型、宽松接受，记录实际行为
 @testing:case="createVanillaBondTemplate accepts recoveryRate above 1 (no validation)"
 rVbtR3Rrh = caplib::createVanillaBondTemplate("TF_FI_BOND_TPL_R3_RRH", "FIXED_COUPON_BOND", asOfDate, 1, asOfDate, "1Y", 0.0, currency, 100.0, "ACT_365_FIXED", "CAL_CFETS", "ANNUAL", "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "", "", "INVALID_FREQUENCY", "INVALID_BUSINESS_DAY_CONVENTION", "INVALID_DATE_GENERATION_MODE", -1, "0d", "", "INVALID_BUSINESS_DAY_CONVENTION", false, "CONST_NOTIONAL", 1.5, true)
 assert 1, typestr(rVbtR3Rrh) != "VOID"

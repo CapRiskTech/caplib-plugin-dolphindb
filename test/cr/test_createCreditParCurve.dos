@@ -118,17 +118,17 @@ caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJ
 @testing:case="createCreditParCurve rejects wrong type for maturities", exception=1
 caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], [1, 3, 5], [0.008,0.010,0.012], ["SPOTSTART","SPOTSTART","SPOTSTART"], "TF_CPC", false)
 
-// 用例目的：向量参数 maturities 传入部分空值的向量 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：向量参数 maturities 传入部分空值的向量 —— 实测函数宽松接受，记录实际行为
 @testing:case="createCreditParCurve accepts partially-null vector maturities (no validation)"
 rCpcR3MatN = caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], ["1Y", string(), "5Y"], [0.008,0.010,0.012], ["SPOTSTART","SPOTSTART","SPOTSTART"], "TF_CPC_R3_MATN", false)
 assert 1, typestr(rCpcR3MatN) != "VOID"
 
-// 用例目的：向量参数 maturities 传入不符合文档格式的字符串（小数 1.5Y）—— 实测包装器宽松接受，记录实际行为
+// 用例目的：向量参数 maturities 传入不符合文档格式的字符串（小数 1.5Y）—— 实测函数宽松接受，记录实际行为
 @testing:case="createCreditParCurve accepts maturities fractional format 1.5Y (no validation)"
 rCpcR3MatF = caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], ["1.5Y","3Y","5Y"], [0.008,0.010,0.012], ["SPOTSTART","SPOTSTART","SPOTSTART"], "TF_CPC_R3_MATF", false)
 assert 1, typestr(rCpcR3MatF) != "VOID"
 
-// 用例目的：向量参数 maturities 传入不符合文档格式的字符串（XYZ）—— 实测包装器宽松接受，记录实际行为
+// 用例目的：向量参数 maturities 传入不符合文档格式的字符串（XYZ）—— 实测函数宽松接受，记录实际行为
 @testing:case="createCreditParCurve accepts maturities malformed XYZ (no validation)"
 rCpcR3MatX = caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], ["XYZ","3Y","5Y"], [0.008,0.010,0.012], ["SPOTSTART","SPOTSTART","SPOTSTART"], "TF_CPC_R3_MATX", false)
 assert 1, typestr(rCpcR3MatX) != "VOID"
@@ -137,7 +137,7 @@ assert 1, typestr(rCpcR3MatX) != "VOID"
 @testing:case="createCreditParCurve rejects wrong type for quotes", exception=1
 caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], ["1Y","3Y","5Y"], ["a","b","c"], ["SPOTSTART","SPOTSTART","SPOTSTART"], "TF_CPC", false)
 
-// 用例目的：向量参数 quotes 传入部分空值的向量 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：向量参数 quotes 传入部分空值的向量 —— 实测函数宽松接受，记录实际行为
 @testing:case="createCreditParCurve accepts partially-null vector quotes (no validation)"
 rCpcR3Qn = caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], ["1Y","3Y","5Y"], [0.008, double(), 0.012], ["SPOTSTART","SPOTSTART","SPOTSTART"], "TF_CPC_R3_QN", false)
 assert 1, typestr(rCpcR3Qn) != "VOID"
@@ -146,7 +146,7 @@ assert 1, typestr(rCpcR3Qn) != "VOID"
 @testing:case="createCreditParCurve rejects wrong type for startConventions", exception=1
 caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], ["1Y","3Y","5Y"], [0.008,0.010,0.012], [1, 2, 3], "TF_CPC", false)
 
-// 用例目的：向量参数 startConventions 传入部分空值的向量 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：向量参数 startConventions 传入部分空值的向量 —— 实测函数宽松接受，记录实际行为
 @testing:case="createCreditParCurve accepts partially-null vector startConventions (no validation)"
 rCpcR3ScN = caplib::createCreditParCurve(asOfDate, currency, "BOND_CREDIT", ["CFETS-SHCH-GTJA","CFETS-SHCH-GTJA","CFETS-SHCH-GTJA"], ["CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP","CREDIT_DEFAULT_SWAP"], ["1Y","3Y","5Y"], [0.008,0.010,0.012], ["SPOTSTART", string(), "SPOTSTART"], "TF_CPC_R3_SCN", false)
 assert 1, typestr(rCpcR3ScN) != "VOID"

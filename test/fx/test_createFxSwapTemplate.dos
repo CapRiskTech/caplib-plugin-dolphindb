@@ -99,7 +99,7 @@ caplib::createFxSwapTemplate("EURUSD_SWP_TPL", "SPOTSTART", "EURUSD", [calEuta, 
 rSwpT_z = caplib::createFxSwapTemplate("EURUSD_SWP_TPL", "SPOTSTART", "EURUSD", [calEuta, calGblo], "FOLLOWING", "FOLLOWING", 0, "PRECEDING", true)
 assert 1, typestr(rSwpT_z) != "VOID"
 
-// 用例目的：参数 fixingOffset 传负整数 -1 → 真正命中负边界（而非因 DOUBLE 类型报类型错误）——实测包装器宽松接受、非负校验不强制，记录实际行为
+// 用例目的：参数 fixingOffset 传负整数 -1 → 真正命中负边界（而非因 DOUBLE 类型报类型错误）——实测函数宽松接受、非负校验不强制，记录实际行为
 @testing:case="createFxSwapTemplate accepts negative fixingOffset (no validation)"
 rSwpT_n = caplib::createFxSwapTemplate("EURUSD_SWP_TPL", "SPOTSTART", "EURUSD", [calEuta, calGblo], "FOLLOWING", "FOLLOWING", -1, "PRECEDING", true)
 assert 1, typestr(rSwpT_n) != "VOID"

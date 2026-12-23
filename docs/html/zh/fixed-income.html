@@ -10,14 +10,14 @@
 <body>
   <nav class="top-nav"><a class="brand" href="index.html">CAPLIB</a><span class="top-label">用户指南与 API 参考</span><span class="lang-switch"><a href="../fixed-income.html">English</a><span class="lang-active">中文</span></span></nav>
   <div class="shell">
-    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child active" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child active" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
+    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child active" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child active" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child" href="commodity.html#api-reference">商品 <span>19</span></a><a class="nav-child" href="commodity.html#buildpmyieldcurve">贵金属 <span>6</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
     <main class="content">
       <header class="page-header">
         <p class="kicker">DolphinDB caplib 插件</p>
         <h1>固定收益</h1>
         <p class="lede">利率、债券、信用、跨币种利率、固定收益市场数据与风险设置。</p>
       </header>
-      <section id="user-guide" class="panel"><h2>用户指南</h2><p>利率、债券、信用、跨币种利率、固定收益市场数据与风险设置。本页包含 56 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
+      <section id="user-guide" class="panel"><h2>用户指南</h2><p>利率、债券、信用、跨币种利率、固定收益市场数据与风险设置。本页包含 56 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“函数校验”由插件即时执行；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
 
 asOfDate = 2025.01.02
 curve = caplib::createIrYieldCurve(
@@ -45,16 +45,16 @@ print(zeroRates)</code></pre></section><div id="api-reference" class="filter-box
   <p class="return-description">创建的 IrYieldCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>pillarDates</code> DATE 向量 类型。曲线节点日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
-<p class="param-item"><code>pillarValues</code> DOUBLE 向量 类型。曲线节点值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>pillarDates</code> DATE 向量 类型。曲线节点日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。</span></p>
+<p class="param-item"><code>pillarValues</code> DOUBLE 向量 类型。曲线节点值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>curveType</code> STRING 类型。曲线值类型，例如零利率、贴现因子或利差。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ZERO_RATE</code>, <code>LOG_DISCOUNT</code>, <code>FORWARD_RATE</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。</span></p>
 <p class="param-item"><code>interp</code> STRING 类型。插值方法。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>extrap</code> STRING 类型。外推方法。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>compounding</code> STRING 类型。复利约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>CONTINUOUS_COMPOUNDING</code>, <code>DISCRETE_COMPOUNDING</code>, <code>SIMPLE_COMPOUNDING</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -86,13 +86,13 @@ caplib::createIrYieldCurve(
   <p class="return-description">创建的 CreditCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>pillarDates</code> DATE 向量 类型。曲线节点日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
-<p class="param-item"><code>spreads</code> DOUBLE 向量 类型。信用利差或曲线利差数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>pillarDates</code> DATE 向量 类型。曲线节点日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。</span></p>
+<p class="param-item"><code>spreads</code> DOUBLE 向量 类型。信用利差或曲线利差数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。</span></p>
 <p class="param-item"><code>interp</code> STRING 类型。插值方法。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>extrap</code> STRING 类型。外推方法。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>。仅接受所示精确拼写。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -127,11 +127,11 @@ caplib::createCreditCurve(
     <div class="param-list"><p class="param-item"><code>delta</code> BOOL 类型。是否计算 Delta 风险或 Delta 数值。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
 <p class="param-item"><code>gamma</code> BOOL 类型。是否计算 Gamma 风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
 <p class="param-item"><code>curvature</code> BOOL 类型。是否计算曲率风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
-<p class="param-item"><code>curvatureShift</code> DOUBLE 类型。曲率风险使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>curvatureShift</code> DOUBLE 类型。曲率风险使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>method</code> INT 类型。计算、校准或有限差分方法选择器。<br><span class="validity-note"><strong>有效性:</strong> 映射：<code>value&lt;=0</code> 为 CENTRAL，<code>1</code> 为 ONE_SIDE_DOWN，<code>value&gt;=2</code> 为 ONE_SIDE_UP。</span></p>
 <p class="param-item"><code>granularity</code> INT 类型。风险桶或扰动粒度。<br><span class="validity-note"><strong>有效性:</strong> 映射：<code>value&lt;=0</code> 为 TOTAL，<code>1</code> 为 TERM，<code>value&gt;=2</code> 为 TERM_STRIKE。</span></p>
-<p class="param-item"><code>scaling</code> DOUBLE 类型。风险扰动缩放因子。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器仅检查 DOUBLE 类型。</span></p>
+<p class="param-item"><code>scaling</code> DOUBLE 类型。风险扰动缩放因子。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数仅检查 DOUBLE 类型。</span></p>
 <p class="param-item"><code>threading</code> INT 类型。线程模式选择器。<br><span class="validity-note"><strong>有效性:</strong> 仅 <code>1</code> 选择多线程；其他整数均为单线程。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
@@ -160,10 +160,10 @@ caplib::createIrCurveRiskSettings(
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>delta</code> BOOL 类型。是否计算 Delta 风险或 Delta 数值。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
 <p class="param-item"><code>gamma</code> BOOL 类型。是否计算 Gamma 风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>method</code> INT 类型。计算、校准或有限差分方法选择器。<br><span class="validity-note"><strong>有效性:</strong> 映射：<code>value&lt;=0</code> 为 CENTRAL，<code>1</code> 为 ONE_SIDE_DOWN，<code>value&gt;=2</code> 为 ONE_SIDE_UP。</span></p>
 <p class="param-item"><code>granularity</code> INT 类型。风险桶或扰动粒度。<br><span class="validity-note"><strong>有效性:</strong> 映射：<code>value&lt;=0</code> 为 TOTAL，<code>1</code> 为 TERM，<code>value&gt;=2</code> 为 TERM_STRIKE。</span></p>
-<p class="param-item"><code>scaling</code> DOUBLE 类型。风险扰动缩放因子。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器仅检查 DOUBLE 类型。</span></p>
+<p class="param-item"><code>scaling</code> DOUBLE 类型。风险扰动缩放因子。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数仅检查 DOUBLE 类型。</span></p>
 <p class="param-item"><code>threading</code> INT 类型。线程模式选择器。<br><span class="validity-note"><strong>有效性:</strong> 仅 <code>1</code> 选择多线程；其他整数均为单线程。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
@@ -197,14 +197,14 @@ caplib::createCreditCurveRiskSettings(
   <p class="return-description">创建的 IrParRateCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>instNames</code> STRING 向量 类型。与工具类型、期限和报价对齐的工具名称。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>instNames</code> STRING 向量 类型。与工具类型、期限和报价对齐的工具名称。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>instTypes</code> STRING 向量 类型。构建曲线使用的工具类型数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须是以下完整 protobuf 标签之一：<code>DEPOSIT</code>, <code>FORWARD_RATE_AGREEMENT</code>, <code>IR_VANILLA_SWAP</code>, <code>OVERNIGHT_INDEX_SWAP</code>, <code>CROSS_CURRENCY_SWAP</code>, <code>MTM_CROSS_CURRENCY_SWAP</code>, <code>STD_CROSS_CURRENCY_SWAP</code>, <code>IR_BOND</code>, <code>NON_DELIVERABLE_SWAP</code>, <code>IR_EUROPEAN_SWAPTION</code>, <code>IR_CAP_FLOOR</code>, <code>IR_FUTURE</code>, <code>IR_FUTURE_IMM</code>, <code>IR_FUTURE_ASX</code>, <code>IR_VANILLA_BOND</code>, <code>IMM_FORWARD_RATE_AGREEMENT</code>, <code>IR_BOND_OPTION</code>, <code>IR_RANGEACCRUAL_SWAP</code>, <code>IR_STRUCTURED_SWAP</code>, <code>FX_SPOT</code>, <code>FX_FORWARD</code>, <code>FX_NON_DELIVERABLE_FORWARD</code>, <code>FX_SWAP</code>, <code>FX_SWAP_ON</code>, <code>FX_SWAP_TN</code>, <code>FX_EUROPEAN_OPTION</code>, <code>FX_TIME_OPTION</code>, <code>FX_DIGITAL_OPTION</code>, <code>FX_QUANTO_OPTION</code>, <code>FX_TOUCH_OPTION</code>, <code>FX_BARRIER_OPTION</code>, <code>FX_VANILLA_STRATEGY</code>, <code>FX_TOUCH_QUANTO_OPTION</code>, <code>FX_DIGITAL_QUANTO_OPTION</code>, <code>EQ_INDEX_FUTURE</code>, <code>EQ_EUROPEAN_OPTION</code>, <code>EQ_AMERICAN_OPTION</code>, <code>EQ_SPOT</code>, <code>EQ_VANILLA_OPTION</code>, <code>EQ_DIGITAL_OPTION</code>, <code>EQ_BARRIER_OPTION</code>, <code>EQ_RANGE_ACCRUAL_OPTION</code>, <code>EQ_TOUCH_OPTION</code>, <code>EQ_QUANTO_OPTION</code>, <code>CM_SPOT</code>, <code>CM_FUTURE</code>, <code>CM_EUROPEAN_OPTION</code>, <code>CM_AMERICAN_OPTION</code>, <code>CM_VANILLA_OPTION</code>, <code>CM_ASIAN_OPTION</code>, <code>CM_DIGITAL_OPTION</code>, <code>CM_SWAP</code>, <code>CM_DIGITAL_ASIAN_OPTION</code>, <code>PM_SPOT</code>, <code>PM_SWAP</code>, <code>CREDIT_DEFAULT_SWAP</code>, <code>SPOT</code>, <code>FUTURE</code>, <code>FORWARD</code>, <code>SWAP</code>, <code>EUROPEAN_OPTION</code>, <code>AMERICAN_OPTION</code>。</span></p>
-<p class="param-item"><code>instTerms</code> STRING 向量 类型。与工具名称对齐的工具期限。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，字符串解析不保留负号。</span></p>
-<p class="param-item"><code>factors</code> DOUBLE 向量 类型。与工具或报价对齐的缩放因子。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。</span></p>
-<p class="param-item"><code>quotes</code> DOUBLE 向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>instTerms</code> STRING 向量 类型。与工具名称对齐的工具期限。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）形式的期限字符串，如 <code>3M</code>、<code>1Y</code>；插件将该数组原样透传给服务端解析，不校验符号或格式，请务必使用正整数期限——负号或小数的期限值不被支持，可能导致服务端计算结果异常。</span></p>
+<p class="param-item"><code>factors</code> DOUBLE 向量 类型。与工具或报价对齐的缩放因子。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。</span></p>
+<p class="param-item"><code>quotes</code> DOUBLE 向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -244,12 +244,12 @@ caplib::createIrParRateCurve(
   <p class="return-description">创建的 IrYieldCurveBuildSettings 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>useOnTnFxSwap</code> BOOL 类型。是否使用 ON/TN 外汇掉期工具构建曲线。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>discountCurrencyNames</code> STRING 向量 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。</span></p>
-<p class="param-item"><code>discountCurveNames</code> STRING 向量 类型。贴现曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
-<p class="param-item"><code>forwardIndexNames</code> STRING 向量 类型。远期指数名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。</span></p>
-<p class="param-item"><code>forwardCurveNames</code> STRING 向量 类型。远期曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>discountCurrencyNames</code> STRING 向量 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。</span></p>
+<p class="param-item"><code>discountCurveNames</code> STRING 向量 类型。贴现曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
+<p class="param-item"><code>forwardIndexNames</code> STRING 向量 类型。远期指数名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。</span></p>
+<p class="param-item"><code>forwardCurveNames</code> STRING 向量 类型。远期曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -278,17 +278,17 @@ caplib::createIrYieldCurveBuildSettings(
   <p class="return-description">创建的 IrSingleCurrencyCurveBuildingOutput 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>targetCurveNames</code> STRING 向量 类型。待构建目标曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>targetCurveNames</code> STRING 向量 类型。待构建目标曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>buildSettingsHandles</code> STRING 向量 类型。曲线构建设置 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>parCurveHandles</code> STRING 向量 类型。平价曲线输入对象 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>。</span></p>
+<p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>。其中 <code>ONE_ONE</code> 会使各支柱年化时间全部相同（服务端报「abscissas are not in ascending order」），<code>BUSINESS_252</code> 依赖按交易日计数的日历、当前日历体系下构建失败；当前版本在本接口传入这两个取值会抛异常。</span></p>
 <p class="param-item"><code>compoundingType</code> STRING 类型。复利类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CONTINUOUS_COMPOUNDING</code>, <code>DISCRETE_COMPOUNDING</code>, <code>SIMPLE_COMPOUNDING</code>。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ANNUAL</code>, <code>SEMIANNUAL</code>, <code>EVERY_FOURTH_MONTH</code>, <code>QUARTERLY</code>, <code>BIMONTHLY</code>, <code>MONTHLY</code>, <code>EVERY_FOURTH_WEEK</code>, <code>BIWEEKLY</code>, <code>WEEKLY</code>, <code>DAILY</code>, <code>ONCE</code>, <code>OTHER_FREQUENCY</code>。</span></p>
 <p class="param-item"><code>otherCurveHandles</code> STRING 向量 类型。构建所需的其他曲线 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>buildingMethod</code> STRING 类型。曲线或曲面构建算法名称。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>BOOTSTRAPPING_METHOD</code>, <code>GLOBAL_OPTIMIZATION_METHOD</code>, <code>HYBRID_METHOD</code>。</span></p>
 <p class="param-item"><code>calcJacobian</code> BOOL 类型。是否计算并返回校准雅可比信息。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>finiteDifferenceMethod</code> STRING 类型。有限差分方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CENTRAL_DIFFERENCE_METHOD</code>, <code>ONE_SIDE_DOWN_METHOD</code>, <code>ONE_SIDE_UP_METHOD</code>。</span></p>
 <p class="param-item"><code>threadingMode</code> STRING 类型。线程模式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SINGLE_THREADING_MODE</code>, <code>MULTI_THREADING_MODE</code>。</span></p>
 <p class="param-item"><code>targetCurveHandles</code> STRING 向量 类型。构建输出的目标曲线句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -348,18 +348,18 @@ caplib::buildIrSingleCurrencyCurve(asOfDate,
   <p class="return-description">创建的 IrCrossCurrencyCurveBuildingOutput 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>targetCurveNames</code> STRING 向量 类型。待构建目标曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>targetCurveNames</code> STRING 向量 类型。待构建目标曲线名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>buildSettingsHandles</code> STRING 向量 类型。曲线构建设置 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>parCurveHandles</code> STRING 向量 类型。平价曲线输入对象 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>。</span></p>
+<p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>。其中 <code>ONE_ONE</code> 会使各支柱年化时间全部相同（服务端报「abscissas are not in ascending order」），<code>BUSINESS_252</code> 依赖按交易日计数的日历、当前日历体系下构建失败；当前版本在本接口传入这两个取值会抛异常。</span></p>
 <p class="param-item"><code>compoundingType</code> STRING 类型。复利类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CONTINUOUS_COMPOUNDING</code>, <code>DISCRETE_COMPOUNDING</code>, <code>SIMPLE_COMPOUNDING</code>。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ANNUAL</code>, <code>SEMIANNUAL</code>, <code>EVERY_FOURTH_MONTH</code>, <code>QUARTERLY</code>, <code>BIMONTHLY</code>, <code>MONTHLY</code>, <code>EVERY_FOURTH_WEEK</code>, <code>BIWEEKLY</code>, <code>WEEKLY</code>, <code>DAILY</code>, <code>ONCE</code>, <code>OTHER_FREQUENCY</code>。</span></p>
 <p class="param-item"><code>otherCurveHandles</code> STRING 向量 类型。构建所需的其他曲线 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>fxSpotHandle</code> STRING 类型。外汇即期汇率 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>buildingMethod</code> STRING 类型。曲线或曲面构建算法名称。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>BOOTSTRAPPING_METHOD</code>, <code>GLOBAL_OPTIMIZATION_METHOD</code>, <code>HYBRID_METHOD</code>。</span></p>
 <p class="param-item"><code>calcJacobian</code> BOOL 类型。是否计算并返回校准雅可比信息。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>finiteDifferenceMethod</code> STRING 类型。有限差分方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CENTRAL_DIFFERENCE_METHOD</code>, <code>ONE_SIDE_DOWN_METHOD</code>, <code>ONE_SIDE_UP_METHOD</code>。</span></p>
 <p class="param-item"><code>threadingMode</code> STRING 类型。线程模式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SINGLE_THREADING_MODE</code>, <code>MULTI_THREADING_MODE</code>。</span></p>
 <p class="param-item"><code>targetCurveHandles</code> STRING 向量 类型。构建输出的目标曲线句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -430,9 +430,9 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 IrMktDataSet 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>discountCurveHandle</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>underlyingInterestRates</code> STRING 向量 类型。标的利率指数名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>underlyingInterestRates</code> STRING 向量 类型。标的利率指数名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>forwardCurveHandles</code> STRING 向量 类型。远期曲线 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
@@ -474,9 +474,9 @@ mktData = caplib::createIrMktDataSet(
   <p class="return-description">创建的 IrCrossCcyMktDataSet 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>baseDiscountCurveHandle</code> STRING 类型。基准币种贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>underlyingInterestRates</code> STRING 向量 类型。标的利率指数名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>underlyingInterestRates</code> STRING 向量 类型。标的利率指数名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>forwardCurveHandles</code> STRING 向量 类型。远期曲线 ObjectCache 句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>crossCcyDiscountCurveHandle</code> STRING 类型。跨币种贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>fxSpotHandle</code> STRING 类型。外汇即期汇率 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -598,7 +598,7 @@ riskSettings = caplib::createXccyIrRiskSettings(
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -681,7 +681,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -774,12 +774,12 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 BondParCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>instrumentNames</code> STRING 向量 类型。市场工具名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
-<p class="param-item"><code>quotes</code> DOUBLE 向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>instrumentNames</code> STRING 向量 类型。市场工具名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
+<p class="param-item"><code>quotes</code> DOUBLE 向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>quoteType</code> STRING 类型。市场报价类型。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>YIELD</code>, <code>YIELD_TO_MATURITY</code>, <code>YTM</code>, <code>CLEAN</code>, <code>CLEAN_PRICE</code>, <code>DIRTY</code>, <code>DIRTY_PRICE</code>。不区分大小写。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
 <div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
@@ -825,9 +825,9 @@ caplib::createBondParCurve(
   <p class="return-description">创建的 IrYieldCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>buildSettingsHandle</code> STRING 类型。构建设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>parCurveHandle</code> STRING 类型。平价曲线输入对象 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>compoundingType</code> STRING 类型。复利类型。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>SIMPLE</code>, <code>SIMPLE_COMPOUNDING</code>, <code>COMPOUNDED</code>, <code>DISCRETE</code>, <code>DISCRETE_COMPOUNDING</code>, <code>CONTINUOUS</code>, <code>CONTINUOUS_COMPOUNDING</code>。不区分大小写。空值或其他字符串回退为 CONTINUOUS_COMPOUNDING。</span></p>
@@ -902,8 +902,8 @@ print(bondCurve)</code></pre></div>
   <p class="return-description">创建的 CreditCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>parCurveHandle</code> STRING 类型。平价曲线输入对象 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>discountCurveHandle</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>forwardCurveHandle</code> STRING 类型。远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -995,11 +995,11 @@ cnyMtnAaaSprdStdCfets = caplib::buildBondCreditSpreadCurve(
   <p class="return-description">计算结果，DOUBLE 类型标量。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。执行计算的日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。执行计算的日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>compoundingType</code> STRING 类型。复利类型。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>SIMPLE</code>, <code>SIMPLE_COMPOUNDING</code>, <code>COMPOUNDED</code>, <code>DISCRETE</code>, <code>DISCRETE_COMPOUNDING</code>, <code>CONTINUOUS</code>, <code>CONTINUOUS_COMPOUNDING</code>。不区分大小写。空值或其他字符串回退为 DISCRETE_COMPOUNDING。</span></p>
 <p class="param-item"><code>bondHandle</code> STRING 类型。债券对象 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>forwardCurveHandle</code> STRING 类型。远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>price</code> DOUBLE 类型。价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span><br><span class="validity-note"><strong>注意：</strong>0 或负值会抛 IllegalArgumentException（服务端对非正价格返回 NaN）。</span></p>
+<p class="param-item"><code>price</code> DOUBLE 类型。价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span><br><span class="validity-note"><strong>注意：</strong>0 或负值会抛 IllegalArgumentException（服务端对非正价格返回 NaN）。</span></p>
 <p class="param-item"><code>priceType</code> STRING 类型。价格类型。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>YIELD</code>, <code>YIELD_TO_MATURITY</code>, <code>YTM</code>, <code>CLEAN</code>, <code>CLEAN_PRICE</code>, <code>DIRTY</code>, <code>DIRTY_PRICE</code>。不区分大小写。空值或其他字符串回退为 CLEAN_PRICE。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。任何其他字符串均回退到函数指定的默认频率。</span></p></div>
   </details>
@@ -1044,7 +1044,7 @@ caplib::calcYieldToMaturity(
   <p class="return-description">计算结果，DOUBLE 类型标量。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。执行计算的日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。执行计算的日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>bondHandle</code> STRING 类型。债券对象 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>discountCurveHandle</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>spreadCurveHandle</code> STRING 类型。利差曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p></div>
@@ -1090,7 +1090,7 @@ caplib::calcFixedCpnBondParRate(asOfDate, vanillaBond, discountCurve, "")</code>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1176,13 +1176,13 @@ caplib::priceVanillaBond(
   <p class="return-description">创建的 CreditParCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>instrumentNames</code> STRING 向量 类型。市场工具名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>instrumentNames</code> STRING 向量 类型。市场工具名称数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>instrumentTypes</code> STRING 向量 类型。市场工具类型数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须是以下完整 protobuf 标签之一：<code>DEPOSIT</code>, <code>FORWARD_RATE_AGREEMENT</code>, <code>IR_VANILLA_SWAP</code>, <code>OVERNIGHT_INDEX_SWAP</code>, <code>CROSS_CURRENCY_SWAP</code>, <code>MTM_CROSS_CURRENCY_SWAP</code>, <code>STD_CROSS_CURRENCY_SWAP</code>, <code>IR_BOND</code>, <code>NON_DELIVERABLE_SWAP</code>, <code>IR_EUROPEAN_SWAPTION</code>, <code>IR_CAP_FLOOR</code>, <code>IR_FUTURE</code>, <code>IR_FUTURE_IMM</code>, <code>IR_FUTURE_ASX</code>, <code>IR_VANILLA_BOND</code>, <code>IMM_FORWARD_RATE_AGREEMENT</code>, <code>IR_BOND_OPTION</code>, <code>IR_RANGEACCRUAL_SWAP</code>, <code>IR_STRUCTURED_SWAP</code>, <code>FX_SPOT</code>, <code>FX_FORWARD</code>, <code>FX_NON_DELIVERABLE_FORWARD</code>, <code>FX_SWAP</code>, <code>FX_SWAP_ON</code>, <code>FX_SWAP_TN</code>, <code>FX_EUROPEAN_OPTION</code>, <code>FX_TIME_OPTION</code>, <code>FX_DIGITAL_OPTION</code>, <code>FX_QUANTO_OPTION</code>, <code>FX_TOUCH_OPTION</code>, <code>FX_BARRIER_OPTION</code>, <code>FX_VANILLA_STRATEGY</code>, <code>FX_TOUCH_QUANTO_OPTION</code>, <code>FX_DIGITAL_QUANTO_OPTION</code>, <code>EQ_INDEX_FUTURE</code>, <code>EQ_EUROPEAN_OPTION</code>, <code>EQ_AMERICAN_OPTION</code>, <code>EQ_SPOT</code>, <code>EQ_VANILLA_OPTION</code>, <code>EQ_DIGITAL_OPTION</code>, <code>EQ_BARRIER_OPTION</code>, <code>EQ_RANGE_ACCRUAL_OPTION</code>, <code>EQ_TOUCH_OPTION</code>, <code>EQ_QUANTO_OPTION</code>, <code>CM_SPOT</code>, <code>CM_FUTURE</code>, <code>CM_EUROPEAN_OPTION</code>, <code>CM_AMERICAN_OPTION</code>, <code>CM_VANILLA_OPTION</code>, <code>CM_ASIAN_OPTION</code>, <code>CM_DIGITAL_OPTION</code>, <code>CM_SWAP</code>, <code>CM_DIGITAL_ASIAN_OPTION</code>, <code>PM_SPOT</code>, <code>PM_SWAP</code>, <code>CREDIT_DEFAULT_SWAP</code>, <code>SPOT</code>, <code>FUTURE</code>, <code>FORWARD</code>, <code>SWAP</code>, <code>EUROPEAN_OPTION</code>, <code>AMERICAN_OPTION</code>。</span></p>
-<p class="param-item"><code>maturities</code> STRING 向量 类型。工具到期期限数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，字符串解析不保留负号。</span></p>
-<p class="param-item"><code>quotes</code> DOUBLE 向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>maturities</code> STRING 向量 类型。工具到期期限数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，负号会在解析时被忽略（如 <code>-5Y</code> 会当作 <code>5Y</code> 处理），请务必使用正整数期限。</span></p>
+<p class="param-item"><code>quotes</code> DOUBLE 向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>startConventions</code> STRING 向量 类型。工具起息日约定数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
@@ -1218,10 +1218,10 @@ caplib::createCreditParCurve(
   <p class="return-description">创建的 CreditCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>parCurveHandle</code> STRING 类型。平价曲线输入对象 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>discountCurveHandle</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>method</code> STRING 类型。计算、校准或有限差分方法选择器。<br><span class="validity-note"><strong>有效性:</strong> 必须为非空 STRING；值会原样传给信用曲线服务，插件未定义本地枚举。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
@@ -1277,7 +1277,7 @@ caplib::buildCreditCurve(
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1426,7 +1426,7 @@ caplib::createInterestPaymentScheduleDefinition(
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>calendars</code> STRING 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。任何其他字符串均回退到函数指定的默认频率。</span></p>
-<p class="param-item"><code>frequencyRatio</code> INT 类型。频率换算比例。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正；包装器通常仅检查类型。</span></p>
+<p class="param-item"><code>frequencyRatio</code> INT 类型。频率换算比例。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正；函数通常仅检查类型。</span></p>
 <p class="param-item"><code>fixingDayMode</code> STRING 类型。定盘日生成模式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>IN_ADVANCE</code>, <code>IN_ARREAR</code>。</span></p>
 <p class="param-item"><code>fixingDayOffset</code> INT 类型。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
 <p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
@@ -1455,11 +1455,11 @@ caplib::createInterestRateFixingScheduleDefinition(
   <p class="return-description">创建的 IborIndex 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>indexName</code> STRING 类型。利率指数名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>indexTenor</code> STRING 类型。利率指数期限。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>indexName</code> STRING 类型。利率指数名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>indexTenor</code> STRING 类型。利率指数期限。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>indexCcy</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>calendarList</code> STRING 或 STRING 向量 类型。业务日历名称列表。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
+<p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型，可选。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>interestDayConvention</code> STRING 类型，可选。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
 <p class="param-item"><code>dateRollConvention</code> STRING 类型，可选。日期或日期数组。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>EOM</code>, <code>FRN</code>, <code>IMM</code>, <code>IMM_CAD</code>, <code>IMM_AUD</code>, <code>IMM_NZD</code>, <code>SFE</code>, <code>NONE</code>, <code>TBILL</code>。</span></p>
@@ -1497,7 +1497,7 @@ iborIndex = caplib::createIborIndex(
     <div class="param-list"><p class="param-item"><code>legType</code> STRING 类型。现金流腿类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FIXED_LEG</code>, <code>FLOATING_LEG</code>, <code>FRA_LEG</code>, <code>STRUCTURED_LEG</code>。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
-<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 固定腿传空字符串即可；浮动腿/FRA 腿须为可解析的参考指数。包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 固定腿传空字符串即可；浮动腿/FRA 腿须为可解析的参考指数。函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>paymentDiscountMethod</code> STRING 类型。支付现金流贴现方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>NO_DISCOUNT</code>, <code>DISCOUNT_AT_FLOATING_RATE</code>。</span></p>
 <p class="param-item"><code>rateCalcMethod</code> STRING 类型。利率计算方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>STANDARD</code>, <code>COMPOUND_AVERAGE</code>, <code>ARITHMETIC_AVERAGE</code>。</span></p>
 <p class="param-item"><code>notionalExchange</code> STRING 类型。是否交换名义本金。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>INITIAL_EXCHANGE</code>, <code>INTERMEDIATE_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_EXCHANGE</code>, <code>FINAL_EXCHANGE</code>, <code>INITIAL_FINAL_EXCHANGE</code>, <code>INTERMEDIATE_FINAL_EXCHANGE</code>, <code>INITIAL_INTERMEDIATE_FINAL_EXCHANGE</code>。</span></p>
@@ -1587,7 +1587,7 @@ caplib::createFixedLegDefinition(
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>fixingCalendars</code> STRING 或 STRING 向量 类型。定盘日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>freq</code> STRING 类型。支付或计息频率。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
@@ -1643,10 +1643,10 @@ caplib::createFloatingLegDefinition(
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instType</code> STRING 类型。工具类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>DEPOSIT</code>, <code>FORWARD_RATE_AGREEMENT</code>, <code>IR_VANILLA_SWAP</code>, <code>OVERNIGHT_INDEX_SWAP</code>, <code>CROSS_CURRENCY_SWAP</code>, <code>MTM_CROSS_CURRENCY_SWAP</code>, <code>STD_CROSS_CURRENCY_SWAP</code>, <code>IR_BOND</code>, <code>NON_DELIVERABLE_SWAP</code>, <code>IR_EUROPEAN_SWAPTION</code>, <code>IR_CAP_FLOOR</code>, <code>IR_FUTURE</code>, <code>IR_FUTURE_IMM</code>, <code>IR_FUTURE_ASX</code>, <code>IR_VANILLA_BOND</code>, <code>IMM_FORWARD_RATE_AGREEMENT</code>, <code>IR_BOND_OPTION</code>, <code>IR_RANGEACCRUAL_SWAP</code>, <code>IR_STRUCTURED_SWAP</code>, <code>FX_SPOT</code>, <code>FX_FORWARD</code>, <code>FX_NON_DELIVERABLE_FORWARD</code>, <code>FX_SWAP</code>, <code>FX_SWAP_ON</code>, <code>FX_SWAP_TN</code>, <code>FX_EUROPEAN_OPTION</code>, <code>EQ_INDEX_FUTURE</code>, <code>CM_SPOT</code>, <code>CM_FUTURE</code>, <code>CM_SWAP</code>, <code>CREDIT_DEFAULT_SWAP</code>, <code>SPOT</code>, <code>FUTURE</code>, <code>FORWARD</code>, <code>SWAP</code>, <code>EUROPEAN_OPTION</code>, <code>AMERICAN_OPTION</code>。</span></p>
-<p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>startConvention</code> STRING 类型。工具起息约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
-<p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
-<p class="param-item"><code>legDefinitions</code> STRING 向量 类型。现金流腿定义对象或句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。</span></p>
+<p class="param-item"><code>legDefinitions</code> STRING 向量 类型。现金流腿定义对象或句柄数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -1696,10 +1696,10 @@ swapTemplate = caplib::createIrVanillaInstrumentTemplate(
   <p class="return-description">创建的 InterestRateInstrumentTemplate 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>startDelay</code> INT 类型，可选。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
+<p class="param-item"><code>startDelay</code> INT 类型，可选。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型，可选。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。</span></p>
 <p class="param-item"><code>interestDayConvention</code> STRING 类型，可选。计息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。其他字符串使用函数默认值，不报错。</span></p>
 <p class="param-item"><code>payDayOffset</code> INT 类型，可选。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
@@ -1733,8 +1733,8 @@ caplib::createDepoTemplate(
   <p class="return-description">创建的 InterestRateInstrumentTemplate 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>calendar</code> STRING 或 STRING 向量 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>fixingCalendars</code> STRING 或 STRING 向量 类型。定盘日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
@@ -1777,10 +1777,10 @@ caplib::createFraTemplate(
   <p class="return-description">创建的 InterestRateInstrumentTemplate 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>startDelay</code> INT 或 STRING 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
-<p class="param-item"><code>leg1Definition</code> STRING 类型。第一条现金流腿定义对象或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>leg2Definition</code> STRING 类型。第二条现金流腿定义对象或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>startDelay</code> INT 或 STRING 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，可为负、零或正；STRING 输入为「正整数 + 单位」或省略单位的正整数（按天计），字符串解析时不保留负号（如 <code>-5D</code> 会当作 <code>5D</code> 处理），请使用正整数期限或直接传整数天数。</span></p>
+<p class="param-item"><code>leg1Definition</code> STRING 类型。第一条现金流腿定义对象或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>leg2Definition</code> STRING 类型。第二条现金流腿定义对象或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>startConvention</code> STRING 类型。工具起息约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOTSTART</code>, <code>TODAYSTART</code>, <code>TOMORROWSTART</code>。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -1825,12 +1825,12 @@ caplib::createIrVanillaSwapTemplate(
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>payReceive</code> STRING 类型。支付或收取方向。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>PAY</code>, <code>PAYER</code>, <code>RECEIVE</code>, <code>RECEIVER</code>。</span></p>
-<p class="param-item"><code>cpnRate</code> DOUBLE 类型。票息率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
-<p class="param-item"><code>spread</code> DOUBLE 类型。利差。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
-<p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>maturityDate</code> DATE 类型。到期日。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>instTemplate</code> STRING 类型。工具模板对象或模板句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
+<p class="param-item"><code>cpnRate</code> DOUBLE 类型。票息率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>spread</code> DOUBLE 类型。利差。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>maturityDate</code> DATE 类型。到期日。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>instTemplate</code> STRING 类型。工具模板对象或模板句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
 <p class="param-item"><code>legFixings</code> STRING 类型。各现金流腿使用的定盘值对象或数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
@@ -1890,7 +1890,7 @@ swap = caplib::buildIrVanillaInstrument(
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>bondType</code> STRING 类型。债券类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FIXED_COUPON_BOND</code>, <code>FLOATING_COUPON_BOND</code>, <code>ZERO_COUPON_BOND</code>。</span></p>
-<p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
+<p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；函数通常仅检查类型。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>calendar</code> STRING 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
@@ -1900,13 +1900,13 @@ swap = caplib::buildIrVanillaInstrument(
 <p class="param-item"><code>brokenPeriodType</code> STRING 类型。不规则首末期处理类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SHORT</code>, <code>LONG</code>。</span></p>
 <p class="param-item"><code>payDayOffset</code> INT 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
 <p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
-<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>fixingCalendars</code> STRING 类型。定盘日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>fixingFreq</code> STRING 类型。定盘频率。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ANNUAL</code>, <code>SEMIANNUAL</code>, <code>EVERY_FOURTH_MONTH</code>, <code>QUARTERLY</code>, <code>BIMONTHLY</code>, <code>MONTHLY</code>, <code>EVERY_FOURTH_WEEK</code>, <code>BIWEEKLY</code>, <code>WEEKLY</code>, <code>DAILY</code>, <code>ONCE</code>, <code>OTHER_FREQUENCY</code>。</span></p>
 <p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。</span></p>
 <p class="param-item"><code>fixingMode</code> STRING 类型。定盘值处理方式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>IN_ADVANCE</code>, <code>IN_ARREAR</code>。</span></p>
 <p class="param-item"><code>fixingDayOffset</code> INT 类型。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
 <div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
@@ -1936,15 +1936,15 @@ caplib::createBondLegDefinition(
   <p class="return-description">创建的 VanillaBondTemplate 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>vanillaBondType</code> STRING 类型。普通债券类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FIXED_COUPON_BOND</code>, <code>FLOATING_COUPON_BOND</code>, <code>ZERO_COUPON_BOND</code>。</span></p>
-<p class="param-item"><code>issueDate</code> DATE 类型。发行日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>maturity</code> STRING 类型。到期期限或到期日。<br><span class="validity-note"><strong>有效性:</strong> 值必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，字符串解析不保留负号。</span></p>
-<p class="param-item"><code>rate</code> DOUBLE 类型。利率或票息率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>issueDate</code> DATE 类型。发行日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>settlementDays</code> INT 类型。交易或行权到结算的工作日天数。<br><span class="validity-note"><strong>有效性:</strong> 必须非负；函数通常仅检查类型。</span></p>
+<p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>maturity</code> STRING 类型。到期期限或到期日。<br><span class="validity-note"><strong>有效性:</strong> 值必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，负号会在解析时被忽略（如 <code>-5Y</code> 会当作 <code>5Y</code> 处理），请务必使用正整数期限。</span></p>
+<p class="param-item"><code>rate</code> DOUBLE 类型。利率或票息率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>issuePrice</code> DOUBLE 类型。发行价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
+<p class="param-item"><code>issuePrice</code> DOUBLE 类型。发行价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>calendar</code> STRING 类型。业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ANNUAL</code>, <code>SEMIANNUAL</code>, <code>EVERY_FOURTH_MONTH</code>, <code>QUARTERLY</code>, <code>BIMONTHLY</code>, <code>MONTHLY</code>, <code>EVERY_FOURTH_WEEK</code>, <code>BIWEEKLY</code>, <code>WEEKLY</code>, <code>DAILY</code>, <code>ONCE</code>, <code>OTHER_FREQUENCY</code>。</span></p>
@@ -1953,18 +1953,18 @@ caplib::createBondLegDefinition(
 <p class="param-item"><code>brokenPeriodType</code> STRING 类型。不规则首末期处理类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SHORT</code>, <code>LONG</code>。</span></p>
 <p class="param-item"><code>payDayOffset</code> INT 类型。付款日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
 <p class="param-item"><code>payDayConvention</code> STRING 类型。付款日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
-<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>refIndex</code> STRING 类型。参考利率指数名称或句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>fixingCalendars</code> STRING 或 STRING 向量 类型。定盘日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>fixingFreq</code> STRING 类型。定盘频率。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ANNUAL</code>, <code>SEMIANNUAL</code>, <code>EVERY_FOURTH_MONTH</code>, <code>QUARTERLY</code>, <code>BIMONTHLY</code>, <code>MONTHLY</code>, <code>EVERY_FOURTH_WEEK</code>, <code>BIWEEKLY</code>, <code>WEEKLY</code>, <code>DAILY</code>, <code>ONCE</code>, <code>OTHER_FREQUENCY</code>。</span></p>
 <p class="param-item"><code>fixingDayConvention</code> STRING 类型。定盘日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
 <p class="param-item"><code>fixingMode</code> STRING 类型。定盘值处理方式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>IN_ADVANCE</code>, <code>IN_ARREAR</code>。</span></p>
 <p class="param-item"><code>fixingDayOffset</code> INT 类型。定盘日偏移天数。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT；除非另有说明，可为负、零或正。</span></p>
-<p class="param-item"><code>exCouponPeriod</code> STRING 类型。除息期长度。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
+<p class="param-item"><code>exCouponPeriod</code> STRING 类型。除息期长度。<br><span class="validity-note"><strong>有效性:</strong> STRING 输入为「非负整数 + 单位」形式（如 <code>0d</code>、<code>1M</code>），省略单位时按天计；不支持小数，负号会在解析时被忽略（如 <code>-5D</code> 会当作 <code>5D</code> 处理），请使用非负整数期限。</span></p>
 <p class="param-item"><code>exCouponCalendar</code> STRING 类型。除息日业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>exCouponDayConvention</code> STRING 类型。除息日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
 <p class="param-item"><code>exCouponEndOfMonth</code> BOOL 类型。除息期是否使用月末规则。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
 <p class="param-item"><code>notionalType</code> STRING 类型，可选。名义本金类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CONST_NOTIONAL</code>, <code>AMORTISING_NOTIONAL</code>, <code>ACCRETING_NOTIONAL</code>。</span></p>
-<p class="param-item"><code>recoveryRate</code> DOUBLE 类型，可选。回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；包装器仅检查类型。</span></p>
+<p class="param-item"><code>recoveryRate</code> DOUBLE 类型，可选。回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；函数仅检查类型。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
 <div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
@@ -1998,10 +1998,10 @@ caplib::createVanillaBondTemplate(
   <p class="return-description">创建的 VanillaBond 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>instTemplate</code> STRING 类型。工具模板对象或模板句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
+<p class="param-item"><code>instTemplate</code> STRING 类型。工具模板对象或模板句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>fixings</code> STRING 类型。历史定盘值对象或数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>startDate</code> DATE 类型。起始日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2043,13 +2043,13 @@ caplib::buildVanillaBond(
   <p class="return-description">创建的 CreditInstrumentTemplate 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>startDelay</code> STRING 或 INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
+    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>startDelay</code> STRING 或 INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，可为负、零或正；STRING 输入为「非负整数 + 单位」或省略单位的非负整数（按天计），负号或无法识别的单位会被拒绝，请直接传整数天数或使用不含负号的期限字符串。</span></p>
 <p class="param-item"><code>settlementType</code> STRING 类型。结算类型。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>PHYSICAL</code>, <code>PHYSICAL_SETTLEMENT</code>, <code>CASH</code>, <code>CASH_SETTLEMENT</code>, <code>CASH_ZERO_COUPON_SETTLEMENT</code>。不区分大小写。空字符串或 NAN 回退为 PHYSICAL_SETTLEMENT；其他未知值报错。</span></p>
-<p class="param-item"><code>referencePrice</code> DOUBLE 类型。收益结构使用的参考价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>leverage</code> DOUBLE 类型。保护腿或收益结构杠杆。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>referencePrice</code> DOUBLE 类型。收益结构使用的参考价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
+<p class="param-item"><code>leverage</code> DOUBLE 类型。保护腿或收益结构杠杆。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>creditProtectionType</code> STRING 类型。信用保护类型。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>PAY_PROTECTION_AT_DEFAULT</code>, <code>PAY_PROTECTION_AT_MATURITY</code>。不区分大小写。空字符串或 NAN 回退为 PAY_PROTECTION_AT_DEFAULT；其他未知值报错。</span></p>
-<p class="param-item"><code>recoveryRate</code> DOUBLE 类型。回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；包装器仅检查类型。</span></p>
+<p class="param-item"><code>recoveryRate</code> DOUBLE 类型。回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；函数仅检查类型。</span></p>
 <p class="param-item"><code>creditPremiumType</code> STRING 类型。信用产品溢价支付类型。<br><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>PAY_PREMIUM_AT_DEFAULT</code>, <code>PAY_PREMIUM_UPTO_CURRENT_PERIOD</code>, <code>PAY_PREMIUM_UPTO_MATURITY</code>, <code>PAY_NOTHING_AFTER_DEFAULT</code>。不区分大小写。空字符串或 NAN 回退为 PAY_PREMIUM_AT_DEFAULT；其他未知值报错。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。任何其他字符串均回退到函数指定的默认频率。</span></p>
@@ -2084,25 +2084,25 @@ print(cdsTemplate)</code></pre></div>
   <p class="return-description">创建的 CreditDefaultSwap 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
+    <div class="param-list"><p class="param-item"><code>nominal</code> DOUBLE 类型。工具名义金额。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>issueDate</code> DATE 类型。发行日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>maturity</code> DATE 类型。到期期限或到期日。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>issueDate</code> DATE 类型。发行日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>maturity</code> DATE 类型。到期期限或到期日。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>protectionLegPayReceive</code> STRING 类型。保护腿支付或收取方向。<br><span class="validity-note"><strong>有效性:</strong> 仅接受精确值 <code>PAY</code> 或 <code>RECEIVE</code>。</span></p>
 <p class="param-item"><code>protectionLegSettlementType</code> STRING 类型。保护腿结算类型。<br><span class="validity-note"><strong>有效性:</strong> 仅接受精确值 <code>PHYSICAL</code> 或 <code>CASH</code>。</span></p>
-<p class="param-item"><code>protectionLegReferencePrice</code> DOUBLE 类型。保护腿参考价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>protectionLegLeverage</code> DOUBLE 类型。保护腿杠杆。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>protectionLegReferencePrice</code> DOUBLE 类型。保护腿参考价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
+<p class="param-item"><code>protectionLegLeverage</code> DOUBLE 类型。保护腿杠杆。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>creditProtectionType</code> STRING 类型。信用保护类型。<br><span class="validity-note"><strong>有效性:</strong> 精确值 <code>PAY_PROTECTION_AT_MATURITY</code> 选择到期赔付；任何其他 STRING（包括空值或未知值）均回退为 PAY_PROTECTION_AT_DEFAULT。</span></p>
-<p class="param-item"><code>protectionLegRecoveryRate</code> DOUBLE 类型。保护腿回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；包装器仅检查类型。</span></p>
-<p class="param-item"><code>couponRate</code> DOUBLE 类型。票息率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>protectionLegRecoveryRate</code> DOUBLE 类型。保护腿回收率。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[0,1]</code>；函数仅检查类型。</span></p>
+<p class="param-item"><code>couponRate</code> DOUBLE 类型。票息率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>creditPremiumType</code> STRING 类型。信用产品溢价支付类型。<br><span class="validity-note"><strong>有效性:</strong> 精确值 <code>PAY_PREMIUM_UPTO_CURRENT_PERIOD</code> 选择当前期间；<code>PAY_PREMIUM_UPTO_MATURITY</code> 及任何其他 STRING 均选择到期。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
 <p class="param-item"><code>frequency</code> STRING 类型。频率。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>MONTHLY</code>, <code>QUARTERLY</code>, <code>SEMIANNUAL</code>, <code>SEMI_ANNUAL</code>, <code>ANNUAL</code>。不区分大小写。任何其他字符串均回退到函数指定的默认频率。</span></p>
 <p class="param-item"><code>businessDayConvention</code> STRING 类型。营业日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
 <p class="param-item"><code>calendars</code> STRING 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
-<p class="param-item"><code>upfrontRate</code> DOUBLE 类型。前端费用率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>upfrontRate</code> DOUBLE 类型。前端费用率。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>rebateAccrual</code> INT 类型。是否返还应计利息。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2136,7 +2136,7 @@ caplib::buildCreditDefaultSwap(
   <p class="return-description">创建的 BondYieldCurveBuildSettings 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>curveType</code> STRING 类型。曲线值类型，例如零利率、贴现因子或利差。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ZERO_RATE</code>, <code>LOG_DISCOUNT</code>, <code>FORWARD_RATE</code>。</span></p>
 <p class="param-item"><code>interpMethod</code> STRING 类型。插值方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>SABR_INTERP</code>, <code>SVI_INTERP</code>, <code>LOG_MONEYNESS_CUBIC_SPLINE_INTERP</code>, <code>SABR_NORMAL_INTERP</code>, <code>QUADRATIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。</span></p>
 <p class="param-item"><code>extrapMethod</code> STRING 类型。外推方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>。</span></p>
@@ -2170,13 +2170,13 @@ caplib::createBondYieldCurveBuildSettings(
   <p class="return-description">创建的 FiMktDataSet 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>underlyingDiscountCurve</code> STRING 类型。标的贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>underlyingIncomeCurve</code> STRING 类型。标的收益曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>underlyingForwardCurve</code> STRING 类型。标的远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>underlyingDiscountCurve</code> STRING 类型。标的贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>underlyingIncomeCurve</code> STRING 类型。标的收益曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>underlyingForwardCurve</code> STRING 类型。标的远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2211,11 +2211,11 @@ caplib::createFiMktDataSet(
   <p class="return-description">创建的 FiMktDataSet 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>forwardCurve</code> STRING 类型。远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>forwardCurve</code> STRING 类型。远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2249,10 +2249,10 @@ caplib::createBondMktDataSet(
   <p class="return-description">创建的 FiRiskSettings 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>irCurveSettings</code> STRING 类型。利率曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>csCurveSettings</code> STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>thetaSettings</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>irCurveSettings</code> STRING 类型。利率曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>csCurveSettings</code> STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>thetaSettings</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2283,10 +2283,10 @@ caplib::createFiRiskSettings(
   <p class="return-description">创建的 FiRiskSettings 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>dv01</code> STRING 类型。是否计算 DV01 利率风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>cs01</code> STRING 类型。是否计算 CS01 信用利差风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>dv01</code> STRING 类型。是否计算 DV01 利率风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>cs01</code> STRING 类型。是否计算 CS01 信用利差风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>theta</code> BOOL 类型。是否计算 Theta 风险。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2319,7 +2319,7 @@ caplib::createVanillaBondRiskSettings(
 <p class="param-item"><code>numericalFix</code> STRING 类型。数值稳定性修正方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>NONE_FIX</code>, <code>TAYLOR</code>。</span></p>
 <p class="param-item"><code>accrualBias</code> STRING 类型。应计利息偏差处理方式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>HALFDAYBIAS</code>, <code>NOBIAS</code>。</span></p>
 <p class="param-item"><code>fwdsInCpnPeriod</code> STRING 类型。控制票息期间内远期利率处理方式的约定。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FLAT</code>, <code>PIECEWISE</code>。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p></div>
   </details>
@@ -2348,10 +2348,10 @@ caplib::createCdsPricingSettings(
   <p class="return-description">创建的 CrMktDataSet 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>creditCurve</code> STRING 类型。信用曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2408,10 +2408,10 @@ print(crMkt)</code></pre></div>
   <p class="return-description">创建的 CrRiskSettings 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>irCurveSettings</code> STRING 类型。利率曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>csCurveSettings</code> STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>thetaSettings</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>irCurveSettings</code> STRING 类型。利率曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>csCurveSettings</code> STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>thetaSettings</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>name</code> STRING 类型。写入创建对象的业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2440,15 +2440,15 @@ caplib::createCrRiskSettings(
   <h4 class="api-subheading">返回值</h4>
   <p class="return-description">创建的 AssetYieldCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open><summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>pillarDates</code> DATE 向量 类型。曲线节点日期数组。<br/><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
-<p class="param-item"><code>pillarValues</code> DOUBLE 向量 类型。曲线节点值数组。<br/><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>pillarDates</code> DATE 向量 类型。曲线节点日期数组。<br/><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。</span></p>
+<p class="param-item"><code>pillarValues</code> DOUBLE 向量 类型。曲线节点值数组。<br/><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>interp</code> STRING 类型。插值方法。<br/><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>extrap</code> STRING 类型。外推方法。<br/><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br/><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>ACT_ACT</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。</span></p>
 <p class="param-item"><code>compounding</code> STRING 类型。复利约定。<br/><span class="validity-note"><strong>有效性:</strong> 可接受值：<code>CONTINUOUS_COMPOUNDING</code>, <code>DISCRETE_COMPOUNDING</code>, <code>SIMPLE_COMPOUNDING</code>。仅接受所示精确拼写。</span></p>
 <p class="param-item"><code>pillarNames</code> STRING 向量 类型。操作使用的字符串向量。<br><span class="validity-note"><strong>有效性:</strong> 元素不得为空且长度须与配对参数一致。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br/><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2475,9 +2475,9 @@ caplib::createAssetYieldCurve(
   <h4 class="api-subheading">返回值</h4>
   <p class="return-description">创建的 IrYieldCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open><summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>rate</code> DOUBLE 类型。利率或票息率。<br/><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>rate</code> DOUBLE 类型。利率或票息率。<br/><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br/><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2499,8 +2499,8 @@ caplib::createFlatIrYieldCurve(asOfDate, "CNY", 0.02, "AN_FLAT_IR_CURVE", false)
   <h4 class="api-subheading">返回值</h4>
   <p class="return-description">创建的 CreditCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open><summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>hazardRate</code> DOUBLE 类型。平坦 CreditCurve 的常量风险率/利差。<br><span class="validity-note"><strong>有效性:</strong> 业务有效值须有限且非负；包装器仅检查 DOUBLE 类型。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>hazardRate</code> DOUBLE 类型。平坦 CreditCurve 的常量风险率/利差。<br><span class="validity-note"><strong>有效性:</strong> 业务有效值须有限且非负；函数仅检查 DOUBLE 类型。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br/><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br/><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -2574,7 +2574,7 @@ caplib::getZeroRate(irCurve, [2025.03.10])</code></pre></div>
   <details open><summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>irCurveHandle</code> STRING 类型。所引用具体类的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须非空并解析为所需 protobuf 类的现有 ObjectCache 条目。</span></p>
 <p class="param-item"><code>dates</code> DATE 向量 类型。请求曲线值的日期；结果第 i 个元素对应 dates[i]。<br><span class="validity-note"><strong>有效性:</strong> 必须是无空值 DATE 向量。单日使用单元素向量，多日使用更长向量；不接受 DATE 标量。</span></p>
-<p class="param-item"><code>tenor</code> DOUBLE 类型。以年化比例表示的远期间隔。<br><span class="validity-note"><strong>有效性:</strong> 业务有效值须严格为正且有限；包装器仅检查 DOUBLE 类型。</span></p></div>
+<p class="param-item"><code>tenor</code> DOUBLE 类型。以年化比例表示的远期间隔。<br><span class="validity-note"><strong>有效性:</strong> 业务有效值须严格为正且有限；函数仅检查 DOUBLE 类型。</span></p></div>
   </details>
 <div class="api-example"><h4>示例</h4><pre><code>loadPlugin("caplib")
 

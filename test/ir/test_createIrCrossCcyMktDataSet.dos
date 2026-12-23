@@ -136,7 +136,7 @@ caplib::createIrCrossCcyMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], [irCurve
 @testing:case="createIrCrossCcyMktDataSet rejects wrong type for returnJson", exception=1
 caplib::createIrCrossCcyMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], [irCurve], usdCurve, fxSpot[0], "TF_IR_XMKT_RJ", "bad")
 
-// 用例目的：asOfDate 传入晚于曲线到期日的日期（2030.01.01），文档注明「包装器不检查此关系」，固定断言返回句柄
+// 用例目的：asOfDate 传入晚于曲线到期日的日期（2030.01.01），文档注明「函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常」，固定断言返回句柄
 @testing:case="createIrCrossCcyMktDataSet accepts late asOfDate (wrapper does not check relationship)"
 rLateXmkt = caplib::createIrCrossCcyMktDataSet(2030.01.01, irCurve, [iborIndex[0]], [irCurve], usdCurve, fxSpot[0], "TF_IR_XMKT_LATE", false)
 assert 1, typestr(rLateXmkt) != "VOID"

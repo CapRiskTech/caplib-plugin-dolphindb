@@ -117,7 +117,7 @@ caplib::createVolatilitySurface(vdef, asOfDate, [smile1, smile3], [2022.03.10, 2
 // Review round-3 gap-fill: asOfDate / termDates date-relationship behavior
 // ----------------------------------------------------------------------------
 
-// 用例目的：asOfDate 晚于全部 termDates —— 文档声明包装器不检查先后关系，实测宽松接受，记录实际行为
+// 用例目的：asOfDate 晚于全部 termDates —— 文档声明函数不检查先后关系，实测宽松接受，记录实际行为
 @testing:case="createVolatilitySurface accepts asOfDate after termDates (no validation)"
 rVSU_aot = caplib::createVolatilitySurface(vdef, 2026.01.01, [smile1, smile3], [2022.03.10, 2025.03.10], "TF_UNDERLYING", "TF_VS_R3_AOT", false)
 assert 1, typestr(rVSU_aot) != "VOID"

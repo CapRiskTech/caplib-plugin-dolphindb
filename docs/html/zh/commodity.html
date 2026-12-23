@@ -10,14 +10,14 @@
 <body>
   <nav class="top-nav"><a class="brand" href="index.html">CAPLIB</a><span class="top-label">用户指南与 API 参考</span><span class="lang-switch"><a href="../commodity.html">English</a><span class="lang-active">中文</span></span></nav>
   <div class="shell">
-    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child active" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child active" href="commodity.html#api-reference">商品 <span>25</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
+    <aside class="side-nav"><div class="side-title">文档</div><div class="nav-group"><div class="nav-heading">用户指南</div><a class="nav-child" href="index.html#user-guide">介绍</a><a class="nav-child" href="fixed-income.html#user-guide">固定收益</a><a class="nav-child" href="currency.html#user-guide">外汇</a><a class="nav-child active" href="commodity.html#user-guide">商品</a><a class="nav-child" href="equity.html#user-guide">权益</a></div><div class="nav-group"><div class="nav-heading">API 参考</div><a class="nav-child" href="shared.html#api-reference">通用 <span>28</span></a><a class="nav-child" href="fixed-income.html#api-reference">固定收益 <span>56</span></a><a class="nav-child" href="currency.html#api-reference">外汇 <span>35</span></a><a class="nav-child active" href="commodity.html#api-reference">商品 <span>19</span></a><a class="nav-child" href="commodity.html#buildpmyieldcurve">贵金属 <span>6</span></a><a class="nav-child" href="equity.html#api-reference">权益 <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">市场风险 <span>4</span></a></div></aside>
     <main class="content">
       <header class="page-header">
         <p class="kicker">DolphinDB caplib 插件</p>
         <h1>商品</h1>
         <p class="lede">商品与贵金属市场数据、报价矩阵、波动率曲面和定价。</p>
       </header>
-      <section id="user-guide" class="panel"><h2>用户指南</h2><p>商品与贵金属市场数据、报价矩阵、波动率曲面和定价。本页包含 25 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“包装器检查”表示插件立即校验；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
+      <section id="user-guide" class="panel"><h2>用户指南</h2><p>商品与贵金属市场数据、报价矩阵、波动率曲面和定价。本页包含 25 个函数。可按函数名、返回类型、参数或说明进行筛选。</p><p class="validity-guide"><strong>参数有效性：</strong>每个参数均说明精确枚举标签、选择器代码、范围、正负性、形状和跨参数规则。“函数校验”由插件即时执行；“业务有效”规则可能由下游服务校验。</p><p class="validity-guide"><strong>错误行为：</strong>所有接口失败时抛出 DolphinDB <code>RuntimeException</code>，不返回备用标量或部分对象。服务调用返回 <code>success=false</code> 时，其 <code>err_msg</code> 写入异常消息；参数验证、缓存类 / 句柄、解析和序列化错误同样抛出异常。</p></section><section class="panel example"><h2>示例</h2><pre><code>loadPlugin("caplib")
 
 cmRisk = caplib::createCmRiskSettings(1, 1, 1, 1, "DOC_CM_RISK", false)
 print(cmRisk)</code></pre></section><div id="api-reference" class="filter-box"><input id="filter" type="search" placeholder="筛选本页函数"><span id="count"></span></div>
@@ -39,8 +39,8 @@ print(cmRisk)</code></pre></section><div id="api-reference" class="filter-box"><
   <p class="return-description">创建的 VolatilitySurface 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>definitionHandle</code> STRING 类型。波动率曲面定义 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>quoteMatrixHandle</code> STRING 类型。期权报价矩阵 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>underlyingPrices</code> DOUBLE 向量 类型。与报价期限或校准行对齐的标的价格数组。<br><span class="validity-note"><strong>有效性:</strong> 所有元素必须有限并与配对日期等长；通常应为正，但可出现负价格的市场由下游业务规则决定。</span></p>
@@ -105,18 +105,18 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 DividendCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>parCurveHandle</code> STRING 类型。平价曲线输入对象 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>discountCurveHandle</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pmTemplateHandle</code> STRING 类型。贵金属模板 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>spotPrice</code> DOUBLE 类型。标的或贵金属的即期价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
+<p class="param-item"><code>spotPrice</code> DOUBLE 类型。标的或贵金属的即期价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
 <p class="param-item"><code>calcJacobian</code> INT 类型。是否计算并返回校准雅可比信息。<br><span class="validity-note"><strong>有效性:</strong> 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。。</span></p>
-<p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>。</span></p>
-<p class="param-item"><code>interpMethod</code> STRING 类型。插值方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>SABR_INTERP</code>, <code>SVI_INTERP</code>, <code>LOG_MONEYNESS_CUBIC_SPLINE_INTERP</code>, <code>SABR_NORMAL_INTERP</code>, <code>QUADRATIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。</span></p>
-<p class="param-item"><code>extrapMethod</code> STRING 类型。外推方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>。</span></p>
-<p class="param-item"><code>curveType</code> STRING 类型。曲线值类型，例如零利率、贴现因子或利差。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ZERO_RATE</code>, <code>LOG_DISCOUNT</code>, <code>FORWARD_RATE</code>。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。</span></p>
+<p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT_ACT_ICMA</code>, <code>ACTUAL_ACTUAL_ICMA</code>, <code>ACT_ACT_ISMA</code>, <code>ACTUAL_ACTUAL_ISMA</code>, <code>ACT_ACT_ISDA</code>, <code>ACTUAL_ACTUAL_ISDA</code>, <code>THIRTY_360</code>, <code>BOND_BASIS</code>, <code>THIRTY_E_360</code>, <code>EUROBOND_BASIS</code>, <code>THIRTY_E_360_ISDA</code>, <code>ONE_ONE</code>, <code>THIRTY_U_360</code>, <code>THIRTY_U_360_EOM</code>, <code>THIRTY_360_PSA</code>, <code>THIRTY_E_360_PLUS</code>, <code>THIRTY_360_IT</code>, <code>ACT_ACT_AFB</code>, <code>ACTUAL_ACTUAL_AFB</code>, <code>ACT_364</code>, <code>ACTUAL_364</code>, <code>ACT_365_25</code>, <code>ACTUAL_365_25</code>, <code>ACT_365_ACT</code>, <code>ACTUAL_365_ACTUAL</code>, <code>ACT_365_L</code>, <code>ACTUAL_365_LONG</code>, <code>ACT_365_NL</code>, <code>ACTUAL_365_NO_LEAP</code>, <code>ACT_ACT_YEAR</code>, <code>ACTUAL_ACTUAL_YEAR</code>, <code>BUSINESS_252</code>。其中 <code>ONE_ONE</code> 会使各支柱年化时间全部相同（服务端报「abscissas are not in ascending order」），<code>BUSINESS_252</code> 依赖按交易日计数的日历、当前日历体系下构建失败；当前版本在本接口传入这两个取值会抛异常。</span></p>
+<p class="param-item"><code>interpMethod</code> STRING 类型。插值方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>LINEAR_INTERP</code>, <code>CUBIC_SPLINE_INTERP</code>, <code>LEFT_CONTINUOUS_FLAT_INTERP</code>, <code>SABR_INTERP</code>, <code>SVI_INTERP</code>, <code>LOG_MONEYNESS_CUBIC_SPLINE_INTERP</code>, <code>SABR_NORMAL_INTERP</code>, <code>QUADRATIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_POLYNOMIAL_INTERP</code>, <code>CUBIC_HERMITE_SPLINE_INTERP</code>。其中 <code>SABR_INTERP</code>、<code>SABR_NORMAL_INTERP</code> 需要 4 个 SABR 模型参数，<code>SVI_INTERP</code> 需要 5 个 SVI 模型参数（a、b、rho、m、sigma），<code>LOG_MONEYNESS_CUBIC_SPLINE_INTERP</code> 需要相应的模型参数网格；本接口的输入不含这些参数，当前版本传入会抛异常。</span></p>
+<p class="param-item"><code>extrapMethod</code> STRING 类型。外推方法。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>FLAT_EXTRAP</code>, <code>LINEAR_EXTRAP</code>, <code>NATURAL_EXTRAP</code>, <code>ADJ_FLAT_EXTRAP</code>。其中 <code>NATURAL_EXTRAP</code> 不被本接口当前的构建服务支持，传入会抛异常。</span></p>
+<p class="param-item"><code>curveType</code> STRING 类型。曲线值类型，例如零利率、贴现因子或利差。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>ZERO_RATE</code>, <code>LOG_DISCOUNT</code>, <code>FORWARD_RATE</code>。其中 <code>FORWARD_RATE</code> 不被本接口当前的构建服务支持，传入会抛异常。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>shift</code> DOUBLE 类型。风险或校准计算使用的扰动大小。<br><span class="validity-note"><strong>有效性:</strong> 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。</span></p>
 <p class="param-item"><code>method</code> STRING 类型。计算、校准或有限差分方法选择器。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>CENTRAL_DIFFERENCE_METHOD</code>, <code>ONE_SIDE_DOWN_METHOD</code>, <code>ONE_SIDE_UP_METHOD</code>。</span></p>
 <p class="param-item"><code>mode</code> STRING 类型。远程执行模式或服务端点；传空字符串使用默认模式。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SINGLE_THREADING_MODE</code>, <code>MULTI_THREADING_MODE</code>。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
@@ -168,11 +168,11 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 VolatilitySurface 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。曲线、曲面或构建请求的参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>definitionHandle</code> STRING 类型。波动率曲面定义 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>quoteMatrixHandle</code> STRING 类型。期权报价矩阵 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>underlyingPrice</code> DOUBLE 类型。当前标的价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
+<p class="param-item"><code>underlyingPrice</code> DOUBLE 类型。当前标的价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
 <p class="param-item"><code>discountCurveHandle</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>fwdCurveHandle</code> STRING 类型。远期曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>buildSettingsHandle</code> STRING 类型。构建设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -241,15 +241,15 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 CmMktDataSet 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>underlyingPrice</code> DOUBLE 类型。当前标的价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；包装器通常仅检查类型。</span></p>
-<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>dividendCurve</code> STRING 类型。股息或远期收益曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>volSurface</code> STRING 类型。波动率曲面 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>quantoDiscountCurve</code> STRING 类型。Quanto 贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>quantoFxVolCurve</code> STRING 类型。Quanto 外汇波动率曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>quantoCorrelation</code> DOUBLE 类型。Quanto 调整相关系数。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[-1,1]</code>；包装器仅检查类型。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>underlyingPrice</code> DOUBLE 类型。当前标的价格。<br><span class="validity-note"><strong>有效性:</strong> 必须严格为正且有限；函数通常仅检查类型。</span></p>
+<p class="param-item"><code>discountCurve</code> STRING 类型。贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>dividendCurve</code> STRING 类型。股息或远期收益曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>volSurface</code> STRING 类型。波动率曲面 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>quantoDiscountCurve</code> STRING 类型。Quanto 贴现曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>quantoFxVolCurve</code> STRING 类型。Quanto 外汇波动率曲线 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>quantoCorrelation</code> DOUBLE 类型。Quanto 调整相关系数。<br><span class="validity-note"><strong>有效性:</strong> 必须有限且业务有效范围为 <code>[-1,1]</code>；函数仅检查类型。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -343,7 +343,7 @@ caplib::createCmRiskSettings(1, 1, 1, 1, "CM_RISK", true)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -425,7 +425,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -507,7 +507,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -594,7 +594,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -676,7 +676,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -759,7 +759,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -843,7 +843,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -926,7 +926,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1010,7 +1010,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1100,7 +1100,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1192,7 +1192,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1281,7 +1281,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1372,7 +1372,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1459,7 +1459,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1551,7 +1551,7 @@ print(result)</code></pre></div>
   <details open>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>instrumentHandle</code> STRING 类型。被定价工具的 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。定价请求使用的估值日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>mktDataHandle</code> STRING 类型。定价使用的市场数据集 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>pricingSettingsHandle</code> STRING 类型。定价设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
 <p class="param-item"><code>riskSettingsHandle</code> STRING 类型。风险设置 ObjectCache 句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。</span></p>
@@ -1644,8 +1644,8 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 PmCashTemplate 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 <code>Y/M/W/D</code>（或完整英文单位），省略单位时按天计，负号会被保留。</span></p>
+    <div class="param-list"><p class="param-item"><code>instName</code> STRING 类型。工具或模板名称，通常也作为缓存句柄。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>startDelay</code> INT 类型。起息或交割延迟天数。<br><span class="validity-note"><strong>有效性:</strong> 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。</span></p>
 <p class="param-item"><code>deliveryDayConvention</code> STRING 类型。交割日调整约定。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>FOLLOWING</code>, <code>MODIFIED_FOLLOWING</code>, <code>PRECEDING</code>, <code>MODIFIED_PRECEDING</code>, <code>UNADJUSTED</code>。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。</span></p>
 <p class="param-item"><code>calendars</code> STRING 或 STRING 向量 类型。日期调整使用的业务日历名称。<br><span class="validity-note"><strong>有效性:</strong> 每个名称必须是已注册的非空日历标识。</span></p>
 <p class="param-item"><code>dayCountConvention</code> STRING 类型。计息惯例。<br><span class="validity-note"><strong>有效性:</strong> 识别值：<code>ACT_360</code>, <code>ACTUAL_360</code>, <code>ACT/360</code>, <code>ACT_365</code>, <code>ACT_365_FIXED</code>, <code>ACTUAL_365_FIXED</code>, <code>ACT/365</code>, <code>THIRTY_360</code>, <code>30_360</code>, <code>30/360</code>, <code>BOND_BASIS</code>。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。</span></p>
@@ -1677,10 +1677,10 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 PmParRateCurve 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
+    <div class="param-list"><p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
 <p class="param-item"><code>currency</code> STRING 类型。币种代码。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空币种标识，通常为三个大写 ISO 字母。</span></p>
-<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>pillarsTable</code> MATRIX/TABLE 类型。曲线节点输入表。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>curveName</code> STRING 类型。曲线业务名称。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>pillarsTable</code> MATRIX/TABLE 类型。曲线节点输入表。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -1718,7 +1718,7 @@ print(result)</code></pre></div>
 <p class="param-item"><code>deltaCutoff</code> STRING 类型。Delta 报价切换阈值。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>PIPS_SPOT_DELTA</code>, <code>PERCENTAGE_SPOT_DELTA</code>, <code>PIPS_FORWARD_DELTA</code>, <code>PERCENTAGE_FORWARD_DELTA</code>, <code>SIMPLE_DELTA</code>。</span></p>
 <p class="param-item"><code>riskReversal</code> STRING 类型。设置对象的缓存句柄或配置值。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>RR_CALL_PUT</code>, <code>RR_PUT_CALL</code>。</span></p>
 <p class="param-item"><code>smileQuoteType</code> STRING 类型。波动率微笑报价类型。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>BUTTERFLY_QUOTE</code>, <code>MARKET_STRANGLE_QUOTE</code>, <code>WINGS_RATIO_BF_QUOTE</code>。</span></p>
-<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。用于后续获取创建对象的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -1745,12 +1745,12 @@ print(result)</code></pre></div>
   <p class="return-description">创建的 OptionQuoteMatrix 对象对应的 ObjectCache 句柄，STRING 类型标量；<code>returnJson=true</code> 时返回 <code>[handle, protobufJson]</code>。</p>
   <details open>
     <summary>参数</summary>
-    <div class="param-list"><p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>terms</code> STRING 向量 类型。报价期限数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须使用正整数加 <code>Y/M/W/D</code>（或完整英文单位）；不支持小数，字符串解析不保留负号。</span></p>
+    <div class="param-list"><p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>terms</code> STRING 向量 类型。报价期限数组。<br><span class="validity-note"><strong>有效性:</strong> 每个元素为「正整数 + 单位」形式的期限字符串，如 <code>3M</code>、<code>1Y</code>（单位取 <code>Y/M/W/D</code> 或完整英文单词）；<code>ON</code>/<code>TN</code> 特殊期限与省略单位的纯数字（按天计）也被接受，负号、小数或无法识别的期限字符串会被服务端拒绝（报 <code>Invalid terms period</code>）。</span></p>
 <p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 类型。与报价值对齐的收益类型矩阵或向量。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须是以下完整 protobuf 标签之一：<code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>。</span></p>
-<p class="param-item"><code>deltas</code> DOUBLE 矩阵/向量 类型。Delta 行权价矩阵或向量。<br><span class="validity-note"><strong>有效性:</strong> 所有元素必须有限且位于 <code>[-1,1]</code>，形状须与配对报价矩阵一致；包装器仅强制形状/类型。</span></p>
-<p class="param-item"><code>quotes</code> DOUBLE 矩阵/向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。</span></p>
+<p class="param-item"><code>deltas</code> DOUBLE 矩阵/向量 类型。Delta 行权价矩阵或向量。<br><span class="validity-note"><strong>有效性:</strong> 所有元素必须有限且位于 <code>[-1,1]</code>，形状须与配对报价矩阵一致；函数仅强制形状/类型。</span></p>
+<p class="param-item"><code>quotes</code> DOUBLE 矩阵/向量 类型。市场报价值数组。<br><span class="validity-note"><strong>有效性:</strong> 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>
@@ -1783,12 +1783,12 @@ print(result)</code></pre></div>
     <summary>参数</summary>
     <div class="param-list"><p class="param-item"><code>exerciseType</code> STRING 类型。期权行权风格。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>EUROPEAN</code>, <code>AMERICAN</code>, <code>BERMUDAN</code>。</span></p>
 <p class="param-item"><code>underlyingType</code> STRING 类型。标的类型枚举。<br><span class="validity-note"><strong>有效性:</strong> 值必须是以下完整 protobuf 标签之一：<code>SPOT_UNDERLYING_TYPE</code>, <code>FUTURE_UNDERLYING_TYPE</code>。</span></p>
-<p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。</span></p>
-<p class="param-item"><code>termDates</code> DATE 向量 类型。报价期限对应的到期日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。</span></p>
+<p class="param-item"><code>asOfDate</code> DATE 类型。市场数据基准日或估值参考日期。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。</span></p>
+<p class="param-item"><code>termDates</code> DATE 向量 类型。报价期限对应的到期日期数组。<br><span class="validity-note"><strong>有效性:</strong> 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。</span></p>
 <p class="param-item"><code>payoffTypes</code> STRING 矩阵/向量 类型。与报价值对齐的收益类型矩阵或向量。<br><span class="validity-note"><strong>有效性:</strong> 每个元素必须是以下完整 protobuf 标签之一：<code>CALL</code>, <code>PUT</code>, <code>STRADDLE</code>, <code>STRANGLE</code>, <code>RISK_REVERSAL</code>, <code>BUTTERFLY</code>, <code>ATM_STRADDLE</code>。</span></p>
-<p class="param-item"><code>strikes</code> DOUBLE 矩阵/向量 类型。行权价数组或矩阵。<br><span class="validity-note"><strong>有效性:</strong> 必须有限；价格型标的通常要求非负，利率型标的可为负。包装器仅检查类型/形状。</span></p>
-<p class="param-item"><code>prices</code> DOUBLE 矩阵/向量 类型。期权价格矩阵或报价数组。<br><span class="validity-note"><strong>有效性:</strong> 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；包装器主要检查类型/形状。</span></p>
-<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。</span></p>
+<p class="param-item"><code>strikes</code> DOUBLE 矩阵/向量 类型。行权价数组或矩阵。<br><span class="validity-note"><strong>有效性:</strong> 必须有限；价格型标的通常要求非负，利率型标的可为负。函数仅检查类型/形状。</span></p>
+<p class="param-item"><code>prices</code> DOUBLE 矩阵/向量 类型。期权价格矩阵或报价数组。<br><span class="validity-note"><strong>有效性:</strong> 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；函数主要检查类型/形状。</span></p>
+<p class="param-item"><code>underlying</code> STRING 类型。标的资产、指数、商品或货币对标识。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。</span></p>
 <p class="param-item"><code>handle</code> STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。<br><span class="validity-note"><strong>有效性:</strong> 必须是非空 ObjectCache 键。</span></p>
 <p class="param-item"><code>returnJson</code> BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。<br><span class="validity-note"><strong>有效性:</strong> 必须是 BOOL 标量，仅可为 false 或 true。</span></p></div>
   </details>

@@ -135,7 +135,7 @@ for (cp in compLabels) {
 }
 assert 1, okEnum
 
-// 用例目的：计算日取值晚于债券到期日（maturity 2025-10-10 之后），记录插件/包装器是否校验该关系（不预设抛异常）
+// 用例目的：计算日取值晚于债券到期日（maturity 2025-10-10 之后），记录插件/函数是否校验该关系（不预设抛异常）
 @testing:case="calcYieldToMaturity asOfDate after maturity (behaviour recorded)"
 rLate = caplib::calcYieldToMaturity(2026.01.01, "CONTINUOUS_COMPOUNDING", vanillaBond, "", 99.5, "CLEAN_PRICE", "ANNUAL");
 assert 1, typestr(rLate) != "VOID"

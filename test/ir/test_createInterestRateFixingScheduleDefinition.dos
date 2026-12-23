@@ -69,12 +69,12 @@ for (i in 0..(size(labelEnum)-1)) {
 }
 assert 1, okEnum
 
-// 用例目的：frequencyRatio 传入 0，实测包装器仅检查 INT 类型，记录接受行为
+// 用例目的：frequencyRatio 传入 0，实测函数仅检查 INT 类型，记录接受行为
 @testing:case="createInterestRateFixingScheduleDefinition accepts zero frequencyRatio (no range validation)"
 zeroFrequencyRatio = caplib::createInterestRateFixingScheduleDefinition("X", "X", 0, "IN_ARREAR", 1, "X", "TF_IRFS_ZERO_RATIO", false)
 assert 1, zeroFrequencyRatio == "TF_IRFS_ZERO_RATIO"
 
-// 用例目的：frequencyRatio 传入负值 -1，实测包装器仅检查 INT 类型，记录接受行为
+// 用例目的：frequencyRatio 传入负值 -1，实测函数仅检查 INT 类型，记录接受行为
 @testing:case="createInterestRateFixingScheduleDefinition accepts negative frequencyRatio (no range validation)"
 negativeFrequencyRatio = caplib::createInterestRateFixingScheduleDefinition("X", "X", -1, "IN_ARREAR", 1, "X", "TF_IRFS_NEG_RATIO", false)
 assert 1, negativeFrequencyRatio == "TF_IRFS_NEG_RATIO"
@@ -122,7 +122,7 @@ caplib::createInterestRateFixingScheduleDefinition("CAL_CFETS", "QUARTERLY", 1, 
 @testing:case="createInterestRateFixingScheduleDefinition rejects vector for scalar tag", exception=1
 caplib::createInterestRateFixingScheduleDefinition("CAL_CFETS", "QUARTERLY", 1, "IN_ARREAR", 0, "FOLLOWING", ["TF_IRFS"], false)
 
-// 用例目的：句柄参数 tag 传入空值 string()，实测包装器不校验空值，返回 NULL 字符串句柄
+// 用例目的：句柄参数 tag 传入空值 string()，实测函数不校验空值，返回 NULL 字符串句柄
 @testing:case="createInterestRateFixingScheduleDefinition accepts null tag (no validation, returns null handle)"
 rIrfsNullTag = caplib::createInterestRateFixingScheduleDefinition("CAL_CFETS", "QUARTERLY", 1, "IN_ARREAR", 0, "FOLLOWING", string(), false)
 assert 1, typestr(rIrfsNullTag) == "STRING" && isNull(rIrfsNullTag)

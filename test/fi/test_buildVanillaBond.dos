@@ -204,7 +204,7 @@ caplib::buildVanillaBond(1000000.0, cnyTreasCpnBond200014Template[0], "", [2020.
 caplib::buildVanillaBond(1000000.0, cnyTreasCpnBond200014Template[0], "", 2020.10.10, 123, false)
 
 // 用例目的：startDate 晚于模板对应到期日（模板 2020.10.10 起息、期限 5Y，到期 2025.10.10）——
-// 实测插件/包装器不校验该日期关系、宽松接受，记录实际行为
+// 实测插件/函数不校验该日期关系、宽松接受，记录实际行为
 @testing:case="buildVanillaBond accepts startDate after template maturity (no validation)"
 rVB_SAM = caplib::buildVanillaBond(1000000.0, cnyTreasCpnBond200014Template[0], "", 2026.01.01, "TF_FI_BOND_LATE", false)
 assert 1, typestr(rVB_SAM) != "VOID"

@@ -26,7 +26,7 @@
         <a class="nav-child" href="shared.html#api-reference">Common <span>28</span></a>
         <a class="nav-child" href="fixed-income.html#api-reference">Fixed Income <span>56</span></a>
         <a class="nav-child" href="currency.html#api-reference">Currency <span>35</span></a>
-        <a class="nav-child" href="commodity.html#api-reference">Commodity <span>25</span></a>
+        <a class="nav-child" href="commodity.html#api-reference">Commodity <span>19</span></a><a class="nav-child" href="commodity.html#buildpmyieldcurve">Precious Metal <span>6</span></a>
         <a class="nav-child" href="equity.html#api-reference">Equity <span>36</span></a><a class="nav-child" href="market-risk.html#api-reference">Market Risk <span>4</span></a>
       </div>
     </aside>
@@ -44,7 +44,7 @@
         <div class="domain-grid">
           <a class="domain-tile" href="fixed-income.html"><span>Fixed Income, IR, and Credit</span><strong>56</strong><em>Curves, bonds, swaps, CDS, market data, and risk settings.</em></a>
           <a class="domain-tile" href="currency.html"><span>Foreign Exchange</span><strong>35</strong><em>FX calculators, quote matrices, volatility surfaces, cash products, and option pricing.</em></a>
-          <a class="domain-tile" href="commodity.html"><span>Commodity</span><strong>25</strong><em>Commodity and precious-metal market data, curves, volatility surfaces, and pricing.</em></a>
+          <a class="domain-tile" href="commodity.html"><span>Commodity</span><strong>25</strong><em>Commodity market data, curves, volatility surfaces, and pricing.</em></a><a class="domain-tile" href="commodity.html#buildpmyieldcurve"><span>Precious Metal (PM)</span><strong>PM</strong><em>Precious-metal yield curves, market data, volatility surfaces, and option pricing.</em></a>
           <a class="domain-tile" href="equity.html"><span>Equity</span><strong>36</strong><em>Dividend curves, volatility surfaces, equity instruments, and pricing.</em></a>
           <a class="domain-tile" href="shared.html"><span>Common</span><strong>28</strong><em>Date utilities, common curves, pricing, risk, and scenario settings.</em></a>
 <a class="domain-tile" href="market-risk.html"><span>Market Risk</span><strong>4</strong><em>Historical simulation scenario generators (FX spot/vol) and VaR / Expected Shortfall.</em></a>
@@ -130,13 +130,13 @@ print(zeroRate)</code></pre>
           <li><strong>Cache-class / handle errors</strong>: the handle does not exist, or its protobuf type does not match the interface.</li>
           <li><strong>Parsing / serialization failures</strong>: protobuf parsing or serialization failed.</li>
         </ul>
-        <p>Wrapper-only operations expose no status scalar; every error is observed as an exception. Exception messages carry the <code>[PLUGIN::CAPLIB]</code> prefix.</p>
+        <p>Operations performed locally without a service call expose no status scalar; every error is observed as an exception. Exception messages carry the <code>[PLUGIN::CAPLIB]</code> prefix.</p>
       </section>
 
       <section id="appendix" class="panel">
         <h2>Appendix</h2>
         <h3>Docker and source build</h3>
-        <p>See the <a href="https://github.com/CapRiskTech/caplib-plugin-dolphindb/blob/main/docker/README.md">Docker deployment guide</a>. Source build dependencies and commands are provided with the source repository.</p>
+        <p>Docker quick start (docker/ directory of the distribution repo): <code>bash docker/build.sh --test</code> on Linux/macOS/Git Bash builds, runs, and smoke-tests the image (<code>docker\build.bat --test</code> on Windows); <code>docker run -d -p 8848:8848 --name caplibdolphin caplibdolphin:latest</code> runs a built image; <code>docker logs -f caplibdolphin</code> is the health check (plugin-load messages should appear). Full instructions: <a href="https://github.com/CapRiskTech/caplib-plugin-dolphindb/blob/main/docker/README.md">docker/README.md</a> (also available as a local file in the distribution repo). Source build dependencies and commands are provided with the source repository.</p>
         <h3>License</h3>
         <p>Place `dqlibc.lic` in `~/.dqlib/dqlibc.lic`, `/etc/dqlib/dqlibc.lic`, or beside `libdqlibc.so`. Request a license from <a href="https://www.caprisktech.com">caprisktech.com</a>.</p>
         <h3>FAQ</h3>

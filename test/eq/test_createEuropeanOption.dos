@@ -101,7 +101,7 @@ for (ut in ["SPOT", "FUTURE", "FORWARD"]) {
 }
 assert 1, ok
 
-// 用例目的：参数 strike 传入0，记录实际行为（文档：strike 非负；包装器通常仅检查类型）
+// 用例目的：参数 strike 传入0，记录实际行为（文档：strike 非负；函数通常仅检查类型）
 @testing:case="createEuropeanOption strike zero boundary"
 result = caplib::createEuropeanOption("CALL", 0.0, 2020.08.19, 2020.08.20, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_EO_strike0", false)
 assert 1, typestr(result) != "VOID"
@@ -119,7 +119,7 @@ caplib::createEuropeanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.20, 1e
 // 第三轮 review gap-fill：delivery 早于 expiry 的日期先后关系
 // ----------------------------------------------------------------------------
 
-// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createEuropeanOption delivery before expiry (no validation)"
 result = caplib::createEuropeanOption("CALL", underlyingPrice, 2020.08.19, 2020.08.18, 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_EO_dbe", false)
 assert 1, typestr(result) != "VOID"

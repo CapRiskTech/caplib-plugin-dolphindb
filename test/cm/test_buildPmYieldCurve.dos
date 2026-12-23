@@ -154,11 +154,11 @@ caplib::buildPmYieldCurve(2019.09.04, pmParRateCurve, usdDepoCurve, pmCashTempla
 // Review gap-fill: null-vector / boundary / enum / handle-type coverage
 // ----------------------------------------------------------------------------
 
-// 用例目的：对照评审要求补齐的边界/空值用例（实测插件宽松接受、不抛异常——记录实际行为）
+// 用例目的：spotPrice 传入零或负值，验证插件的正有限值校验（实测抛出异常，预期：抛异常）
 @testing:case="buildPmYieldCurve rejects zero spotPrice", exception=1
 caplib::buildPmYieldCurve(2019.09.04, pmParRateCurve, usdDepoCurve, pmCashTemplate, 0.0, 0, "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "ZERO_RATE", "XAU_XAUUSD", 1.0e-4, "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", "TF_XAU_YIELD", false)
 
-// 用例目的：对照评审要求补齐的边界/空值用例（实测插件宽松接受、不抛异常——记录实际行为）
+// 用例目的：spotPrice 传入零或负值，验证插件的正有限值校验（实测抛出异常，预期：抛异常）
 @testing:case="buildPmYieldCurve rejects negative spotPrice", exception=1
 caplib::buildPmYieldCurve(2019.09.04, pmParRateCurve, usdDepoCurve, pmCashTemplate, -1.0, 0, "ACT_365_FIXED", "LINEAR_INTERP", "FLAT_EXTRAP", "ZERO_RATE", "XAU_XAUUSD", 1.0e-4, "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", "TF_XAU_YIELD", false)
 

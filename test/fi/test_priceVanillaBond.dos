@@ -263,7 +263,7 @@ caplib::priceVanillaBond(fiMktData[0], asOfDate, fiMktData[0], pricingSettings, 
 @testing:case="priceVanillaBond rejects wrong type for returnJson", exception=1
 caplib::priceVanillaBond(vanillaBond, asOfDate, fiMktData[0], pricingSettings, fiRisk[0], "", "", "bad")
 
-// 用例目的：估值日取值晚于债券到期日（maturity 2025-10-10 之后），记录插件/包装器是否校验该关系（不预设抛异常）
+// 用例目的：估值日取值晚于债券到期日（maturity 2025-10-10 之后），记录插件/函数是否校验该关系（不预设抛异常）
 @testing:case="priceVanillaBond pricing date after maturity (behaviour recorded)"
 rLate = caplib::priceVanillaBond(vanillaBond, 2026.01.01, fiMktData[0], pricingSettings, fiRisk[0], "", "", true);
 assert 1, true

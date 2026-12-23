@@ -153,7 +153,7 @@ assert 1, typestr(result) != "VOID"
 @testing:case="createFloatingLegDefinition rejects wrong type for returnJson", exception=1
 caplib::createFloatingLegDefinition("CNY", iborIndex[0], "CAL_CFETS", ["CAL_CFETS"], "QUARTERLY", "QUARTERLY", "ACT_360", "NO_DISCOUNT", "STANDARD", false, "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING", "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "TF_IR_FLOATING_LEG_RJ", "bad")
 
-// 用例目的：refIndex 传入未创建句柄字符串，实测文档所述「包装器不校验句柄成员资格」、宽松接受——记录实际行为
+// 用例目的：refIndex 传入未创建句柄字符串，实测文档所述「函数不校验句柄成员资格」、宽松接受——记录实际行为
 @testing:case="createFloatingLegDefinition accepts nonexistent refIndex handle (no membership validation)"
 nrR = caplib::createFloatingLegDefinition("CNY", "NONEXISTENT_IBOR_HANDLE", "CAL_CFETS", ["CAL_CFETS"], "QUARTERLY", "QUARTERLY", "ACT_360", "NO_DISCOUNT", "STANDARD", false, "MODIFIED_FOLLOWING", "INITIAL", "LONG", 0, "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING", "IN_ADVANCE", -1, "INVALID_NOTIONAL_EXCHANGE", "TF_IR_FLOATING_LEG", true)
 assert 1, typestr(nrR) != "VOID"

@@ -177,7 +177,7 @@ caplib::buildIrSingleCurrencyCurve(irAsOfDate, [irCurveName], [cbs[0]], [bpc[0]]
 rzs = caplib::buildIrSingleCurrencyCurve(irAsOfDate, [irCurveName], [cbs[0]], [bpc[0]], "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", [], "BOOTSTRAPPING_METHOD", false, 0.0, "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", ["TF_IR_BUILT_CURVE"], "TF_IR_BUILT_Z", true)
 assert 1, typestr(rzs) != "VOID"
 
-// 用例目的：asOfDate 晚于平价曲线最后期限（2026.01.01 晚于 3Y 支柱），文档注明包装器不检查此关系；
+// 用例目的：asOfDate 晚于平价曲线最后期限（2026.01.01 晚于 3Y 支柱），文档注明函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常；
 // 实测插件宽松接受，固定回归预期为接受
 @testing:case="buildIrSingleCurrencyCurve accepts late asOfDate (wrapper does not check)"
 rss = caplib::buildIrSingleCurrencyCurve(2026.01.01, [irCurveName], [cbs[0]], [bpc[0]], "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", [], "BOOTSTRAPPING_METHOD", false, 1.0e-4, "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", ["TF_IR_BUILT_CURVE"], "TF_IR_BUILT_LATE", true)
@@ -237,7 +237,7 @@ caplib::buildIrSingleCurrencyCurve(irAsOfDate, [irCurveName], [cbs[0]], [bpc[0],
 @testing:case="buildIrSingleCurrencyCurve rejects targetCurveHandles length mismatch", exception=1
 caplib::buildIrSingleCurrencyCurve(irAsOfDate, [irCurveName], [cbs[0]], [bpc[0]], "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", [], "BOOTSTRAPPING_METHOD", false, 1.0e-4, "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", ["TF_IR_BUILT_CURVE", "EXTRA"], "TF_IR_BUILT", true)
 
-// 用例目的：dayCountConvention 枚举逐值验证 —— 文档合法取值逐一调用，均断言非空（预期：接受）
+// 用例目的：dayCountConvention 枚举逐值验证 —— 除单独覆盖的 ONE_ONE、BUSINESS_252（预期拒绝）外，其余文档标签逐一调用并断言非空（预期：接受）
 @testing:case="buildIrSingleCurrencyCurve dayCountConvention=ACT_360 accepted"
 r3_dcc_1 = caplib::buildIrSingleCurrencyCurve(irAsOfDate, [irCurveName], [cbs[0]], [bpc[0]], "ACT_360", "CONTINUOUS_COMPOUNDING", "ANNUAL", [], "BOOTSTRAPPING_METHOD", false, 1.0e-4, "CENTRAL_DIFFERENCE_METHOD", "SINGLE_THREADING_MODE", ["TF_IR_BUILT_CURVE"], "TF_IR_BUILT", true)
 assert 1, typestr(r3_dcc_1) != "VOID"

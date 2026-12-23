@@ -124,7 +124,7 @@ assert 1, okEnum
 @testing:case="createIrParRateCurve rejects wrong type for returnJson", exception=1
 caplib::createIrParRateCurve(irAsOfDate, "CNY", irCurveName, [iborIndex[0], irCurveName, irCurveName], ["DEPOSIT", "IR_VANILLA_SWAP", "IR_VANILLA_SWAP"], ["3M", "6M", "1Y"], [100.0, 100.0, 100.0], [0.023, 0.024, 0.026], "TF_IR_PAR", "bad")
 
-// 用例目的：asOfDate 取晚于工具到期/结束日，文档说明包装器不检查此关系，记录实际行为
+// 用例目的：asOfDate 取晚于工具到期/结束日，文档说明函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常，记录实际行为
 @testing:case="createIrParRateCurve asOfDate later than maturity (wrapper does not check)"
 resLatePRC = caplib::createIrParRateCurve(2099.12.31, "CNY", irCurveName, [iborIndex[0]], ["DEPOSIT"], ["3M"], [100.0], [0.023], "TF_IR_PAR_LATE", true)
 assert 1, resLatePRC[0] == "TF_IR_PAR_LATE"

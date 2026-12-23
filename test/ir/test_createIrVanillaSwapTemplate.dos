@@ -97,7 +97,7 @@ for (i in 0..(size(labelEnum)-1)) {
 }
 assert 1, okEnum
 
-// 用例目的：startDelay 传负 INT，实测包装器不校验非负范围，记录接受行为
+// 用例目的：startDelay 传负 INT，实测函数不校验非负范围，记录接受行为
 @testing:case="createIrVanillaSwapTemplate accepts negative INT startDelay (no range validation)"
 negDelayResult = caplib::createIrVanillaSwapTemplate("TF_SWTPL_NEG", -1, irFixedLeg[0], irFloatingLeg[0], "SPOTSTART", false)
 assert 1, negDelayResult == "TF_SWTPL_NEG"

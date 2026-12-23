@@ -197,7 +197,7 @@ r1 = caplib::calcFixedCpnBondParRate(asOfDate, vanillaBond, cnyTreasStdCfets[0],
 r2 = caplib::calcFixedCpnBondParRate(asOfDate, vanillaBond, cnyTreasStdCfets[0], cnyMtnAaaSprdStdCfets[0]);
 assert 1, max(abs(r1 - r2)) < 1.0e-12
 
-// 用例目的：计算日取值晚于债券到期日（maturity 2025-10-10 之后），记录插件/包装器是否校验该关系（不预设抛异常）
+// 用例目的：计算日取值晚于债券到期日（maturity 2025-10-10 之后），记录插件/函数是否校验该关系（不预设抛异常）
 @testing:case="calcFixedCpnBondParRate asOfDate after maturity (behaviour recorded)"
 rLate = caplib::calcFixedCpnBondParRate(2026.01.01, vanillaBond, cnyTreasStdCfets[0], cnyMtnAaaSprdStdCfets[0]);
 assert 1, true

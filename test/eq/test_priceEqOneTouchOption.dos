@@ -230,7 +230,7 @@ caplib::priceEqOneTouchOption(xinst, asOfDate, mktData[0], bsmAnalyticalSettings
 @testing:case="priceEqOneTouchOption rejects wrong object type for scnSettingsHandle", exception=1
 caplib::priceEqOneTouchOption(xinst, asOfDate, mktData[0], bsmAnalyticalSettings, eqNoRisk[0], xinst, "", true)
 
-// 用例目的：asOfDate 晚于到期日，记录实际行为（文档注包装器不检查此关系，故用普通用例）
+// 用例目的：asOfDate 晚于到期日，记录实际行为（文档注函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常，故用普通用例）
 @testing:case="priceEqOneTouchOption asOfDate after expiry"
 observeResult = caplib::priceEqOneTouchOption(xinst, 2027.01.01, mktData[0], bsmAnalyticalSettings, eqNoRisk[0], "", "", true)
 assert 1, true

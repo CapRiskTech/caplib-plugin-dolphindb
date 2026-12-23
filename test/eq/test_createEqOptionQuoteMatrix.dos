@@ -211,17 +211,17 @@ caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, 
 narrowPrices = [quotePrices[0][0:14], quotePrices[1][0:14], quotePrices[2][0:14]]
 caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, quoteTermDates[0:3], quotePayoffTypes[0:3], narrowPrices, quoteStrikes[0:3], underlying, "f_eqoq", false)
 
-// 用例目的：asOfDate 晚于 termDates 最后期限，验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：asOfDate 晚于 termDates 最后期限，验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createEqOptionQuoteMatrix asOfDate after termDates (no validation)"
 result = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", 2020.10.01, quoteTermDates, quotePayoffTypes, quotePrices, quoteStrikes, underlying, "f_eqoq_ao", false)
 assert 1, typestr(result) != "VOID"
 
-// 用例目的：termDates 非递增（倒序），验证排序校验（文档注明包装器不检查，实测记录行为）
+// 用例目的：termDates 非递增（倒序），验证排序校验（文档注明函数不检查，实测记录行为）
 @testing:case="createEqOptionQuoteMatrix non-increasing termDates (no validation)"
 result = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, [2020.09.23, 2020.06.24, 2020.03.25, 2020.02.26], quotePayoffTypes, quotePrices, quoteStrikes, underlying, "f_eqoq_ni", false)
 assert 1, typestr(result) != "VOID"
 
-// 用例目的：termDates 含重复日期，验证唯一性校验（文档注明包装器不检查，实测记录行为）
+// 用例目的：termDates 含重复日期，验证唯一性校验（文档注明函数不检查，实测记录行为）
 @testing:case="createEqOptionQuoteMatrix duplicate termDates (no validation)"
 result = caplib::createEqOptionQuoteMatrix("EUROPEAN", "SPOT_UNDERLYING_TYPE", asOfDate, [2020.02.26, 2020.02.26, 2020.06.24, 2020.09.23], quotePayoffTypes, quotePrices, quoteStrikes, underlying, "f_eqoq_dup", false)
 assert 1, typestr(result) != "VOID"

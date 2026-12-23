@@ -110,7 +110,7 @@ caplib::createCdsPricingSettings(currency, 0, 1, true, "TAYLOR", "HALFDAYBIAS", 
 // Review round-3 gap-fill: name/tag 校验 / 枚举逐值
 // ----------------------------------------------------------------------------
 
-// 用例目的：参数 name 传入空值 —— 实测包装器宽松接受并返回句柄，记录实际行为
+// 用例目的：参数 name 传入空值 —— 实测函数宽松接受并返回句柄，记录实际行为
 @testing:case="createCdsPricingSettings accepts null name (no validation)"
 rCpsR3NmN = caplib::createCdsPricingSettings(currency, 0, 1, 0, "TAYLOR", "HALFDAYBIAS", "PIECEWISE", string(), "TF_CDSPS_R3_NMN", false)
 assert 1, typestr(rCpsR3NmN) != "VOID"

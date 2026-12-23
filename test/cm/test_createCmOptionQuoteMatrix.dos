@@ -352,20 +352,20 @@ assert 1, isHandleJson(rNullU, "TF_CM_OQ_NULLU")
 caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate, termDates, payoffTypes, strikes, prices, underlying, "TF_CM_OQ", "bad")
 
 // 用例目的：asOfDate（2021.01.01）晚于 termDates 中最晚到期日（2020.09.11）。
-// 文档说明日期先后关系不由包装器检查 —— 实测服务层也不校验该关系、正常创建报价矩阵
+// 文档说明日期先后关系不由函数检查 —— 实测服务层也不校验该关系、正常创建报价矩阵
 //（宽松行为，记录实际行为，不抛异常）
 @testing:case="createCmOptionQuoteMatrix accepts asOfDate after termDates (no service-level validation)"
 rLate = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", 2021.01.01, termDates, payoffTypes, strikes, prices, underlying, "TF_CM_OQ_LATE", true)
 assert 1, isHandleJson(rLate, "TF_CM_OQ_LATE")
 
-// 用例目的：termDates 非递增（前两个日期交换）。文档说明排序关系不由包装器检查
+// 用例目的：termDates 非递增（前两个日期交换）。文档说明排序关系不由函数检查
 // —— 实测服务层也不校验该关系、正常创建报价矩阵（宽松行为，记录实际行为，不抛异常）
 termDatesUnsorted = [2020.04.13, 2020.03.12, 2020.05.12, 2020.06.12, 2020.07.10, 2020.08.12, 2020.09.11]
 @testing:case="createCmOptionQuoteMatrix accepts non-increasing termDates (no service-level validation)"
 rUnsorted = caplib::createCmOptionQuoteMatrix("AMERICAN", "FUTURE_UNDERLYING_TYPE", asOfDate, termDatesUnsorted, payoffTypes, strikes, prices, underlying, "TF_CM_OQ_UNSORTED", true)
 assert 1, isHandleJson(rUnsorted, "TF_CM_OQ_UNSORTED")
 
-// 用例目的：termDates 包含重复日期（第二个期限与第一个相同）。文档说明排序关系不由包装器检查
+// 用例目的：termDates 包含重复日期（第二个期限与第一个相同）。文档说明排序关系不由函数检查
 // —— 实测服务层也不校验该关系、正常创建报价矩阵（宽松行为，记录实际行为，不抛异常）
 termDatesDup = [2020.03.12, 2020.03.12, 2020.05.12, 2020.06.12, 2020.07.10, 2020.08.12, 2020.09.11]
 @testing:case="createCmOptionQuoteMatrix accepts duplicate termDates (no service-level validation)"

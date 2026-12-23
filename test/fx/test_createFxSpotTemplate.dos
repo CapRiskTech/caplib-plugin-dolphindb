@@ -99,7 +99,7 @@ caplib::createFxSpotTemplate("EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", [calEuta,
 rSpotT_z = caplib::createFxSpotTemplate("EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", [calEuta, calGblo], 0, true)
 assert 1, typestr(rSpotT_z) != "VOID"
 
-// 用例目的：参数 spotDelay 传负整数 -1 → 真正命中负边界（而非因 DOUBLE 类型报类型错误）——实测包装器宽松接受、非负校验不强制，记录实际行为
+// 用例目的：参数 spotDelay 传负整数 -1 → 真正命中负边界（而非因 DOUBLE 类型报类型错误）——实测函数宽松接受、非负校验不强制，记录实际行为
 @testing:case="createFxSpotTemplate accepts negative spotDelay (no validation)"
 rSpotT_n = caplib::createFxSpotTemplate("EURUSD_SPOT_TPL", "EURUSD", "FOLLOWING", [calEuta, calGblo], -1, true)
 assert 1, typestr(rSpotT_n) != "VOID"

@@ -74,16 +74,12 @@ caplib::createDepoTemplate("TF_DEPO", "CNY", [string(), string(), string()], 0, 
 caplib::createDepoTemplate("TF_DEPO", "CNY", take(string, 0), 0, "ACT_360", "MODIFIED_FOLLOWING", 0, "FOLLOWING", "SPOTSTART", false)
 
 // ----------------------------------------------------------------------------
-// 用例目的：参数 startDelay 传入零值，验证数值边界校验。
-// 前置 currency 由错误的数值 0 修正为合法 "CNY"，使校验命中 startDelay（预期：抛异常）
-// 用例目的：createDepoTemplate rejects zero startDelay —— 实测插件不校验、宽松接受，记录实际行为
+// 用例目的：createDepoTemplate 的 startDelay 传零值 —— 实测插件不校验正负边界、宽松接受，记录实际行为
 @testing:case="accepts zero startDelay (no validation)"
 rT_startDelay = caplib::createDepoTemplate("TF_DEPO", "CNY", "CAL_CFETS", 0, "ACT_360", "MODIFIED_FOLLOWING", 0, "FOLLOWING", "SPOTSTART", false);
 assert 1, typestr(rT_startDelay) != "VOID"
 
-// 用例目的：参数 startDelay 传入负值，验证数值边界校验。
-// 前置 currency 由错误的数值 -1 修正为合法 "CNY"，startDelay 由 0 修正为目标负值 -1，使校验命中 startDelay（预期：抛异常）
-// 用例目的：createDepoTemplate rejects negative startDelay —— 实测插件不校验、宽松接受，记录实际行为
+// 用例目的：createDepoTemplate 的 startDelay 传负值 —— 实测插件不校验正负边界、宽松接受，记录实际行为
 @testing:case="accepts negative startDelay (no validation)"
 rT_startDelay = caplib::createDepoTemplate("TF_DEPO", "CNY", "CAL_CFETS", -1, "ACT_360", "MODIFIED_FOLLOWING", 0, "FOLLOWING", "SPOTSTART", false);
 assert 1, typestr(rT_startDelay) != "VOID"
@@ -114,6 +110,10 @@ caplib::createDepoTemplate("TF_DEPO", "CNY", "CAL_CFETS", 0, "ACT_360", "MODIFIE
 // 用例目的：参数 startDelay 传入错误类型（字符串而非 INT），验证类型校验（预期：抛异常）
 @testing:case="createDepoTemplate rejects wrong type for startDelay", exception=1
 caplib::createDepoTemplate("TF_DEPO", "CNY", "CAL_CFETS", "1", "ACT_360", "MODIFIED_FOLLOWING", 0, "FOLLOWING", "SPOTSTART", false)
+
+// 用例目的：startDelay 传 STRING 期限 "2D"，即使其余参数合法也因类型不符抛异常（预期：抛异常）
+@testing:case="createDepoTemplate rejects STRING period for startDelay", exception=1
+caplib::createDepoTemplate("TF_DEPO", "CNY", "CAL_CFETS", "2D", "ACT_360", "MODIFIED_FOLLOWING", 0, "FOLLOWING", "SPOTSTART", false)
 
 // 用例目的：参数 startDelay 传入对应类型的空值，验证空值校验（预期：抛异常）
 @testing:case="createDepoTemplate rejects null startDelay", exception=1

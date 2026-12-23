@@ -276,19 +276,19 @@ caplib::buildBondYieldCurve(asOfDate, cnyTreasBuildSettings[0], "TF_FI_YC", parC
 // ----------------------------------------------------------------------------
 
 // 用例目的：asOfDate 与 parCurveHandle 所引用平价曲线的 asOfDate 不一致（晚一天，仍早于全部期限）——
-// 实测插件/包装器不校验该关系、宽松接受，记录实际行为
+// 实测插件/函数不校验该关系、宽松接受，记录实际行为
 @testing:case="buildBondYieldCurve accepts asOfDate differing from par curve asOfDate (no validation)"
 rBycA1 = caplib::buildBondYieldCurve(2021.07.23, cnyTreasBuildSettings[0], "TF_FI_YC", parCnyTreasStdCfets[0], "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", "BOOTSTRAPPING_METHOD", 0, "", "TF_FI_YC_R3_A1", true)
 assert 1, typestr(rBycA1) != "VOID"
 
 // 用例目的：asOfDate 晚于平价曲线中最短期限债券的到期日（1M 债券 2021.08.22 到期）——
-// 实测插件/包装器不校验该关系、宽松接受，记录实际行为
+// 实测插件/函数不校验该关系、宽松接受，记录实际行为
 @testing:case="buildBondYieldCurve accepts asOfDate after shortest maturity (no validation)"
 rBycA2 = caplib::buildBondYieldCurve(2021.09.15, cnyTreasBuildSettings[0], "TF_FI_YC", parCnyTreasStdCfets[0], "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", "BOOTSTRAPPING_METHOD", 0, "", "TF_FI_YC_R3_A2", true)
 assert 1, typestr(rBycA2) != "VOID"
 
 // 用例目的：asOfDate 晚于平价曲线全部期限（最长期限 30Y，2051.07.22 到期）——
-// 实测插件/包装器不校验该关系、宽松接受，记录实际行为
+// 实测插件/函数不校验该关系、宽松接受，记录实际行为
 @testing:case="buildBondYieldCurve accepts asOfDate after all maturities (no validation)"
 rBycA3 = caplib::buildBondYieldCurve(2052.07.23, cnyTreasBuildSettings[0], "TF_FI_YC", parCnyTreasStdCfets[0], "ACT_365_FIXED", "CONTINUOUS_COMPOUNDING", "ANNUAL", "BOOTSTRAPPING_METHOD", 0, "", "TF_FI_YC_R3_A3", true)
 assert 1, typestr(rBycA3) != "VOID"

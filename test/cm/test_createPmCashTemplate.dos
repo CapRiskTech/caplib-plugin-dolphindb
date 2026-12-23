@@ -37,9 +37,13 @@ caplib::createPmCashTemplate("X", 1, "X", "X", "X", false, 1)
 @testing:case="createPmCashTemplate rejects wrong type for instName", exception=1
 caplib::createPmCashTemplate(1, 1, "X", "X", "X", false)
 
-// 用例目的：参数 startDelay 传入错误类型（如该传数值的传字符串），验证类型校验（预期：抛异常）
+// 用例目的：其余参数均使用合法值，仅将 startDelay 传为 STRING "1"，验证 INT 类型校验（预期：抛异常）
 @testing:case="createPmCashTemplate rejects wrong type for startDelay", exception=1
-caplib::createPmCashTemplate("X", "1", "X", "X", "X", false)
+caplib::createPmCashTemplate("XAUUSD", "1", "FOLLOWING", ["CAL_GBLO"], "ACT_360", false)
+
+// 用例目的：startDelay 传 STRING 期限 "2D"，即使其余参数合法也因类型不符抛异常（预期：抛异常）
+@testing:case="createPmCashTemplate rejects STRING period for startDelay", exception=1
+caplib::createPmCashTemplate("XAUUSD", "2D", "FOLLOWING", ["CAL_GBLO"], "ACT_360", false)
 
 // 用例目的：参数 deliveryDayConvention 传入错误类型（如该传数值的传字符串），验证类型校验（预期：抛异常）
 @testing:case="createPmCashTemplate rejects wrong type for deliveryDayConvention", exception=1
@@ -61,9 +65,7 @@ caplib::createPmCashTemplate(instName="X", startDelay=1, deliveryDayConvention="
 @testing:case="createPmCashTemplate optional returnJson null uses default"
 result = caplib::createPmCashTemplate("XAUUSD", 2, "FOLLOWING", ["CAL_GBLO"], "ACT_360", bool())
 assert 1, typestr(result) == "STRING" && result == "XAUUSD"
-// 用例目的：参数 startDelay 传入负值，验证数值边界校验（预期：抛异常）。
-// 传 INT -1（而非 DOUBLE -1.0），真正命中负 INT 边界，避免因类型错误而抛。
-// 用例目的：startDelay 传负整数 -1 —— 实测插件不校验、宽松接受，记录实际行为
+// 用例目的：startDelay 传 INT -1（而非 DOUBLE -1.0），实测插件不校验正负边界、宽松接受，记录实际行为
 @testing:case="accepts createPmCashTemplate negative startDelay (no validation)"
 rCT_NS = caplib::createPmCashTemplate("XAUUSD", -1, "FOLLOWING", ["CAL_GBLO"], "ACT_360", false)
 assert 1, typestr(rCT_NS) != "VOID"
@@ -72,7 +74,7 @@ assert 1, typestr(rCT_NS) != "VOID"
 // Review gap-fill: null-vector / boundary / enum / handle-type coverage
 // ----------------------------------------------------------------------------
 
-// 用例目的：对照评审要求补齐的边界/空值用例（实测插件宽松接受、不抛异常——记录实际行为）
+// 用例目的：日历向量全部为空值，验证插件的空值校验（实测抛出异常，预期：抛异常）
 @testing:case="createPmCashTemplate rejects all-null vector calendars", exception=1
 caplib::createPmCashTemplate("AU_CASH", 0, "FOLLOWING", [string(), string(), string()], "ACT_365_FIXED", true)
 

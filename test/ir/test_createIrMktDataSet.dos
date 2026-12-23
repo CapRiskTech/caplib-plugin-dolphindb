@@ -110,7 +110,7 @@ caplib::createIrMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], ["TF_NO_SUCH_CUR
 @testing:case="createIrMktDataSet rejects wrong type for returnJson", exception=1
 caplib::createIrMktDataSet(irAsOfDate, irCurve, [iborIndex[0]], [irCurve], "TF_IRMKT", "bad")
 
-// 用例目的：asOfDate 晚于曲线结束日，文档说明包装器不检查此关系，记录实际行为
+// 用例目的：asOfDate 晚于曲线结束日，文档说明函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常，记录实际行为
 @testing:case="createIrMktDataSet asOfDate later than curve stop (wrapper does not check)"
 resLateMkt = caplib::createIrMktDataSet(2099.12.31, irCurve, [iborIndex[0]], [irCurve], "TF_IRMKT_LATE", false)
 assert 1, typestr(resLateMkt) != "VOID"

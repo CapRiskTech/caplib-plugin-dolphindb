@@ -53,12 +53,12 @@ caplib::createIrCurveRiskSettings(delta=false, gamma=false, curvature=false, shi
 @testing:case="createIrCurveRiskSettings optional returnJson null uses default"
 result = caplib::createIrCurveRiskSettings(1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 1.0e-4, 0, "TF_IRCR", bool())
 assert 1, typestr(result) != "VOID"
-// 用例目的：参数 scaling 传入0，文档注明「包装器仅检查 DOUBLE 类型」、对边界拿不准——用普通用例记录实际行为
+// 用例目的：参数 scaling 传入0，文档注明「函数仅检查 DOUBLE 类型」、对边界拿不准——用普通用例记录实际行为
 @testing:case="createIrCurveRiskSettings zero scaling records (wrapper checks DOUBLE type only)"
 try { caplib::createIrCurveRiskSettings(1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, 0.0, 0, "TF_IRCR", false); okSZ = true; } catch(ex) { okSZ = false; }
 assert 1, true
 
-// 用例目的：参数 scaling 传入负值 -1.0，文档注明「包装器仅检查 DOUBLE 类型」、对边界拿不准——用普通用例记录实际行为
+// 用例目的：参数 scaling 传入负值 -1.0，文档注明「函数仅检查 DOUBLE 类型」、对边界拿不准——用普通用例记录实际行为
 @testing:case="createIrCurveRiskSettings negative scaling records (wrapper checks DOUBLE type only)"
 try { caplib::createIrCurveRiskSettings(1, 1, 1, 1.0e-4, 5.0e-3, 0, 1, -1.0, 0, "TF_IRCR", false); okSN = true; } catch(ex) { okSN = false; }
 assert 1, true

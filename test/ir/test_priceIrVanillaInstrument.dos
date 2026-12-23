@@ -239,7 +239,7 @@ assert 1, typestr(rPIVI_scnT) != "VOID"
 @testing:case="priceIrVanillaInstrument rejects wrong type for returnJson", exception=1
 caplib::priceIrVanillaInstrument(irSwap, irAsOfDate, irMktData[0], irPricingSettings, irRisk[0], "", "", "bad")
 
-// 用例目的：asOfDate 晚于到期日（irSwap 到期 2023.03.07）。文档称「不得晚于结束/到期/交割/结算日，包装器不检查此关系」；
+// 用例目的：asOfDate 晚于到期日（irSwap 到期 2023.03.07）。文档称「不得晚于结束/到期/交割/结算日，函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常」；
 // 是否抛异常由下游决定，用普通用例记录实际行为。
 @testing:case="priceIrVanillaInstrument asOfDate after maturity (doc: not checked)"
 lateRes = caplib::priceIrVanillaInstrument(irSwap, 2024.03.08, irMktData[0], irPricingSettings, irRisk[0], "", "", true)

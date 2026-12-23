@@ -122,7 +122,7 @@ caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY
 // Review round-3 gap-fill: 日期关联 / 各参数异常与边界 / 枚举逐值
 // ----------------------------------------------------------------------------
 
-// 用例目的：issueDate 晚于 maturity —— 文档要求发行日不得晚于到期日并注明包装器不检查该关系，实测宽松接受不抛异常，记录实际行为
+// 用例目的：issueDate 晚于 maturity —— 文档要求发行日不得晚于到期日并注明函数不检查该关系，实测宽松接受不抛异常，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts issueDate later than maturity (no date validation)"
 rCdsR3Issue = caplib::buildCreditDefaultSwap(1000000.0, currency, 2030.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_ISSUE", false)
 assert 1, typestr(rCdsR3Issue) != "VOID"
@@ -139,22 +139,22 @@ caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, "bad", "PAY", "C
 @testing:case="buildCreditDefaultSwap rejects vector for scalar maturity", exception=1
 caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, [2024.06.20], "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS", false)
 
-// 用例目的：参数 protectionLegReferencePrice 传入 0 —— 文档要求严格为正但包装器仅检查类型，实测宽松接受，记录实际行为
+// 用例目的：参数 protectionLegReferencePrice 传入 0 —— 文档要求严格为正但函数仅检查类型，实测宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts zero protectionLegReferencePrice (no validation)"
 rCdsR3Rp0 = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 0.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_RP0", false)
 assert 1, typestr(rCdsR3Rp0) != "VOID"
 
-// 用例目的：参数 protectionLegReferencePrice 传入负值 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 protectionLegReferencePrice 传入负值 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts negative protectionLegReferencePrice (no validation)"
 rCdsR3RpN = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", -1.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_RPN", false)
 assert 1, typestr(rCdsR3RpN) != "VOID"
 
-// 用例目的：参数 protectionLegLeverage 传入 0 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 protectionLegLeverage 传入 0 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts zero protectionLegLeverage (no validation)"
 rCdsR3Lev0 = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 0.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_LEV0", false)
 assert 1, typestr(rCdsR3Lev0) != "VOID"
 
-// 用例目的：参数 protectionLegLeverage 传入负值 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 protectionLegLeverage 传入负值 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts negative protectionLegLeverage (no validation)"
 rCdsR3LevN = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, -1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_LEVN", false)
 assert 1, typestr(rCdsR3LevN) != "VOID"
@@ -167,12 +167,12 @@ caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY
 @testing:case="buildCreditDefaultSwap rejects null protectionLegLeverage", exception=1
 caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, double(), "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS", false)
 
-// 用例目的：参数 protectionLegRecoveryRate 传入低于业务下界 0 的 -0.1 —— 文档业务范围为 [0,1] 但包装器仅检查类型，实测宽松接受，记录实际行为
+// 用例目的：参数 protectionLegRecoveryRate 传入低于业务下界 0 的 -0.1 —— 文档业务范围为 [0,1] 但函数仅检查类型，实测宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts protectionLegRecoveryRate below 0 (no business range validation)"
 rCdsR3RecLo = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", -0.1, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_RECLO", false)
 assert 1, typestr(rCdsR3RecLo) != "VOID"
 
-// 用例目的：参数 protectionLegRecoveryRate 传入高于业务上界 1 的 1.5 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 protectionLegRecoveryRate 传入高于业务上界 1 的 1.5 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts protectionLegRecoveryRate above 1 (no business range validation)"
 rCdsR3RecHi = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 1.5, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_RECHI", false)
 assert 1, typestr(rCdsR3RecHi) != "VOID"
@@ -187,12 +187,12 @@ assert 1, typestr(rCdsR3RecB0) != "VOID"
 rCdsR3RecB1 = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 1.0, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_RECB1", false)
 assert 1, typestr(rCdsR3RecB1) != "VOID"
 
-// 用例目的：参数 couponRate 传入 0 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 couponRate 传入 0 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts zero couponRate (no validation)"
 rCdsR3Cpn0 = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, 0.0, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_CPN0", false)
 assert 1, typestr(rCdsR3Cpn0) != "VOID"
 
-// 用例目的：参数 couponRate 传入负值 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 couponRate 传入负值 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts negative couponRate (no validation)"
 rCdsR3CpnN = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, -0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_CPNN", false)
 assert 1, typestr(rCdsR3CpnN) != "VOID"
@@ -209,17 +209,17 @@ caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY
 @testing:case="buildCreditDefaultSwap rejects null calendars", exception=1
 caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", string(), 0.01, 0, "TF_CDS_NAME", "TF_CDS", false)
 
-// 用例目的：参数 upfrontRate 传入 0 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 upfrontRate 传入 0 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts zero upfrontRate (no validation)"
 rCdsR3Up0 = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.0, 0, "TF_CDS_NAME", "TF_CDS_R3_UP0", false)
 assert 1, typestr(rCdsR3Up0) != "VOID"
 
-// 用例目的：参数 upfrontRate 传入负值 —— 实测包装器宽松接受，记录实际行为
+// 用例目的：参数 upfrontRate 传入负值 —— 实测函数宽松接受，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts negative upfrontRate (no validation)"
 rCdsR3UpN = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", -0.01, 0, "TF_CDS_NAME", "TF_CDS_R3_UPN", false)
 assert 1, typestr(rCdsR3UpN) != "VOID"
 
-// 用例目的：参数 name 传入空值 —— 实测包装器宽松接受并返回句柄，记录实际行为
+// 用例目的：参数 name 传入空值 —— 实测函数宽松接受并返回句柄，记录实际行为
 @testing:case="buildCreditDefaultSwap accepts null name (no validation)"
 rCdsR3NmN = caplib::buildCreditDefaultSwap(1000000.0, currency, 2019.06.20, 2024.06.20, "PAY", "CASH", 1.0, 1.0, "SENIOR", 0.4, 0.01, "FLAT_SPREAD", "ACT_360", "QUARTERLY", "MODIFIED_FOLLOWING", "CAL_CFETS", 0.01, 0, string(), "TF_CDS_R3_NMN", false)
 assert 1, typestr(rCdsR3NmN) != "VOID"

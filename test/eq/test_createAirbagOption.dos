@@ -148,7 +148,7 @@ for (ut in ["SPOT", "FUTURE", "FORWARD"]) {
     assert 1, typestr(h) != "VOID"
 }
 
-// 用例目的：barrierValue 传入 0，记录实际行为（包装器通常仅检查类型，预期宽松接受）
+// 用例目的：barrierValue 传入 0，记录实际行为（函数通常仅检查类型，预期宽松接受）
 @testing:case="createAirbagOption barrierValue zero behavior record"
 h = caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.20, underlyingPrice, underlyingPrice*1.05, 1.0, 1.0, underlyingPrice, "DOWN_IN", 0.0, "DISCRETE_OBSERVATION_TYPE", 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_AB_bv0", dailyObsDates, dailyObsValues, dailyObsWeights, false);
 assert 1, typestr(h) != "VOID"
@@ -165,7 +165,7 @@ caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.20, underlyingPrice, unde
 // 第三轮 review gap-fill：日期先后关系 / 行权价关联 / fixing 向量长度与权重行为
 // ----------------------------------------------------------------------------
 
-// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明包装器不检查，实测记录行为）
+// 用例目的：delivery（2020.08.18）早于 expiry（2020.08.19），验证日期先后关系（文档注明函数不检查，实测记录行为）
 @testing:case="createAirbagOption delivery before expiry (no validation)"
 result = caplib::createAirbagOption("CALL", 2020.08.19, 2020.08.18, underlyingPrice, underlyingPrice*1.05, 1.0, 1.0, underlyingPrice, "DOWN_IN", underlyingPrice*0.8, "DISCRETE_OBSERVATION_TYPE", 1e6, "CNY", "SPOT", "CNY", "50ETF.SSE", "f_AB_dbe", dailyObsDates, dailyObsValues, dailyObsWeights, false)
 assert 1, typestr(result) != "VOID"

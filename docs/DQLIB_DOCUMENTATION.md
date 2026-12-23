@@ -23,7 +23,15 @@ Caplib 是面向金融衍生品定价与风险分析的 DolphinDB 插件。插�
 
 ## 版本与发行说明
 
-当前市场版本：**`3.00.5.2`**（适配 DolphinDB Server `3.00.5`）。本插件为**开源 + 免费**（`openSource/isFree/isFreeForCommercial` 均 `true`，见 [License 说明](#license-说明)），随包附带通用的 `dqlibc.lic`。
+当前市场版本：**`3.00.5.3`**（适配 DolphinDB Server `3.00.5`）。本插件为**开源 + 免费**（`openSource/isFree/isFreeForCommercial` 均 `true`，见 [License 说明](#license-说明)），随包附带通用的 `dqlibc.lic`。
+
+### 3.00.5.3
+
+- 完成第四轮 review 文档修订：修复附录 Docker 部署链接，左侧目录补充贵金属（PM）分类，统一期限参数与「函数不自动校验」类表述。
+- 按插件实际校验逻辑更正权益期权参数值域：安全气囊、单/双鲨鱼鳍等的行权价、障碍水平及返金参数，并同步中英文页面。
+- 更正 `createPmCashTemplate`、`createDepoTemplate`、`createCdsTemplate`、`createIrVanillaSwapTemplate` 等 `startDelay` 的类型与符号说明。
+- 补充 `buildPmYieldCurve`、`buildIrSingleCurrencyCurve`、`buildIrCrossCurrencyCurve` 受限枚举及服务端限制说明。
+- 保持 184 个对外接口的位置参数、业务语义和插件计算逻辑不变。
 
 ### 3.00.5.2
 
@@ -110,7 +118,7 @@ go
 caplib::pluginInfo()
 // 预期返回（字典）：
 //   pluginName -> "caplib", openSource -> true, isFree -> true,
-//   isFreeForCommercial -> true, pluginVersion -> "3.00.5.2",
+//   isFreeForCommercial -> true, pluginVersion -> "3.00.5.3",
 //   serverVersion -> "3.00.5", architecture -> "x86",
 //   platform -> "Linux", feature -> "ABI", repositoryUrl -> "..."
 ```
@@ -193,9 +201,9 @@ caplib::calcYearFraction(startDate, endDate, dayCountConvention)
 
 参数
 
-startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-endDate DATE 类型。结束日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+endDate DATE 类型。结束日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。
 
@@ -227,9 +235,9 @@ caplib::createCalendar(calName[, holidays[, specialBusinessDays]])
 
 calName STRING 类型。日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-holidays DATE 或 INT 向量 类型。节假日日期数组。**有效性:** 默认为 空（即不提供节假日）；显式提供时必须是非空且不含空值的 DATE/INT 向量。与特殊工作日向量的长度互相独立；包装器不检查排序或日期先后关系。
+holidays DATE 或 INT 向量 类型。节假日日期数组。**有效性:** 默认为 空（即不提供节假日）；显式提供时必须是非空且不含空值的 DATE/INT 向量。与特殊工作日向量的长度互相独立；函数不检查排序或日期先后关系。
 
-specialBusinessDays DATE 或 INT 向量 类型。特殊工作日日期数组。**有效性:** 默认为 空向量（即不提供特殊工作日）；非空时必须是不含空值的 DATE/INT 向量。包装器不检查排序或日期先后关系。
+specialBusinessDays DATE 或 INT 向量 类型。特殊工作日日期数组。**有效性:** 默认为 空向量（即不提供特殊工作日）；非空时必须是不含空值的 DATE/INT 向量。函数不检查排序或日期先后关系。
 
 返回值
 
@@ -291,13 +299,13 @@ caplib::createDividendCurve(asOfDate, pillarDates, pillarValues, yieldStartDate,
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-pillarValues DOUBLE 向量 类型。曲线节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+pillarValues DOUBLE 向量 类型。曲线节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
-yieldStartDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。
+yieldStartDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；函数不检查先后顺序。
 
 dividendType STRING 类型。股息曲线类型。**有效性:** 可接受值：`CONTINUOUS`, `DISCRETE`。区分大小写。
 
@@ -309,7 +317,7 @@ extrap STRING 类型。外推方法。**有效性:** 可接受值：`FLAT_EXTRAP
 
 compounding STRING 类型。复利约定。**有效性:** 可接受值：`CONTINUOUS_COMPOUNDING`, `DISCRETE_COMPOUNDING`, `SIMPLE_COMPOUNDING`。仅接受所示精确拼写。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -349,11 +357,11 @@ caplib::createVolatilityCurve(asOfDate, pillarDates, vols, dayCountConvention, i
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-vols DOUBLE 向量 类型。波动率节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须非负且有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+vols DOUBLE 向量 类型。波动率节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须非负且有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。
 
@@ -361,7 +369,7 @@ interp STRING 类型。插值方法。**有效性:** 可接受值：`LINEAR_INTE
 
 extrap STRING 类型。外推方法。**有效性:** 可接受值：`FLAT_EXTRAP`, `LINEAR_EXTRAP`。仅接受所示精确拼写。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -400,13 +408,13 @@ caplib::createVolatilitySurface(definitionHandle, asOfDate, volSmileHandles, ter
 
 definitionHandle STRING 类型。波动率曲面定义 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 volSmileHandles STRING 向量 类型。波动率微笑对象 ObjectCache 句柄数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -465,19 +473,19 @@ exerciseType STRING 类型。期权行权风格。**有效性:** 值必须是以
 
 optionUnderlyingType STRING 类型。期权标的类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOT_UNDERLYING_TYPE`, `FUTURE_UNDERLYING_TYPE`。
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-terms STRING 向量 类型。报价期限数组。**有效性:** 每个元素必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，字符串解析不保留负号。
+terms STRING 向量 类型。报价期限数组。**有效性:** 每个元素为「正整数 + 单位」形式的期限字符串，如 `3M`、`1Y`（单位取 `Y/M/W/D` 或完整英文单词）；`ON`/`TN` 特殊期限与省略单位的纯数字（按天计）也被接受，负号、小数或无法识别的期限字符串会被服务端拒绝（报 `Invalid terms period`）。
 
-termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 payoffTypes STRING 矩阵/向量 类型。与报价值对齐的收益类型矩阵或向量。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`CALL`, `PUT`, `STRADDLE`, `STRANGLE`, `RISK_REVERSAL`, `BUTTERFLY`, `ATM_STRADDLE`。
 
-values DOUBLE 矩阵/向量 类型。报价值矩阵或向量。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+values DOUBLE 矩阵/向量 类型。报价值矩阵或向量。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
-strikes DOUBLE 矩阵/向量 类型。行权价数组或矩阵。**有效性:** 必须有限；价格型标的通常要求非负，利率型标的可为负。包装器仅检查类型/形状。
+strikes DOUBLE 矩阵/向量 类型。行权价数组或矩阵。**有效性:** 必须有限；价格型标的通常要求非负，利率型标的可为负。函数仅检查类型/形状。
 
-assetName STRING 类型。资产或标的名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+assetName STRING 类型。资产或标的名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -534,9 +542,9 @@ volType STRING 类型。波动率类型。**有效性:** 识别值：`LOG_NORMAL
 
 wingStrikeType STRING 类型。翼部行权价类型。**有效性:** 识别值：`DELTA`, `RELATIVE_RATIO_STRIKE`, `RELATIVE_SPREAD_STRIKE`, `ABSOLUTE_STRIKE`。不区分大小写。
 
-lower DOUBLE 类型。下界参数。**有效性:** 必须有限且严格小于 *upper*；包装器不检查此关系。
+lower DOUBLE 类型。下界参数。**有效性:** 必须有限且严格小于 *upper*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
-upper DOUBLE 类型。上界参数。**有效性:** 必须有限且严格大于 *lower*；包装器不检查此关系。
+upper DOUBLE 类型。上界参数。**有效性:** 必须有限且严格大于 *lower*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -572,9 +580,9 @@ caplib::createVolSurfBuildSettings(fixedParamIndex, fixedParamValue, handle[, re
 
 参数
 
-fixedParamIndex INT 类型。需要固定的模型参数索引。**有效性:** 必须非负且小于对应数组长度；包装器仅检查 INT 类型。
+fixedParamIndex INT 类型。需要固定的模型参数索引。**有效性:** 必须非负且小于对应数组长度；函数仅检查 INT 类型。
 
-fixedParamValue DOUBLE 类型。固定模型参数取值。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+fixedParamValue DOUBLE 类型。固定模型参数取值。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -608,11 +616,11 @@ caplib::createPricingModelSettings(modelName, asset, calibrated, constantParams,
 
 modelName STRING 类型。定价模型名称。**有效性:** 可接受值：`BLACK_SCHOLES_MERTON`, `BLACK_MODEL`, `BACHELIER_MODEL`, `HESTON_STOCH_VOL_MODEL`, `SKEW_MODEL`。仅接受所示精确拼写。
 
-asset STRING 类型。资产收益或资产返还金额。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+asset STRING 类型。资产收益或资产返还金额。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 calibrated BOOL 类型。模型参数是否已校准。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-constantParams DOUBLE 向量 类型。模型常数参数数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+constantParams DOUBLE 向量 类型。模型常数参数数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -647,37 +655,37 @@ caplib::createPdeSettings(tSize, xSize, xMin, xMax, xMinMaxType, ySize, yMin, yM
 
 参数
 
-tSize INT 类型。时间维网格点数量。**有效性:** 必须严格为正；包装器通常仅检查类型。
+tSize INT 类型。时间维网格点数量。**有效性:** 必须严格为正；函数通常仅检查类型。
 
-xSize INT 类型。X 维网格点数量。**有效性:** 必须严格为正；包装器通常仅检查类型。
+xSize INT 类型。X 维网格点数量。**有效性:** 必须严格为正；函数通常仅检查类型。
 
-xMin DOUBLE 类型。X 维网格下界。**有效性:** 必须有限且严格小于 *xMax*；包装器不检查此关系。
+xMin DOUBLE 类型。X 维网格下界。**有效性:** 必须有限且严格小于 *xMax*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
-xMax DOUBLE 类型。X 维网格上界。**有效性:** 必须有限且严格大于 *xMin*；包装器不检查此关系。
+xMax DOUBLE 类型。X 维网格上界。**有效性:** 必须有限且严格大于 *xMin*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
 xMinMaxType INT 类型。X 维边界解释方式。**有效性:** 可接受的整数代码：`0=按标准差倍数确定边界`, `1=绝对边界`.
 
-ySize INT 类型。Y 维网格点数量。**有效性:** 必须严格为正；包装器通常仅检查类型。
+ySize INT 类型。Y 维网格点数量。**有效性:** 必须严格为正；函数通常仅检查类型。
 
-yMin DOUBLE 类型。Y 维网格下界。**有效性:** 必须有限且严格小于 *yMax*；包装器不检查此关系。
+yMin DOUBLE 类型。Y 维网格下界。**有效性:** 必须有限且严格小于 *yMax*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
-yMax DOUBLE 类型。Y 维网格上界。**有效性:** 必须有限且严格大于 *yMin*；包装器不检查此关系。
+yMax DOUBLE 类型。Y 维网格上界。**有效性:** 必须有限且严格大于 *yMin*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
 yMinMaxType INT 类型。Y 维边界解释方式。**有效性:** 可接受的整数代码：`0=按标准差倍数确定边界`, `1=绝对边界`.
 
-zSize INT 类型。Z 维网格点数量。**有效性:** 必须严格为正；包装器通常仅检查类型。
+zSize INT 类型。Z 维网格点数量。**有效性:** 必须严格为正；函数通常仅检查类型。
 
-zMin DOUBLE 类型。Z 维网格下界。**有效性:** 必须有限且严格小于 *zMax*；包装器不检查此关系。
+zMin DOUBLE 类型。Z 维网格下界。**有效性:** 必须有限且严格小于 *zMax*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
-zMax DOUBLE 类型。Z 维网格上界。**有效性:** 必须有限且严格大于 *zMin*；包装器不检查此关系。
+zMax DOUBLE 类型。Z 维网格上界。**有效性:** 必须有限且严格大于 *zMin*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
 zMinMaxType INT 类型。Z 维边界解释方式。**有效性:** 可接受的整数代码：`0=按标准差倍数确定边界`, `1=绝对边界`.
 
-xDensity DOUBLE 类型。X 维网格密度参数。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+xDensity DOUBLE 类型。X 维网格密度参数。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-yDensity DOUBLE 类型。Y 维网格密度参数。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+yDensity DOUBLE 类型。Y 维网格密度参数。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-zDensity DOUBLE 类型。Z 维网格密度参数。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+zDensity DOUBLE 类型。Z 维网格密度参数。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 xGridType INT 类型。X 维网格类型。**有效性:** 可接受的整数代码：`1=UNIFORM_GRID`, `2=ADAPTIVE_GRID`.
 
@@ -723,11 +731,11 @@ caplib::createMonteCarloSettings(numSimulations, uniformNumberType, seed, wiener
 
 参数
 
-numSimulations INT 类型。蒙特卡洛模拟路径数量。**有效性:** 包装器要求非空 INT 标量且严格为正。
+numSimulations INT 类型。蒙特卡洛模拟路径数量。**有效性:** 函数要求非空 INT 标量且严格为正。
 
 uniformNumberType INT 类型。均匀随机数生成器类型。**有效性:** 可接受的整数代码：`0=SOBOL_NUMBER`, `1=MERSENNE_TWIST_19937_NUMBER`.
 
-seed INT 类型。随机数种子。**有效性:** 应为非负整数；包装器接受任意 INT。
+seed INT 类型。随机数种子。**有效性:** 应为非负整数；函数接受任意 INT。
 
 wienerBuildMethod INT 类型。维纳过程构建方法。**有效性:** 可接受的整数代码：`1=BROWNIAN_BRIDGE_METHOD`, `2=INCREMENTAL_METHOD`.
 
@@ -735,7 +743,7 @@ gaussianMethod INT 类型。高斯随机数生成方法。**有效性:** 可接�
 
 useAntithetic BOOL 类型。是否使用反向变量。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-numSteps INT 类型。蒙特卡洛时间步数。**有效性:** 必须严格为正；包装器通常仅检查类型。
+numSteps INT 类型。蒙特卡洛时间步数。**有效性:** 必须严格为正；函数通常仅检查类型。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -821,13 +829,13 @@ delta BOOL 类型。是否计算 Delta 风险或 Delta 数值。**有效性:** �
 
 gamma BOOL 类型。是否计算 Gamma 风险。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 method INT 类型。计算、校准或有限差分方法选择器。**有效性:** 映射：`value =2` 为 ONE_SIDE_UP。
 
 granularity INT 类型。风险桶或扰动粒度。**有效性:** 映射：`value =2` 为 TERM_STRIKE。
 
-scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 threading INT 类型。线程模式选择器。**有效性:** 仅 `1` 选择多线程；其他整数均为单线程。
 
@@ -868,13 +876,13 @@ gamma BOOL 类型。是否计算 Gamma 风险。**有效性:** 必须是 BOOL �
 
 curvature BOOL 类型。是否计算曲率风险。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-curvatureShift DOUBLE 类型。曲率风险使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+curvatureShift DOUBLE 类型。曲率风险使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 method INT 类型。计算、校准或有限差分方法选择器。**有效性:** 映射：`value =2` 为 ONE_SIDE_UP。
 
-scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 threading INT 类型。线程模式选择器。**有效性:** 仅 `1` 选择多线程；其他整数均为单线程。
 
@@ -913,13 +921,13 @@ vega BOOL 类型。是否计算 Vega 风险。**有效性:** 必须是 BOOL 标�
 
 volga BOOL 类型。是否计算 Volga 风险。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 method INT 类型。计算、校准或有限差分方法选择器。**有效性:** 映射：`value =2` 为 ONE_SIDE_UP。
 
 granularity INT 类型。风险桶或扰动粒度。**有效性:** 映射：`value =2` 为 TERM_STRIKE。
 
-scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 threading INT 类型。线程模式选择器。**有效性:** 仅 `1` 选择多线程；其他整数均为单线程。
 
@@ -956,17 +964,17 @@ caplib::createPriceVolRiskSettings(vanna, priceShift, volShift, method, granular
 
 vanna BOOL 类型。是否计算 Vanna 风险。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-priceShift DOUBLE 类型。价格风险扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+priceShift DOUBLE 类型。价格风险扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-volShift DOUBLE 类型。波动率风险扰动大小。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+volShift DOUBLE 类型。波动率风险扰动大小。**有效性:** 必须非负且有限；函数通常仅检查类型。
 
 method INT 类型。计算、校准或有限差分方法选择器。**有效性:** 映射：`value =2` 为 ONE_SIDE_UP。
 
 granularity INT 类型。风险桶或扰动粒度。**有效性:** 映射：`value =2` 为 TERM_STRIKE。
 
-priceScaling DOUBLE 类型。价格风险缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+priceScaling DOUBLE 类型。价格风险缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
-volScaling DOUBLE 类型。波动率风险缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+volScaling DOUBLE 类型。波动率风险缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 threading INT 类型。线程模式选择器。**有效性:** 仅 `1` 选择多线程；其他整数均为单线程。
 
@@ -1005,7 +1013,7 @@ theta BOOL 类型。是否计算 Theta 风险。**有效性:** 必须是非空 B
 
 shift INT 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1041,9 +1049,9 @@ min DOUBLE 类型。情景网格下界。**有效性:** 必须为有限、非空
 
 max DOUBLE 类型。情景网格上界。**有效性:** 必须为有限、非空 DOUBLE 标量，且不得小于 *min*。
 
-size INT 类型。情景网格点数量。**有效性:** 必须严格为正；包装器通常仅检查类型。
+size INT 类型。情景网格点数量。**有效性:** 必须严格为正；函数通常仅检查类型。
 
-scnGenType INT 类型。情景生成类型。**有效性:** 定义代码为 `0` 和 `1`；包装器字段为 int32，不拒绝其他整数。
+scnGenType INT 类型。情景生成类型。**有效性:** 定义代码为 `0` 和 `1`；底层字段为 int32，不拒绝其他整数。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1118,11 +1126,11 @@ caplib::createFlatDividendCurve(asOfDate, dividend, curveName, handle[, returnJs
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 dividend DOUBLE 类型。操作使用的数值。**有效性:** 必须有限；还须满足业务正值与跨参数约束。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1157,11 +1165,11 @@ caplib::createFlatVolCurve(asOfDate, volatility, underlying, handle[, returnJson
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 volatility DOUBLE 类型。操作使用的数值。**有效性:** 必须有限；还须满足业务正值与跨参数约束。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1197,25 +1205,25 @@ caplib::createVolatilitySmile(volSmileType, asOfDate, strikes, vols, smileMethod
 
 volSmileType STRING 类型。波动率微笑类型。**有效性:** 可接受值：`STRIKE`, `STRIKE_VOL_SMILE`, `DELTA`, `DELTA_VOL_SMILE`, `LOG_STRIKE`, `LOG_STRIKE_VOL_SMILE`。仅接受所示精确拼写。
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 strikes DOUBLE 向量 类型。操作使用的数值向量。**有效性:** 所有值须有限且形状与配对参数一致。
 
-vols DOUBLE 向量 类型。波动率节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须非负且有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+vols DOUBLE 向量 类型。波动率节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须非负且有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 smileMethod STRING 类型。微笑构建或插值方法。**有效性:** 可接受值：`SVI`, `SVI_SMILE_METHOD`, `SABR`, `SABR_SMILE_METHOD`, `LINEAR`, `LINEAR_SMILE_METHOD`, `CUBIC_SPLINE`, `CUBIC_SPLINE_SMILE_METHOD`。仅接受所示精确拼写。
 
 extrapMethod STRING 类型。外推方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`FLAT_EXTRAP`, `LINEAR_EXTRAP`, `NATURAL_EXTRAP`, `ADJ_FLAT_EXTRAP`。
 
-term DOUBLE 类型。赋给微笑的年化期限。**有效性:** 业务有效值须严格为正且有限；包装器仅检查 DOUBLE 类型。
+term DOUBLE 类型。赋给微笑的年化期限。**有效性:** 业务有效值须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 modelParams DOUBLE 向量 类型。操作使用的数值向量。**有效性:** 所有值须有限且形状与配对参数一致。
 
 auxiliaryParams DOUBLE 向量 类型。操作使用的数值向量。**有效性:** 所有值须有限且形状与配对参数一致。
 
-lower DOUBLE 类型。下界参数。**有效性:** 必须有限且严格小于 *upper*；包装器不检查此关系。
+lower DOUBLE 类型。下界参数。**有效性:** 必须有限且严格小于 *upper*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
-upper DOUBLE 类型。上界参数。**有效性:** 必须有限且严格大于 *lower*；包装器不检查此关系。
+upper DOUBLE 类型。上界参数。**有效性:** 必须有限且严格大于 *lower*；函数不会自动校验该大小关系，传入不合理的取值可能导致计算结果异常。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1253,11 +1261,11 @@ caplib::createFlatVolatilitySurface(asOfDate, volatility, underlying, handle[, r
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 volatility DOUBLE 类型。操作使用的数值。**有效性:** 必须有限；还须满足业务正值与跨参数约束。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1296,9 +1304,9 @@ underlyingName STRING 类型。操作使用的字符串。**有效性:** 除非�
 
 refVolSurfaceHandle STRING 类型。所引用具体类的 ObjectCache 句柄。**有效性:** 必须非空并解析为所需 protobuf 类的现有 ObjectCache 条目。
 
-refUnderlyingPrice DOUBLE 类型。参考曲面对应的现货价格。**有效性:** 有效缩放要求严格为正且有限；包装器仅检查 DOUBLE 类型。
+refUnderlyingPrice DOUBLE 类型。参考曲面对应的现货价格。**有效性:** 有效缩放要求严格为正且有限；函数仅检查 DOUBLE 类型。
 
-underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1371,7 +1379,7 @@ caplib::getVolatility(volSurfaceHandle, termDates, strikes)
 
 volSurfaceHandle STRING 类型。FxVolatilitySurface 的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 strikes DOUBLE 向量 类型。操作使用的数值向量。**有效性:** 所有值须有限且形状与配对参数一致。
 
@@ -1404,9 +1412,9 @@ caplib::impliedVolCalculator(asOfDate, underlyingPrice, discountCurveHandle, ass
 
 参数
 
-asOfDate DATE 类型。执行计算的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。执行计算的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 discountCurveHandle STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -1420,9 +1428,9 @@ payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** �
 
 exerciseType STRING 类型。期权行权风格。**有效性:** 值必须是以下完整 protobuf 标签之一：`EUROPEAN`, `AMERICAN`, `BERMUDAN`。
 
-expiryDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiryDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-strike DOUBLE 类型。行权价。**有效性:** 利率行权价必须有限；允许负值、零或正值。包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 利率行权价必须有限；允许负值、零或正值。函数仅检查类型/形状。
 
 返回值
 
@@ -1463,11 +1471,11 @@ caplib::buildBondYieldCurve(asOfDate, buildSettingsHandle, curveName, parCurveHa
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 buildSettingsHandle STRING 类型。构建设置 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 parCurveHandle STRING 类型。平价曲线输入对象 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -1555,7 +1563,7 @@ caplib::calcYieldToMaturity(asOfDate, compoundingType, bondHandle, forwardCurveH
 
 参数
 
-asOfDate DATE 类型。执行计算的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。执行计算的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 compoundingType STRING 类型。复利类型。**有效性:** 识别值：`SIMPLE`, `SIMPLE_COMPOUNDING`, `COMPOUNDED`, `DISCRETE`, `DISCRETE_COMPOUNDING`, `CONTINUOUS`, `CONTINUOUS_COMPOUNDING`。不区分大小写。空值或其他字符串回退为 DISCRETE_COMPOUNDING。
 
@@ -1563,7 +1571,7 @@ bondHandle STRING 类型。债券对象 ObjectCache 句柄。**有效性:** 必�
 
 forwardCurveHandle STRING 类型。远期曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-price DOUBLE 类型。价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+price DOUBLE 类型。价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 priceType STRING 类型。价格类型。**有效性:** 识别值：`YIELD`, `YIELD_TO_MATURITY`, `YTM`, `CLEAN`, `CLEAN_PRICE`, `DIRTY`, `DIRTY_PRICE`。不区分大小写。空值或其他字符串回退为 CLEAN_PRICE。
 
@@ -1614,7 +1622,7 @@ caplib::calcFixedCpnBondParRate(asOfDate, bondHandle, discountCurveHandle, sprea
 
 参数
 
-asOfDate DATE 类型。执行计算的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。执行计算的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 bondHandle STRING 类型。债券对象 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -1669,7 +1677,7 @@ caplib::priceVanillaBond(instrumentHandle, asOfDate, mktDataHandle, pricingSetti
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -1753,11 +1761,11 @@ caplib::buildVanillaBond(nominal, instTemplate, fixings, startDate, handle[, ret
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
-instTemplate STRING 类型。工具模板对象或模板句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instTemplate STRING 类型。工具模板对象或模板句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 fixings STRING 类型。历史定盘值对象或数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -1804,17 +1812,17 @@ caplib::createBondParCurve(asOfDate, currency, instrumentNames, quotes, quoteTyp
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-instrumentNames STRING 向量 类型。市场工具名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+instrumentNames STRING 向量 类型。市场工具名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
-quotes DOUBLE 向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+quotes DOUBLE 向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 quoteType STRING 类型。市场报价类型。**有效性:** 可接受值：`YIELD`, `YIELD_TO_MATURITY`, `YTM`, `CLEAN`, `CLEAN_PRICE`, `DIRTY`, `DIRTY_PRICE`。不区分大小写。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -1924,7 +1932,7 @@ caplib::createFloatingLegDefinition(currency, refIndex, calendar, fixingCalendar
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 calendar STRING 或 STRING 向量 类型。业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
@@ -2003,13 +2011,13 @@ caplib::createDepoTemplate(instName, currency, calendar[, startDelay[, dayCountC
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 calendar STRING 或 STRING 向量 类型。业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-startDelay INT 类型。可选。起息或交割延迟天数。**有效性:** 非负整数（天数）。
+startDelay INT 类型。可选。起息或交割延迟天数。**有效性:** 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。
 
 dayCountConvention STRING 类型。可选。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。其他字符串会回退到该函数的默认日计数，而不是报错。
 
@@ -2054,9 +2062,9 @@ caplib::createFraTemplate(instName, refIndex, currency, calendar, fixingCalendar
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -2118,7 +2126,7 @@ caplib::createBondLegDefinition(bondType, settlementDays, currency, dayCountConv
 
 bondType STRING 类型。债券类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`FIXED_COUPON_BOND`, `FLOATING_COUPON_BOND`, `ZERO_COUPON_BOND`。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -2138,7 +2146,7 @@ payDayOffset INT 类型。付款日偏移天数。**有效性:** 必须是 INT�
 
 payDayConvention STRING 类型。付款日调整约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。
 
-refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 fixingCalendars STRING 类型。定盘日业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
@@ -2150,7 +2158,7 @@ fixingMode STRING 类型。定盘值处理方式。**有效性:** 值必须是�
 
 fixingDayOffset INT 类型。定盘日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 应为 BOOL 标量，仅可为 false 或 true。
 
@@ -2186,23 +2194,23 @@ caplib::createVanillaBondTemplate(instName, vanillaBondType, issueDate, settleme
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 vanillaBondType STRING 类型。普通债券类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`FIXED_COUPON_BOND`, `FLOATING_COUPON_BOND`, `ZERO_COUPON_BOND`。
 
-issueDate DATE 类型。发行日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+issueDate DATE 类型。发行日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
-startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-maturity STRING 类型。到期期限或到期日。**有效性:** 值必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，字符串解析不保留负号。
+maturity STRING 类型。到期期限或到期日。**有效性:** 值必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，负号会在解析时被忽略（如 `-5Y` 会当作 `5Y` 处理），请务必使用正整数期限。
 
-rate DOUBLE 类型。利率或票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+rate DOUBLE 类型。利率或票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-issuePrice DOUBLE 类型。发行价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+issuePrice DOUBLE 类型。发行价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 识别值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。
 
@@ -2220,7 +2228,7 @@ payDayOffset INT 类型。付款日偏移天数。**有效性:** 必须是 INT�
 
 payDayConvention STRING 类型。付款日调整约定。**有效性:** 识别值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。
 
-refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 fixingCalendars STRING 或 STRING 向量 类型。定盘日业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
@@ -2232,7 +2240,7 @@ fixingMode STRING 类型。定盘值处理方式。**有效性:** 值必须是�
 
 fixingDayOffset INT 类型。定盘日偏移天数。**有效性:** 必须是 INT；除非另有说明，可为负、零或正。
 
-exCouponPeriod STRING 类型。除息期长度。**有效性:** INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 `Y/M/W/D`（或完整英文单位），省略单位时按天计，负号会被保留。
+exCouponPeriod STRING 类型。除息期长度。**有效性:** STRING 输入为「非负整数 + 单位」形式（如 `0d`、`1M`），省略单位时按天计；不支持小数，负号会在解析时被忽略（如 `-5D` 会当作 `5D` 处理），请使用非负整数期限。
 
 exCouponCalendar STRING 类型。除息日业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
@@ -2242,7 +2250,7 @@ exCouponEndOfMonth BOOL 类型。除息期是否使用月末规则。**有效性
 
 notionalType STRING 类型。可选。名义本金类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`CONST_NOTIONAL`, `AMORTISING_NOTIONAL`, `ACCRETING_NOTIONAL`。
 
-recoveryRate DOUBLE 类型。可选。回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；包装器仅检查类型。
+recoveryRate DOUBLE 类型。可选。回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；函数仅检查类型。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -2282,7 +2290,7 @@ caplib::createBondYieldCurveBuildSettings(curveName, curveType, interpMethod, ex
 
 参数
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 curveType STRING 类型。曲线值类型，例如零利率、贴现因子或利差。**有效性:** 值必须是以下完整 protobuf 标签之一：`ZERO_RATE`, `LOG_DISCOUNT`, `FORWARD_RATE`。
 
@@ -2327,19 +2335,19 @@ caplib::createFiMktDataSet(asOfDate, discountCurve, creditCurve, underlyingDisco
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-creditCurve STRING 类型。信用曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+creditCurve STRING 类型。信用曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-underlyingDiscountCurve STRING 类型。标的贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlyingDiscountCurve STRING 类型。标的贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-underlyingIncomeCurve STRING 类型。标的收益曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlyingIncomeCurve STRING 类型。标的收益曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-underlyingForwardCurve STRING 类型。标的远期曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlyingForwardCurve STRING 类型。标的远期曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -2381,15 +2389,15 @@ caplib::createBondMktDataSet(asOfDate, discountCurve, creditCurve, forwardCurve,
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-creditCurve STRING 类型。信用曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+creditCurve STRING 类型。信用曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-forwardCurve STRING 类型。远期曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+forwardCurve STRING 类型。远期曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -2430,13 +2438,13 @@ caplib::createFiRiskSettings(irCurveSettings, csCurveSettings, thetaSettings, na
 
 参数
 
-irCurveSettings STRING 类型。利率曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+irCurveSettings STRING 类型。利率曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-csCurveSettings STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+csCurveSettings STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -2474,13 +2482,13 @@ caplib::createVanillaBondRiskSettings(dv01, cs01, theta, name, handle[, returnJs
 
 参数
 
-dv01 STRING 类型。是否计算 DV01 利率风险。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+dv01 STRING 类型。是否计算 DV01 利率风险。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-cs01 STRING 类型。是否计算 CS01 信用利差风险。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+cs01 STRING 类型。是否计算 CS01 信用利差风险。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 theta BOOL 类型。是否计算 Theta 风险。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -2513,11 +2521,11 @@ caplib::createAssetYieldCurve(asOfDate, pillarDates, pillarValues, interp, extra
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-pillarValues DOUBLE 向量 类型。曲线节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+pillarValues DOUBLE 向量 类型。曲线节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 interp STRING 类型。插值方法。**有效性:** 可接受值：`LINEAR_INTERP`, `CUBIC_SPLINE_INTERP`, `LEFT_CONTINUOUS_FLAT_INTERP`, `CUBIC_HERMITE_SPLINE_INTERP`。仅接受所示精确拼写。
 
@@ -2529,7 +2537,7 @@ compounding STRING 类型。复利约定。**有效性:** 可接受值：`CONTIN
 
 pillarNames STRING 向量 类型。操作使用的字符串向量。**有效性:** 元素不得为空且长度须与配对参数一致。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -2570,15 +2578,15 @@ caplib::buildIrSingleCurrencyCurve(asOfDate, targetCurveNames, buildSettingsHand
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-targetCurveNames STRING 向量 类型。待构建目标曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+targetCurveNames STRING 向量 类型。待构建目标曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 buildSettingsHandles STRING 向量 类型。曲线构建设置 ObjectCache 句柄数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
 parCurveHandles STRING 向量 类型。平价曲线输入对象 ObjectCache 句柄数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。
+dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。其中 `ONE_ONE` 会使各支柱年化时间全部相同（服务端报「abscissas are not in ascending order」），`BUSINESS_252` 依赖按交易日计数的日历、当前日历体系下构建失败；当前版本在本接口传入这两个取值会抛异常。
 
 compoundingType STRING 类型。复利类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`CONTINUOUS_COMPOUNDING`, `DISCRETE_COMPOUNDING`, `SIMPLE_COMPOUNDING`。
 
@@ -2590,7 +2598,7 @@ buildingMethod STRING 类型。曲线或曲面构建算法名称。**有效性:*
 
 calcJacobian BOOL 类型。是否计算并返回校准雅可比信息。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 finiteDifferenceMethod STRING 类型。有限差分方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`CENTRAL_DIFFERENCE_METHOD`, `ONE_SIDE_DOWN_METHOD`, `ONE_SIDE_UP_METHOD`。
 
@@ -2661,7 +2669,7 @@ caplib::priceIrVanillaInstrument(instrumentHandle, asOfDate, mktDataHandle, pric
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -2755,17 +2763,17 @@ caplib::buildIrVanillaInstrument(payReceive, cpnRate, spread, startDate, maturit
 
 payReceive STRING 类型。支付或收取方向。**有效性:** 值必须是以下完整 protobuf 标签之一：`PAY`, `PAYER`, `RECEIVE`, `RECEIVER`。
 
-cpnRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+cpnRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-spread DOUBLE 类型。利差。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+spread DOUBLE 类型。利差。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-maturityDate DATE 类型。到期日。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+maturityDate DATE 类型。到期日。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-instTemplate STRING 类型。工具模板对象或模板句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instTemplate STRING 类型。工具模板对象或模板句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 legFixings STRING 类型。各现金流腿使用的定盘值对象或数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -2903,7 +2911,7 @@ irCurveHandle STRING 类型。所引用具体类的 ObjectCache 句柄。**有�
 
 dates DATE 向量 类型。请求曲线值的日期；结果第 i 个元素对应 dates[i]。**有效性:** 必须是无空值 DATE 向量。单日使用单元素向量，多日使用更长向量；不接受 DATE 标量。
 
-tenor DOUBLE 类型。以年化比例表示的远期间隔。**有效性:** 业务有效值须严格为正且有限；包装器仅检查 DOUBLE 类型。
+tenor DOUBLE 类型。以年化比例表示的远期间隔。**有效性:** 业务有效值须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 返回值
 
@@ -2937,11 +2945,11 @@ caplib::createIrYieldCurve(asOfDate, pillarDates, pillarValues, curveType, dayCo
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-pillarValues DOUBLE 向量 类型。曲线节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+pillarValues DOUBLE 向量 类型。曲线节点值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 curveType STRING 类型。曲线值类型，例如零利率、贴现因子或利差。**有效性:** 可接受值：`ZERO_RATE`, `LOG_DISCOUNT`, `FORWARD_RATE`。仅接受所示精确拼写。
 
@@ -2955,7 +2963,7 @@ compounding STRING 类型。复利约定。**有效性:** 可接受值：`CONTIN
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -3000,15 +3008,15 @@ gamma BOOL 类型。是否计算 Gamma 风险。**有效性:** 必须是 BOOL �
 
 curvature BOOL 类型。是否计算曲率风险。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-curvatureShift DOUBLE 类型。曲率风险使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+curvatureShift DOUBLE 类型。曲率风险使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 method INT 类型。计算、校准或有限差分方法选择器。**有效性:** 映射：`value =2` 为 ONE_SIDE_UP。
 
 granularity INT 类型。风险桶或扰动粒度。**有效性:** 映射：`value =2` 为 TERM_STRIKE。
 
-scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 threading INT 类型。线程模式选择器。**有效性:** 仅 `1` 选择多线程；其他整数均为单线程。
 
@@ -3042,21 +3050,21 @@ caplib::createIrParRateCurve(asOfDate, currency, curveName, instNames, instTypes
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-instNames STRING 向量 类型。与工具类型、期限和报价对齐的工具名称。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+instNames STRING 向量 类型。与工具类型、期限和报价对齐的工具名称。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 instTypes STRING 向量 类型。构建曲线使用的工具类型数组。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`DEPOSIT`, `FORWARD_RATE_AGREEMENT`, `IR_VANILLA_SWAP`, `OVERNIGHT_INDEX_SWAP`, `CROSS_CURRENCY_SWAP`, `MTM_CROSS_CURRENCY_SWAP`, `STD_CROSS_CURRENCY_SWAP`, `IR_BOND`, `NON_DELIVERABLE_SWAP`, `IR_EUROPEAN_SWAPTION`, `IR_CAP_FLOOR`, `IR_FUTURE`, `IR_FUTURE_IMM`, `IR_FUTURE_ASX`, `IR_VANILLA_BOND`, `IMM_FORWARD_RATE_AGREEMENT`, `IR_BOND_OPTION`, `IR_RANGEACCRUAL_SWAP`, `IR_STRUCTURED_SWAP`, `FX_SPOT`, `FX_FORWARD`, `FX_NON_DELIVERABLE_FORWARD`, `FX_SWAP`, `FX_SWAP_ON`, `FX_SWAP_TN`, `FX_EUROPEAN_OPTION`, `FX_TIME_OPTION`, `FX_DIGITAL_OPTION`, `FX_QUANTO_OPTION`, `FX_TOUCH_OPTION`, `FX_BARRIER_OPTION`, `FX_VANILLA_STRATEGY`, `FX_TOUCH_QUANTO_OPTION`, `FX_DIGITAL_QUANTO_OPTION`, `EQ_INDEX_FUTURE`, `EQ_EUROPEAN_OPTION`, `EQ_AMERICAN_OPTION`, `EQ_SPOT`, `EQ_VANILLA_OPTION`, `EQ_DIGITAL_OPTION`, `EQ_BARRIER_OPTION`, `EQ_RANGE_ACCRUAL_OPTION`, `EQ_TOUCH_OPTION`, `EQ_QUANTO_OPTION`, `CM_SPOT`, `CM_FUTURE`, `CM_EUROPEAN_OPTION`, `CM_AMERICAN_OPTION`, `CM_VANILLA_OPTION`, `CM_ASIAN_OPTION`, `CM_DIGITAL_OPTION`, `CM_SWAP`, `CM_DIGITAL_ASIAN_OPTION`, `PM_SPOT`, `PM_SWAP`, `CREDIT_DEFAULT_SWAP`, `SPOT`, `FUTURE`, `FORWARD`, `SWAP`, `EUROPEAN_OPTION`, `AMERICAN_OPTION`。
 
-instTerms STRING 向量 类型。与工具名称对齐的工具期限。**有效性:** 每个元素必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，字符串解析不保留负号。
+instTerms STRING 向量 类型。与工具名称对齐的工具期限。**有效性:** 每个元素必须使用正整数加 `Y/M/W/D`（或完整英文单位）形式的期限字符串，如 `3M`、`1Y`；插件将该数组原样透传给服务端解析，不校验符号或格式，请务必使用正整数期限——负号或小数的期限值不被支持，可能导致服务端计算结果异常。
 
-factors DOUBLE 向量 类型。与工具或报价对齐的缩放因子。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+factors DOUBLE 向量 类型。与工具或报价对齐的缩放因子。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-quotes DOUBLE 向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+quotes DOUBLE 向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -3103,17 +3111,17 @@ caplib::createIrYieldCurveBuildSettings(curveName, useOnTnFxSwap, discountCurren
 
 参数
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 useOnTnFxSwap BOOL 类型。是否使用 ON/TN 外汇掉期工具构建曲线。**有效性:** 必须是非空 BOOL 标量；INT `0/1` 也可接受。字符串、空值及其他整数会抛错。
 
-discountCurrencyNames STRING 向量 类型。币种代码。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。
+discountCurrencyNames STRING 向量 类型。币种代码。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。
 
-discountCurveNames STRING 向量 类型。贴现曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+discountCurveNames STRING 向量 类型。贴现曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
-forwardIndexNames STRING 向量 类型。远期指数名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。
+forwardIndexNames STRING 向量 类型。远期指数名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。
 
-forwardCurveNames STRING 向量 类型。远期曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+forwardCurveNames STRING 向量 类型。远期曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -3150,15 +3158,15 @@ caplib::buildIrCrossCurrencyCurve(asOfDate, targetCurveNames, buildSettingsHandl
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-targetCurveNames STRING 向量 类型。待构建目标曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+targetCurveNames STRING 向量 类型。待构建目标曲线名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 buildSettingsHandles STRING 向量 类型。曲线构建设置 ObjectCache 句柄数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
 parCurveHandles STRING 向量 类型。平价曲线输入对象 ObjectCache 句柄数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。
+dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。其中 `ONE_ONE` 会使各支柱年化时间全部相同（服务端报「abscissas are not in ascending order」），`BUSINESS_252` 依赖按交易日计数的日历、当前日历体系下构建失败；当前版本在本接口传入这两个取值会抛异常。
 
 compoundingType STRING 类型。复利类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`CONTINUOUS_COMPOUNDING`, `DISCRETE_COMPOUNDING`, `SIMPLE_COMPOUNDING`。
 
@@ -3172,7 +3180,7 @@ buildingMethod STRING 类型。曲线或曲面构建算法名称。**有效性:*
 
 calcJacobian BOOL 类型。是否计算并返回校准雅可比信息。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 finiteDifferenceMethod STRING 类型。有限差分方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`CENTRAL_DIFFERENCE_METHOD`, `ONE_SIDE_DOWN_METHOD`, `ONE_SIDE_UP_METHOD`。
 
@@ -3248,11 +3256,11 @@ caplib::createIrMktDataSet(asOfDate, discountCurveHandle, underlyingInterestRate
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 discountCurveHandle STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-underlyingInterestRates STRING 向量 类型。标的利率指数名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+underlyingInterestRates STRING 向量 类型。标的利率指数名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 forwardCurveHandles STRING 向量 类型。远期曲线 ObjectCache 句柄数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -3302,11 +3310,11 @@ caplib::createIrCrossCcyMktDataSet(asOfDate, baseDiscountCurveHandle, underlying
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 baseDiscountCurveHandle STRING 类型。基准币种贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-underlyingInterestRates STRING 向量 类型。标的利率指数名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+underlyingInterestRates STRING 向量 类型。标的利率指数名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 forwardCurveHandles STRING 向量 类型。远期曲线 ObjectCache 句柄数组。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -3456,7 +3464,7 @@ caplib::priceIrCrossCurrencySwap(instrumentHandle, asOfDate, mktDataHandle, pric
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -3642,7 +3650,7 @@ calendars STRING 类型。日期调整使用的业务日历名称。**有效性:
 
 frequency STRING 类型。频率。**有效性:** 识别值：`MONTHLY`, `QUARTERLY`, `SEMIANNUAL`, `SEMI_ANNUAL`, `ANNUAL`。不区分大小写。任何其他字符串均回退到函数指定的默认频率。
 
-frequencyRatio INT 类型。频率换算比例。**有效性:** 必须严格为正；包装器通常仅检查类型。
+frequencyRatio INT 类型。频率换算比例。**有效性:** 必须严格为正；函数通常仅检查类型。
 
 fixingDayMode STRING 类型。定盘日生成模式。**有效性:** 值必须是以下完整 protobuf 标签之一：`IN_ADVANCE`, `IN_ARREAR`。
 
@@ -3681,15 +3689,15 @@ caplib::createIborIndex(indexName, indexTenor, indexCcy, calendarList, startDela
 
 参数
 
-indexName STRING 类型。利率指数名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+indexName STRING 类型。利率指数名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-indexTenor STRING 类型。利率指数期限。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+indexTenor STRING 类型。利率指数期限。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 indexCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 calendarList STRING 或 STRING 向量 类型。业务日历名称列表。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-startDelay INT 类型。起息或交割延迟天数。**有效性:** 非负整数（天数）。
+startDelay INT 类型。起息或交割延迟天数。**有效性:** 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。
 
 dayCountConvention STRING 类型。可选。计息惯例。**有效性:** 识别值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。
 
@@ -3740,7 +3748,7 @@ currency STRING 类型。币种代码。**有效性:** 必须是非空币种标�
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 识别值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。任何其他字符串均回退到函数指定的默认日计数。
 
-refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 固定腿传空字符串即可；浮动腿/FRA 腿须为可解析的参考指数。包装器不验证业务标识的字符集或成员资格。
+refIndex STRING 类型。参考利率指数名称或句柄。**有效性:** 固定腿传空字符串即可；浮动腿/FRA 腿须为可解析的参考指数。函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 paymentDiscountMethod STRING 类型。支付现金流贴现方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`NO_DISCOUNT`, `DISCOUNT_AT_FLOATING_RATE`。
 
@@ -3815,13 +3823,13 @@ caplib::createIrVanillaInstrumentTemplate(instType, instName, startConvention, s
 
 instType STRING 类型。工具类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`DEPOSIT`, `FORWARD_RATE_AGREEMENT`, `IR_VANILLA_SWAP`, `OVERNIGHT_INDEX_SWAP`, `CROSS_CURRENCY_SWAP`, `MTM_CROSS_CURRENCY_SWAP`, `STD_CROSS_CURRENCY_SWAP`, `IR_BOND`, `NON_DELIVERABLE_SWAP`, `IR_EUROPEAN_SWAPTION`, `IR_CAP_FLOOR`, `IR_FUTURE`, `IR_FUTURE_IMM`, `IR_FUTURE_ASX`, `IR_VANILLA_BOND`, `IMM_FORWARD_RATE_AGREEMENT`, `IR_BOND_OPTION`, `IR_RANGEACCRUAL_SWAP`, `IR_STRUCTURED_SWAP`, `FX_SPOT`, `FX_FORWARD`, `FX_NON_DELIVERABLE_FORWARD`, `FX_SWAP`, `FX_SWAP_ON`, `FX_SWAP_TN`, `FX_EUROPEAN_OPTION`, `EQ_INDEX_FUTURE`, `CM_SPOT`, `CM_FUTURE`, `CM_SWAP`, `CREDIT_DEFAULT_SWAP`, `SPOT`, `FUTURE`, `FORWARD`, `SWAP`, `EUROPEAN_OPTION`, `AMERICAN_OPTION`。
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 startConvention STRING 类型。工具起息约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
 
-startDelay INT 类型。起息或交割延迟天数。**有效性:** 非负整数（天数）。
+startDelay INT 类型。起息或交割延迟天数。**有效性:** 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。
 
-legDefinitions STRING 向量 类型。现金流腿定义对象或句柄数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。
+legDefinitions STRING 向量 类型。现金流腿定义对象或句柄数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -3878,13 +3886,13 @@ caplib::createIrVanillaSwapTemplate(instName, startDelay, leg1Definition, leg2De
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-startDelay INT 或 STRING 类型。起息或交割延迟天数。**有效性:** INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 `Y/M/W/D`（或完整英文单位），省略单位时按天计，负号会被保留。
+startDelay INT 或 STRING 类型。起息或交割延迟天数。**有效性:** INT 输入按天计，可为负、零或正；STRING 输入为「正整数 + 单位」或省略单位的正整数（按天计），字符串解析时不保留负号（如 `-5D` 会当作 `5D` 处理），请使用正整数期限或直接传整数天数。
 
-leg1Definition STRING 类型。第一条现金流腿定义对象或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+leg1Definition STRING 类型。第一条现金流腿定义对象或句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-leg2Definition STRING 类型。第二条现金流腿定义对象或句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+leg2Definition STRING 类型。第二条现金流腿定义对象或句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 startConvention STRING 类型。工具起息约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
 
@@ -3935,11 +3943,11 @@ caplib::createFlatIrYieldCurve(asOfDate, currency, rate, handle[, returnJson])
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-rate DOUBLE 类型。利率或票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+rate DOUBLE 类型。利率或票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -3976,7 +3984,7 @@ caplib::calcFxAtmStrike(atmType, expiryDate, volSurfaceHandle, fxSpotRateHandle,
 
 atmType STRING 类型。ATM 行权价约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`ATM_FORWARD`, `ATM_DNS_PIPS`, `ATM_DNS_PERCENTAGE`, `ATM_SPOT`。
 
-expiryDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiryDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 volSurfaceHandle STRING 类型。FxVolatilitySurface 的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4062,9 +4070,9 @@ caplib::calcFxDeltaToStrike(deltaType, delta, expiryDate, volSurfaceHandle, fxSp
 
 deltaType STRING 类型。外汇 Delta 约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`PIPS_SPOT_DELTA`, `PERCENTAGE_SPOT_DELTA`, `PIPS_FORWARD_DELTA`, `PERCENTAGE_FORWARD_DELTA`, `SIMPLE_DELTA`。
 
-delta DOUBLE 类型。带符号的期权 Delta；负值选择 PUT，非负值选择 CALL。**有效性:** 必须为有限数，业务有效范围为 `(-1,0) ∪ (0,1)`；包装器仅检查 DOUBLE 类型。
+delta DOUBLE 类型。带符号的期权 Delta；负值选择 PUT，非负值选择 CALL。**有效性:** 必须为有限数，业务有效范围为 `(-1,0) ∪ (0,1)`；函数仅检查 DOUBLE 类型。
 
-expiryDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiryDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 volSurfaceHandle STRING 类型。FxVolatilitySurface 的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4152,13 +4160,13 @@ leftCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标�
 
 rightCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-terms STRING 向量 类型。报价期限数组。**有效性:** 每个元素必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，字符串解析不保留负号。
+terms STRING 向量 类型。报价期限数组。**有效性:** 每个元素为「正整数 + 单位」形式的期限字符串，如 `3M`、`1Y`（单位取 `Y/M/W/D` 或完整英文单词）；`ON` 等特殊期限也被接受，且字符串长度至少为 2 个字符（纯数字如 `3` 会被拒绝）。负号与小数不会报错但结果异常：`-1M` 被解析为 -1 个月，`1.5M` 被截断为 1 个月——请务必使用正整数期限。
 
-quoteNames STRING 向量 类型。报价名称或微笑报价标签。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+quoteNames STRING 向量 类型。报价名称或微笑报价标签。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
-quotes DOUBLE 矩阵 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+quotes DOUBLE 矩阵 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -4198,11 +4206,11 @@ caplib::createFlatFxVolatilitySurface(asOfDate, currencyPair, vol, handle[, retu
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种。
 
-vol DOUBLE 类型。波动率数值。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+vol DOUBLE 类型。波动率数值。**有效性:** 必须非负且有限；函数通常仅检查类型。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -4237,17 +4245,17 @@ caplib::createFxVolatilitySurface(asOfDate, leftCcy, rightCcy, termDates, strike
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 leftCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 rightCcy STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-strikes DOUBLE 矩阵/向量 类型。行权价数组或矩阵。**有效性:** 必须有限；价格型标的通常要求非负，利率型标的可为负。包装器仅检查类型/形状。
+strikes DOUBLE 矩阵/向量 类型。行权价数组或矩阵。**有效性:** 必须有限；价格型标的通常要求非负，利率型标的可为负。函数仅检查类型/形状。
 
-volatilities DOUBLE 矩阵/向量 类型。波动率数组或矩阵。**有效性:** 必须具有所列元素类型和形状；数值必须非负且有限；除明确说明外包装器不强制非空。
+volatilities DOUBLE 矩阵/向量 类型。波动率数组或矩阵。**有效性:** 必须具有所列元素类型和形状；数值必须非负且有限；除明确说明外函数不强制非空。
 
 definitionHandle STRING 类型。波动率曲面定义 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4301,7 +4309,7 @@ caplib::buildFxVolatilitySurface(asOfDate, leftCcy, rightCcy, marketConventionsH
 
 参数
 
-asOfDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 leftCcy STRING 类型。货币对的左侧币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -4311,11 +4319,11 @@ marketConventionsHandle STRING 类型。FxMarketConventions 的 ObjectCache 句�
 
 quoteMatrixHandle STRING 类型。FxOptionQuoteMatrix 的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-spotRate DOUBLE 类型。外汇即期汇率。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+spotRate DOUBLE 类型。外汇即期汇率。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-spotRefDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+spotRefDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-spotDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+spotDate DATE 类型。该计算使用的日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 domesticDiscountCurveHandle STRING 类型。domestic IrYieldCurve 的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4404,7 +4412,7 @@ caplib::priceFxForward(instrumentHandle, asOfDate, mktDataHandle, pricingSetting
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4489,7 +4497,7 @@ caplib::priceFxSwap(instrumentHandle, asOfDate, mktDataHandle, pricingSettingsHa
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4575,7 +4583,7 @@ caplib::priceFxNonDeliverableForward(instrumentHandle, asOfDate, mktDataHandle, 
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4659,7 +4667,7 @@ caplib::priceFxEuropeanOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4770,7 +4778,7 @@ caplib::priceFxAmericanOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4881,7 +4889,7 @@ caplib::priceFxAsianOption(instrumentHandle, asOfDate, mktDataHandle, pricingSet
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -4999,7 +5007,7 @@ caplib::priceFxDigitalOption(instrumentHandle, asOfDate, mktDataHandle, pricingS
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5110,7 +5118,7 @@ caplib::priceFxOneTouchOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5222,7 +5230,7 @@ caplib::priceFxDoubleTouchOption(instrumentHandle, asOfDate, mktDataHandle, pric
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5335,7 +5343,7 @@ caplib::priceFxSingleBarrierOption(instrumentHandle, asOfDate, mktDataHandle, pr
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5447,7 +5455,7 @@ caplib::priceFxDoubleBarrierOption(instrumentHandle, asOfDate, mktDataHandle, pr
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5561,7 +5569,7 @@ caplib::priceFxSingleSharkFinOption(instrumentHandle, asOfDate, mktDataHandle, p
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5682,7 +5690,7 @@ caplib::priceFxDoubleSharkFinOption(instrumentHandle, asOfDate, mktDataHandle, p
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5803,7 +5811,7 @@ caplib::priceFxPingPongOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -5923,7 +5931,7 @@ caplib::priceFxAirbagOption(instrumentHandle, asOfDate, mktDataHandle, pricingSe
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -6043,7 +6051,7 @@ caplib::priceFxRangeAccrualOption(instrumentHandle, asOfDate, mktDataHandle, pri
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -6161,7 +6169,7 @@ caplib::priceFxPhoenixAutoCallableNote(instrumentHandle, asOfDate, mktDataHandle
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -6285,7 +6293,7 @@ caplib::priceFxSnowballAutoCallableNote(instrumentHandle, asOfDate, mktDataHandl
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -6407,7 +6415,7 @@ caplib::createFxSpotTemplate(instName, currencyPair, spotDayConvention, calendar
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 currencyPair STRING 类型。货币对标识，通常为基准币种/目标币种格式。**有效性:** 必须标识两个非空且不同的币种。
 
@@ -6453,15 +6461,15 @@ caplib::createFxSpotRate(value, baseCurrency, targetCurrency, refDate, spotDate,
 
 参数
 
-value DOUBLE 类型。报价、利率或即期汇率数值。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+value DOUBLE 类型。报价、利率或即期汇率数值。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 baseCurrency STRING 类型。外汇货币对中的基准币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
 targetCurrency STRING 类型。外汇货币对中的目标币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-refDate DATE 类型。参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+refDate DATE 类型。参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-spotDate DATE 类型。即期结算日。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+spotDate DATE 类型。即期结算日。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -6497,7 +6505,7 @@ caplib::createFxForwardTemplate(instName, fixingOffset, currencyPair, deliveryDa
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 fixingOffset STRING 或 INT 类型。定盘偏移期限。**有效性:** INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 `Y/M/W/D`（或完整英文单位），省略单位时按天计，负号会被保留。
 
@@ -6544,7 +6552,7 @@ caplib::createFxSwapTemplate(instName, startConvention, currencyPair, calendars,
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 startConvention STRING 类型。工具起息约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
 
@@ -6595,7 +6603,7 @@ caplib::createFxNdfTemplate(instName, fixingOffset, currencyPair, deliveryDayCon
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 fixingOffset STRING 或 INT 类型。定盘偏移期限。**有效性:** INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 `Y/M/W/D`（或完整英文单位），省略单位时按天计，负号会被保留。
 
@@ -6646,15 +6654,15 @@ caplib::createFxForward(buyCurrency, buyAmount, sellCurrency, sellAmount, delive
 
 buyCurrency STRING 类型。买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-buyAmount DOUBLE 类型。买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+buyAmount DOUBLE 类型。买入金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 sellCurrency STRING 类型。卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-sellAmount DOUBLE 类型。卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+sellAmount DOUBLE 类型。卖出金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-deliveryDate DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+deliveryDate DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-expiryDate DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiryDate DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -6690,27 +6698,27 @@ caplib::createFxSwap(nearBuyCurrency, nearBuyAmount, nearSellCurrency, nearSellA
 
 nearBuyCurrency STRING 类型。近端买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-nearBuyAmount DOUBLE 类型。近端买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+nearBuyAmount DOUBLE 类型。近端买入金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 nearSellCurrency STRING 类型。近端卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-nearSellAmount DOUBLE 类型。近端卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+nearSellAmount DOUBLE 类型。近端卖出金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-nearDeliveryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。
+nearDeliveryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；函数不检查先后顺序。
 
-nearExpiryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。
+nearExpiryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；函数不检查先后顺序。
 
 farBuyCurrency STRING 类型。远端买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-farBuyAmount DOUBLE 类型。远端买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+farBuyAmount DOUBLE 类型。远端买入金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 farSellCurrency STRING 类型。远端卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-farSellAmount DOUBLE 类型。远端卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+farSellAmount DOUBLE 类型。远端卖出金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-farDeliveryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。
+farDeliveryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；函数不检查先后顺序。
 
-farExpiryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；包装器不检查先后顺序。
+farExpiryDate DATE 类型。日期或日期数组。**有效性:** 必须是非空 DolphinDB DATE 标量。必须满足函数所述的业务日期关系；函数不检查先后顺序。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -6747,17 +6755,17 @@ caplib::createFxNonDeliverableForward(buyCurrency, buyAmount, sellCurrency, sell
 
 buyCurrency STRING 类型。买入币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-buyAmount DOUBLE 类型。买入金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+buyAmount DOUBLE 类型。买入金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 sellCurrency STRING 类型。卖出币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-sellAmount DOUBLE 类型。卖出金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+sellAmount DOUBLE 类型。卖出金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 settlementCurrency STRING 类型。结算币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-deliveryDate DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+deliveryDate DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-expiryDate DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiryDate DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -6839,17 +6847,17 @@ caplib::createFxMktDataSet(asOfDate, domDiscountCurve, forDiscountCurve, spot, v
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-domDiscountCurve STRING 类型。本币贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+domDiscountCurve STRING 类型。本币贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-forDiscountCurve STRING 类型。外币贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+forDiscountCurve STRING 类型。外币贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-spot STRING 类型。当前现货价格。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+spot STRING 类型。当前现货价格。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-volSurface STRING 类型。波动率曲面 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+volSurface STRING 类型。波动率曲面 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -6905,17 +6913,17 @@ caplib::createFxRiskSettings(irCurveSettings, priceSettings, volSettings, priceV
 
 参数
 
-irCurveSettings STRING 类型。利率曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+irCurveSettings STRING 类型。利率曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-priceSettings STRING 类型。价格风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+priceSettings STRING 类型。价格风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-volSettings STRING 类型。波动率风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+volSettings STRING 类型。波动率风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-priceVolSettings STRING 类型。价格-波动率联合风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+priceVolSettings STRING 类型。价格-波动率联合风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -6962,15 +6970,15 @@ caplib::buildEqIndexDividendCurve(asOfDate, termDates, futurePrices, optionPrice
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 futurePrices DOUBLE 向量 类型。期货价格数组。**有效性:** 所有元素必须有限并与配对日期等长；通常应为正，但可出现负价格的市场由下游业务规则决定。
 
-optionPrices TABLE 类型。期权价格矩阵或表。**有效性:** 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；包装器主要检查类型/形状。
+optionPrices TABLE 类型。期权价格矩阵或表。**有效性:** 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；函数主要检查类型/形状。
 
-spot DOUBLE 类型。当前现货价格。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+spot DOUBLE 类型。当前现货价格。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 discountCurveHandle STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -7028,9 +7036,9 @@ caplib::buildEqVolatilitySurface(asOfDate, underlying, definitionHandle, quoteMa
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 definitionHandle STRING 类型。波动率曲面定义 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -7128,17 +7136,17 @@ exerciseType STRING 类型。期权行权风格。**有效性:** 值必须是以
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOT_UNDERLYING_TYPE`, `FUTURE_UNDERLYING_TYPE`。
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 payoffTypes STRING 矩阵/向量 类型。与报价值对齐的收益类型矩阵或向量。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`CALL`, `PUT`, `STRADDLE`, `STRANGLE`, `RISK_REVERSAL`, `BUTTERFLY`, `ATM_STRADDLE`。
 
-optionPrices DOUBLE 矩阵/向量 类型。期权价格矩阵或表。**有效性:** 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；包装器主要检查类型/形状。
+optionPrices DOUBLE 矩阵/向量 类型。期权价格矩阵或表。**有效性:** 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；函数主要检查类型/形状。
 
-optionStrikes DOUBLE 矩阵/向量 类型。期权行权价矩阵或向量。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+optionStrikes DOUBLE 矩阵/向量 类型。期权行权价矩阵或向量。**有效性:** 必须非负且有限；函数仅检查类型/形状。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -7196,7 +7204,7 @@ caplib::priceEqEuropeanOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -7300,11 +7308,11 @@ caplib::createEqMktDataSet(asOfDate, underlying, underlyingPrice, dcHandle, divH
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 dcHandle STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -7316,7 +7324,7 @@ quantoDcHandle STRING 类型。Quanto 贴现曲线 ObjectCache 句柄。**有效
 
 quantoFxVolHandle STRING 类型。Quanto 外汇波动率曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-quantoCorrelation DOUBLE 类型。Quanto 调整相关系数。**有效性:** 必须有限且业务有效范围为 `[-1,1]`；包装器仅检查类型。
+quantoCorrelation DOUBLE 类型。Quanto 调整相关系数。**有效性:** 必须有限且业务有效范围为 `[-1,1]`；函数仅检查类型。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -7444,11 +7452,11 @@ caplib::createEuropeanOption(payoffType, strike, expiry, delivery, nominal, payo
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；函数仅检查类型/形状。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
@@ -7458,7 +7466,7 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -7498,13 +7506,13 @@ caplib::createAmericanOption(payoffType, strike, expiry, delivery, settlementDay
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；函数仅检查类型/形状。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
@@ -7514,7 +7522,7 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -7554,17 +7562,17 @@ caplib::createDigitalOption(payoffType, strike, expiry, delivery, cash, asset, n
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -7572,7 +7580,7 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -7612,11 +7620,11 @@ caplib::createAsianOption(payoffType, strike, expiry, delivery, strikeType, avgM
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；函数仅检查类型/形状。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 strikeType STRING 类型。行权价类型。**有效性:** 可接受值：`FIXED`, `FIXED_STRIKE`, `FLOATING`, `FLOATING_STRIKE`。仅接受所示精确拼写。
 
@@ -7632,15 +7640,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -7681,25 +7689,25 @@ caplib::createOneTouchOption(expiry, delivery, barrierType, barrierValue, barrie
 
 参数
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 barrierType STRING 类型。障碍方向或类型枚举。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-barrierValue DOUBLE 类型。障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+barrierValue DOUBLE 类型。障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -7707,15 +7715,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -7752,29 +7760,29 @@ caplib::createDoubleTouchOption(expiry, delivery, lowerBarrierType, lowerBarrier
 
 参数
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 lowerBarrierType STRING 类型。下障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 upperBarrierType STRING 类型。上障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-upperBarrierValue DOUBLE 类型。上障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+upperBarrierValue DOUBLE 类型。上障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -7782,15 +7790,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -7830,27 +7838,27 @@ caplib::createSingleBarrierOption(payoffType, strike, expiry, delivery, barrierT
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 barrierType STRING 类型。障碍方向或类型枚举。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-barrierValue DOUBLE 类型。障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+barrierValue DOUBLE 类型。障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-cashRebate DOUBLE 类型。现金返还金额。**有效性:** 必须非负且有限。
+cashRebate DOUBLE 类型。现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-assetRebate DOUBLE 类型。资产返还金额。**有效性:** 必须非负且有限。
+assetRebate DOUBLE 类型。资产返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -7858,15 +7866,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -7906,35 +7914,35 @@ caplib::createDoubleBarrierOption(payoffType, strike, expiry, delivery, lowerBar
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 lowerBarrierType STRING 类型。下障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 upperBarrierType STRING 类型。上障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-upperBarrierValue DOUBLE 类型。上障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+upperBarrierValue DOUBLE 类型。上障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-lowerCashRebate DOUBLE 类型。下障碍现金返还金额。**有效性:** 必须非负且有限。
+lowerCashRebate DOUBLE 类型。下障碍现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-lowerAssetRebate DOUBLE 类型。下障碍资产返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+lowerAssetRebate DOUBLE 类型。下障碍资产返还金额。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-upperCashRebate DOUBLE 类型。上障碍现金返还金额。**有效性:** 必须非负且有限。
+upperCashRebate DOUBLE 类型。上障碍现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-upperAssetRebate DOUBLE 类型。上障碍资产返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+upperAssetRebate DOUBLE 类型。上障碍资产返还金额。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -7942,15 +7950,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -7990,17 +7998,17 @@ caplib::createCollarOption(payoffType, lowerGearing, upperGearing, lowerStrike, 
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-lowerGearing DOUBLE 类型。下行收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+lowerGearing DOUBLE 类型。下行收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-upperGearing DOUBLE 类型。上行收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+upperGearing DOUBLE 类型。上行收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-lowerStrike DOUBLE 类型。下行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+lowerStrike DOUBLE 类型。下行权价。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-upperStrike DOUBLE 类型。上行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+upperStrike DOUBLE 类型。上行权价。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
@@ -8010,7 +8018,7 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -8048,29 +8056,29 @@ caplib::createSingleSharkFinOption(payoffType, strike, expiry, delivery, gearing
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-strike DOUBLE 类型。行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+strike DOUBLE 类型。行权价。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-gearing DOUBLE 类型。收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+gearing DOUBLE 类型。收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 performanceType STRING 类型。收益表现计算类型。**有效性:** 可接受值：``, `RELATIVE`, `RELATIVE_PERFORM_TYPE`, `ABSOLUTE`, `ABSOLUTE_PERFORM_TYPE`。仅接受所示精确拼写。
 
 barrierType STRING 类型。障碍方向或类型枚举。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-barrierValue DOUBLE 类型。障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+barrierValue DOUBLE 类型。障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-cashRebate DOUBLE 类型。现金返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+cashRebate DOUBLE 类型。现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-assetRebate DOUBLE 类型。资产返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+assetRebate DOUBLE 类型。资产返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
@@ -8080,15 +8088,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -8130,37 +8138,37 @@ caplib::createDoubleSharkFinOption(lowerStrike, upperStrike, expiry, delivery, l
 
 参数
 
-lowerStrike DOUBLE 类型。下行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+lowerStrike DOUBLE 类型。下行权价。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-upperStrike DOUBLE 类型。上行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+upperStrike DOUBLE 类型。上行权价。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-lowerParticipation DOUBLE 类型。下行参与率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+lowerParticipation DOUBLE 类型。下行参与率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-upperParticipation DOUBLE 类型。上行参与率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+upperParticipation DOUBLE 类型。上行参与率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 performanceType STRING 类型。收益表现计算类型。**有效性:** 可接受值：``, `RELATIVE`, `RELATIVE_PERFORM_TYPE`, `ABSOLUTE`, `ABSOLUTE_PERFORM_TYPE`。仅接受所示精确拼写。
 
-lowerBarrier DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+lowerBarrier DOUBLE 类型。下障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-upperBarrier DOUBLE 类型。上障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+upperBarrier DOUBLE 类型。上障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-lowerCashRebate DOUBLE 类型。下障碍现金返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+lowerCashRebate DOUBLE 类型。下障碍现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-lowerAssetRebate DOUBLE 类型。下障碍资产返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+lowerAssetRebate DOUBLE 类型。下障碍资产返还金额。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-upperCashRebate DOUBLE 类型。上障碍现金返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+upperCashRebate DOUBLE 类型。上障碍现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-upperAssetRebate DOUBLE 类型。上障碍资产返还金额。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+upperAssetRebate DOUBLE 类型。上障碍资产返还金额。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
@@ -8170,15 +8178,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -8221,19 +8229,19 @@ caplib::createRangeAccrualOption(expiry, delivery, asset, cash, lowerBarrier, up
 
 参数
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-lowerBarrier DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限。
+lowerBarrier DOUBLE 类型。下障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-upperBarrier DOUBLE 类型。上障碍水平。**有效性:** 必须非负且有限。
+upperBarrier DOUBLE 类型。上障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -8241,15 +8249,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -8292,27 +8300,27 @@ caplib::createAirbagOption(payoffType, expiry, delivery, lowerStrike, upperStrik
 
 payoffType STRING 类型。收益类型，例如 CALL 或 PUT。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-lowerStrike DOUBLE 类型。下行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+lowerStrike DOUBLE 类型。下行权价。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-upperStrike DOUBLE 类型。上行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+upperStrike DOUBLE 类型。上行权价。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
-lowerGearing DOUBLE 类型。下行收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+lowerGearing DOUBLE 类型。下行收益杠杆。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-upperGearing DOUBLE 类型。上行收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+upperGearing DOUBLE 类型。上行收益杠杆。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
-knockInStrike DOUBLE 类型。敲入后使用的行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+knockInStrike DOUBLE 类型。敲入后使用的行权价。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
 barrierType STRING 类型。障碍方向或类型枚举。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-barrierValue DOUBLE 类型。障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+barrierValue DOUBLE 类型。障碍水平。**有效性:** 仅要求非空 DOUBLE 标量；可为负、零或正，函数不检查有限性。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -8320,15 +8328,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -8370,29 +8378,29 @@ caplib::createPingPongOption(expiry, delivery, lowerBarrierType, lowerBarrierVal
 
 参数
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 lowerBarrierType STRING 类型。下障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须非负且有限。
+lowerBarrierValue DOUBLE 类型。下障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 upperBarrierType STRING 类型。上障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-upperBarrierValue DOUBLE 类型。上障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+upperBarrierValue DOUBLE 类型。上障碍水平。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 barrierObsType STRING 类型。障碍观察约定。**有效性:** 可接受值：``, `CONTINUOUS`, `CONTINUOUS_OBSERVATION_TYPE`, `DISCRETE`, `DISCRETE_OBSERVATION_TYPE`。仅接受所示精确拼写。
 
 paymentType STRING 类型。返还或障碍支付时点类型。**有效性:** 可接受值：``, `PAY_AT_HIT`, `PAH`, `PAY_AT_MATURITY`, `PAM`。仅接受所示精确拼写。
 
-cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+cash DOUBLE 类型。现金收益或现金返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+asset DOUBLE 类型。资产收益或资产返还金额。**有效性:** 必须非负且有限；负数会被插件拒绝。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；零或负数会被插件拒绝。
 
 payoffCurrency STRING 类型。收益支付币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
@@ -8400,15 +8408,15 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+fixingDates DATE 向量 类型。观察或定盘日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+fixingValues DOUBLE 向量 类型。与观察日期对齐的定盘值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
-fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+fixingWeights DOUBLE 向量 类型。观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -8452,35 +8460,35 @@ caplib::createPhoenixAutoCallableNote(couponPayoffType, couponStrike, couponRate
 
 couponPayoffType STRING 类型。票息收益类型。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-couponStrike DOUBLE 类型。票息条件使用的行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+couponStrike DOUBLE 类型。票息条件使用的行权价。**有效性:** 必须非负且有限；函数仅检查类型/形状。
 
-couponRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+couponRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。
 
-startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-couponDates DATE 向量 类型。票息支付日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+couponDates DATE 向量 类型。票息支付日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 knockOutBarrierType STRING 类型。敲出障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-knockOutBarrierValue DOUBLE 类型。敲出障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+knockOutBarrierValue DOUBLE 类型。敲出障碍水平。**有效性:** 必须非负且有限；函数通常仅检查类型。
 
 knockInBarrierType STRING 类型。敲入障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-knockInBarrierValue DOUBLE 类型。敲入障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+knockInBarrierValue DOUBLE 类型。敲入障碍水平。**有效性:** 必须非负且有限；函数通常仅检查类型。
 
 longShort STRING 类型。多空方向。**有效性:** 可接受值：`BUY`, `Buy`, `buy`, `SELL`, `Sell`, `sell`。仅接受所示精确拼写。
 
 knockInPayoffType STRING 类型。敲入后收益类型。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-knockInPayoffStrike DOUBLE 类型。敲入后收益使用的行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+knockInPayoffStrike DOUBLE 类型。敲入后收益使用的行权价。**有效性:** 必须非负且有限；函数仅检查类型/形状。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
@@ -8490,21 +8498,21 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-knockOutDates DATE 向量 类型。敲出观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+knockOutDates DATE 向量 类型。敲出观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 knockOutValues DOUBLE 向量 类型。与敲出日期对齐的敲出观察值数组。**有效性:** 所有障碍水平必须非负且有限，并与对应日期/权重向量等长。
 
-knockOutWeights DOUBLE 向量 类型。敲出观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+knockOutWeights DOUBLE 向量 类型。敲出观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
-knockInDates DATE 向量 类型。敲入观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+knockInDates DATE 向量 类型。敲入观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 knockInValues DOUBLE 向量 类型。与敲入日期对齐的敲入观察值数组。**有效性:** 所有障碍水平必须非负且有限，并与对应日期/权重向量等长。
 
-knockInWeights DOUBLE 向量 类型。敲入观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+knockInWeights DOUBLE 向量 类型。敲入观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -8550,37 +8558,37 @@ caplib::createSnowballAutoCallableNote(couponRate, startDate, couponDates, dayCo
 
 参数
 
-couponRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+couponRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+startDate DATE 类型。起始日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-couponDates DATE 向量 类型。票息支付日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+couponDates DATE 向量 类型。票息支付日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。
 
 knockOutBarrierType STRING 类型。敲出障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-knockOutBarrierValue DOUBLE 类型。敲出障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+knockOutBarrierValue DOUBLE 类型。敲出障碍水平。**有效性:** 必须非负且有限；函数通常仅检查类型。
 
 knockInBarrierType STRING 类型。敲入障碍类型。**有效性:** 可接受值：`DOWN_IN`, `UAI`, `DOWN_AND_IN`, `UP_IN`, `DAO`, `UP_AND_IN`, `DOWN_OUT`, `DAI`, `DOWN_AND_OUT`, `UP_OUT`, `UAO`, `UP_AND_OUT`。仅接受所示精确拼写。
 
-knockInBarrierValue DOUBLE 类型。敲入障碍水平。**有效性:** 必须非负且有限；包装器通常仅检查类型。
+knockInBarrierValue DOUBLE 类型。敲入障碍水平。**有效性:** 必须非负且有限；函数通常仅检查类型。
 
 longShort STRING 类型。多空方向。**有效性:** 可接受值：`BUY`, `Buy`, `buy`, `SELL`, `Sell`, `sell`。仅接受所示精确拼写。
 
 knockInPayoffType STRING 类型。敲入后收益类型。**有效性:** 可接受值：`CALL`, `call`, `PUT`, `put`。仅接受所示精确拼写。
 
-knockInPayoffStrike DOUBLE 类型。敲入后收益使用的行权价。**有效性:** 必须非负且有限；包装器仅检查类型/形状。
+knockInPayoffStrike DOUBLE 类型。敲入后收益使用的行权价。**有效性:** 必须非负且有限；函数仅检查类型/形状。
 
-knockInPayoffGearing DOUBLE 类型。敲入收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+knockInPayoffGearing DOUBLE 类型。敲入收益杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
-referencePrice DOUBLE 类型。收益结构使用的参考价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+referencePrice DOUBLE 类型。收益结构使用的参考价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+expiry DATE 类型。到期日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；包装器不检查此关系。
+delivery DATE 类型。交割或结算日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关交易、参考或到期日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；包装器通常仅检查类型。
+settlementDays INT 类型。交易或行权到结算的工作日天数。**有效性:** 必须非负；函数通常仅检查类型。
 
 nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限。
 
@@ -8590,21 +8598,21 @@ underlyingType STRING 类型。标的类型枚举。**有效性:** 可接受值�
 
 underlyingCurrency STRING 类型。标的资产币种。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
-knockOutDates DATE 向量 类型。敲出观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+knockOutDates DATE 向量 类型。敲出观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 knockOutValues DOUBLE 向量 类型。与敲出日期对齐的敲出观察值数组。**有效性:** 所有障碍水平必须非负且有限，并与对应日期/权重向量等长。
 
-knockOutWeights DOUBLE 向量 类型。敲出观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+knockOutWeights DOUBLE 向量 类型。敲出观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
-knockInDates DATE 向量 类型。敲入观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+knockInDates DATE 向量 类型。敲入观察日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 knockInValues DOUBLE 向量 类型。与敲入日期对齐的敲入观察值数组。**有效性:** 所有障碍水平必须非负且有限，并与对应日期/权重向量等长。
 
-knockInWeights DOUBLE 向量 类型。敲入观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；包装器不强制归一化。
+knockInWeights DOUBLE 向量 类型。敲入观察权重数组。**有效性:** 所有权重必须非负且有限，向量须与配对日期/数值等长，并且总权重必须大于零；函数不强制归一化。
 
 returnJson BOOL 类型。可选。省略或为 false 时仅返回 ObjectCache 句柄；为 true 时返回 [handle, protobufJson]。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
@@ -8653,7 +8661,7 @@ caplib::priceEqAmericanOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -8759,7 +8767,7 @@ caplib::priceEqAsianOption(instrumentHandle, asOfDate, mktDataHandle, pricingSet
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -8873,7 +8881,7 @@ caplib::priceEqDigitalOption(instrumentHandle, asOfDate, mktDataHandle, pricingS
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -8979,7 +8987,7 @@ caplib::priceEqOneTouchOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9086,7 +9094,7 @@ caplib::priceEqDoubleTouchOption(instrumentHandle, asOfDate, mktDataHandle, pric
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9194,7 +9202,7 @@ caplib::priceEqSingleBarrierOption(instrumentHandle, asOfDate, mktDataHandle, pr
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9302,7 +9310,7 @@ caplib::priceEqDoubleBarrierOption(instrumentHandle, asOfDate, mktDataHandle, pr
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9411,7 +9419,7 @@ caplib::priceEqSingleSharkFinOption(instrumentHandle, asOfDate, mktDataHandle, p
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9527,7 +9535,7 @@ caplib::priceEqDoubleSharkFinOption(instrumentHandle, asOfDate, mktDataHandle, p
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9644,7 +9652,7 @@ caplib::priceEqPingPongOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9759,7 +9767,7 @@ caplib::priceEqAirbagOption(instrumentHandle, asOfDate, mktDataHandle, pricingSe
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9875,7 +9883,7 @@ caplib::priceEqRangeAccrualOption(instrumentHandle, asOfDate, mktDataHandle, pri
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -9986,7 +9994,7 @@ caplib::priceEqPhoenixAutoCallableNote(instrumentHandle, asOfDate, mktDataHandle
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10105,7 +10113,7 @@ caplib::priceEqSnowballAutoCallableNote(instrumentHandle, asOfDate, mktDataHandl
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10224,9 +10232,9 @@ caplib::buildCmVolatilitySurface(asOfDate, underlying, definitionHandle, quoteMa
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 definitionHandle STRING 类型。波动率曲面定义 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10304,7 +10312,7 @@ caplib::buildPmYieldCurve(asOfDate, parCurveHandle, discountCurveHandle, pmTempl
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 parCurveHandle STRING 类型。平价曲线输入对象 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10312,21 +10320,21 @@ discountCurveHandle STRING 类型。贴现曲线 ObjectCache 句柄。**有效�
 
 pmTemplateHandle STRING 类型。贵金属模板 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-spotPrice DOUBLE 类型。标的或贵金属的即期价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+spotPrice DOUBLE 类型。标的或贵金属的即期价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 calcJacobian INT 类型。是否计算并返回校准雅可比信息。**有效性:** 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。
 
-dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。
+dayCountConvention STRING 类型。计息惯例。**有效性:** 值必须是以下完整 protobuf 标签之一：`ACT_360`, `ACTUAL_360`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `ACT_ACT_ISMA`, `ACTUAL_ACTUAL_ISMA`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `THIRTY_360`, `BOND_BASIS`, `THIRTY_E_360`, `EUROBOND_BASIS`, `THIRTY_E_360_ISDA`, `ONE_ONE`, `THIRTY_U_360`, `THIRTY_U_360_EOM`, `THIRTY_360_PSA`, `THIRTY_E_360_PLUS`, `THIRTY_360_IT`, `ACT_ACT_AFB`, `ACTUAL_ACTUAL_AFB`, `ACT_364`, `ACTUAL_364`, `ACT_365_25`, `ACTUAL_365_25`, `ACT_365_ACT`, `ACTUAL_365_ACTUAL`, `ACT_365_L`, `ACTUAL_365_LONG`, `ACT_365_NL`, `ACTUAL_365_NO_LEAP`, `ACT_ACT_YEAR`, `ACTUAL_ACTUAL_YEAR`, `BUSINESS_252`。其中 `ONE_ONE` 会使各支柱年化时间全部相同（服务端报「abscissas are not in ascending order」），`BUSINESS_252` 依赖按交易日计数的日历、当前日历体系下构建失败；当前版本在本接口传入这两个取值会抛异常。
 
-interpMethod STRING 类型。插值方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`LINEAR_INTERP`, `CUBIC_SPLINE_INTERP`, `LEFT_CONTINUOUS_FLAT_INTERP`, `SABR_INTERP`, `SVI_INTERP`, `LOG_MONEYNESS_CUBIC_SPLINE_INTERP`, `SABR_NORMAL_INTERP`, `QUADRATIC_POLYNOMIAL_INTERP`, `CUBIC_POLYNOMIAL_INTERP`, `CUBIC_HERMITE_SPLINE_INTERP`。
+interpMethod STRING 类型。插值方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`LINEAR_INTERP`, `CUBIC_SPLINE_INTERP`, `LEFT_CONTINUOUS_FLAT_INTERP`, `SABR_INTERP`, `SVI_INTERP`, `LOG_MONEYNESS_CUBIC_SPLINE_INTERP`, `SABR_NORMAL_INTERP`, `QUADRATIC_POLYNOMIAL_INTERP`, `CUBIC_POLYNOMIAL_INTERP`, `CUBIC_HERMITE_SPLINE_INTERP`。其中 `SABR_INTERP`、`SABR_NORMAL_INTERP` 需要 4 个 SABR 模型参数，`SVI_INTERP` 需要 5 个 SVI 模型参数（a、b、rho、m、sigma），`LOG_MONEYNESS_CUBIC_SPLINE_INTERP` 需要相应的模型参数网格；本接口的输入不含这些参数，当前版本传入会抛异常。
 
-extrapMethod STRING 类型。外推方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`FLAT_EXTRAP`, `LINEAR_EXTRAP`, `NATURAL_EXTRAP`, `ADJ_FLAT_EXTRAP`。
+extrapMethod STRING 类型。外推方法。**有效性:** 值必须是以下完整 protobuf 标签之一：`FLAT_EXTRAP`, `LINEAR_EXTRAP`, `NATURAL_EXTRAP`, `ADJ_FLAT_EXTRAP`。其中 `NATURAL_EXTRAP` 不被本接口当前的构建服务支持，传入会抛异常。
 
-curveType STRING 类型。曲线值类型，例如零利率、贴现因子或利差。**有效性:** 值必须是以下完整 protobuf 标签之一：`ZERO_RATE`, `LOG_DISCOUNT`, `FORWARD_RATE`。
+curveType STRING 类型。曲线值类型，例如零利率、贴现因子或利差。**有效性:** 值必须是以下完整 protobuf 标签之一：`ZERO_RATE`, `LOG_DISCOUNT`, `FORWARD_RATE`。其中 `FORWARD_RATE` 不被本接口当前的构建服务支持，传入会抛异常。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 method STRING 类型。计算、校准或有限差分方法选择器。**有效性:** 值必须是以下完整 protobuf 标签之一：`CENTRAL_DIFFERENCE_METHOD`, `ONE_SIDE_DOWN_METHOD`, `ONE_SIDE_UP_METHOD`。
 
@@ -10387,15 +10395,15 @@ caplib::buildPmVolatilitySurface(asOfDate, underlying, definitionHandle, quoteMa
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 definitionHandle STRING 类型。波动率曲面定义 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
 quoteMatrixHandle STRING 类型。期权报价矩阵 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 discountCurveHandle STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10476,23 +10484,23 @@ caplib::createCmMktDataSet(asOfDate, underlying, underlyingPrice, discountCurve,
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+underlyingPrice DOUBLE 类型。当前标的价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-dividendCurve STRING 类型。股息或远期收益曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+dividendCurve STRING 类型。股息或远期收益曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-volSurface STRING 类型。波动率曲面 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+volSurface STRING 类型。波动率曲面 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-quantoDiscountCurve STRING 类型。Quanto 贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+quantoDiscountCurve STRING 类型。Quanto 贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-quantoFxVolCurve STRING 类型。Quanto 外汇波动率曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+quantoFxVolCurve STRING 类型。Quanto 外汇波动率曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-quantoCorrelation DOUBLE 类型。Quanto 调整相关系数。**有效性:** 必须有限且业务有效范围为 `[-1,1]`；包装器仅检查类型。
+quantoCorrelation DOUBLE 类型。Quanto 调整相关系数。**有效性:** 必须有限且业务有效范围为 `[-1,1]`；函数仅检查类型。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -10604,7 +10612,7 @@ caplib::priceCmEuropeanOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10698,7 +10706,7 @@ caplib::priceCmAmericanOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10792,7 +10800,7 @@ caplib::priceCmAsianOption(instrumentHandle, asOfDate, mktDataHandle, pricingSet
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10891,7 +10899,7 @@ caplib::priceCmDigitalOption(instrumentHandle, asOfDate, mktDataHandle, pricingS
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -10985,7 +10993,7 @@ caplib::priceCmOneTouchOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11080,7 +11088,7 @@ caplib::priceCmDoubleTouchOption(instrumentHandle, asOfDate, mktDataHandle, pric
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11176,7 +11184,7 @@ caplib::priceCmSingleBarrierOption(instrumentHandle, asOfDate, mktDataHandle, pr
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11271,7 +11279,7 @@ caplib::priceCmDoubleBarrierOption(instrumentHandle, asOfDate, mktDataHandle, pr
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11367,7 +11375,7 @@ caplib::priceCmSingleSharkFinOption(instrumentHandle, asOfDate, mktDataHandle, p
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11469,7 +11477,7 @@ caplib::priceCmDoubleSharkFinOption(instrumentHandle, asOfDate, mktDataHandle, p
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11573,7 +11581,7 @@ caplib::priceCmPingPongOption(instrumentHandle, asOfDate, mktDataHandle, pricing
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11674,7 +11682,7 @@ caplib::priceCmAirbagOption(instrumentHandle, asOfDate, mktDataHandle, pricingSe
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11777,7 +11785,7 @@ caplib::priceCmRangeAccrualOption(instrumentHandle, asOfDate, mktDataHandle, pri
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11876,7 +11884,7 @@ caplib::priceCmPhoenixAutoCallableNote(instrumentHandle, asOfDate, mktDataHandle
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -11980,7 +11988,7 @@ caplib::priceCmSnowballAutoCallableNote(instrumentHandle, asOfDate, mktDataHandl
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -12082,9 +12090,9 @@ caplib::createPmCashTemplate(instName, startDelay, deliveryDayConvention, calend
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-startDelay INT 类型。起息或交割延迟天数。**有效性:** 非负整数（天数）。
+startDelay INT 类型。起息或交割延迟天数。**有效性:** 仅接受 INT 标量（天数）；可为负、零或正，STRING 输入会被插件拒绝。
 
 deliveryDayConvention STRING 类型。交割日调整约定。**有效性:** 识别值：`FOLLOWING`, `MODIFIED_FOLLOWING`, `PRECEDING`, `MODIFIED_PRECEDING`, `UNADJUSTED`。不区分大小写。任何其他字符串均回退到函数指定的默认营业日约定。
 
@@ -12123,13 +12131,13 @@ caplib::createPmParRateCurve(asOfDate, currency, curveName, pillarsTable, handle
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-pillarsTable MATRIX/TABLE 类型。曲线节点输入表。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外包装器不强制非空。
+pillarsTable MATRIX/TABLE 类型。曲线节点输入表。**有效性:** 必须具有所列元素类型和形状；元素不得为空；除明确说明外函数不强制非空。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12180,7 +12188,7 @@ riskReversal STRING 类型。设置对象的缓存句柄或配置值。**有效�
 
 smileQuoteType STRING 类型。波动率微笑报价类型。**有效性:** 值必须是以下完整 protobuf 标签之一：`BUTTERFLY_QUOTE`, `MARKET_STRANGLE_QUOTE`, `WINGS_RATIO_BF_QUOTE`。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12214,17 +12222,17 @@ caplib::createPmOptionQuoteMatrix(underlying, asOfDate, terms, payoffTypes, delt
 
 参数
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-terms STRING 向量 类型。报价期限数组。**有效性:** 每个元素必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，字符串解析不保留负号。
+terms STRING 向量 类型。报价期限数组。**有效性:** 每个元素为「正整数 + 单位」形式的期限字符串，如 `3M`、`1Y`（单位取 `Y/M/W/D` 或完整英文单词）；`ON`/`TN` 特殊期限与省略单位的纯数字（按天计）也被接受，负号、小数或无法识别的期限字符串会被服务端拒绝（报 `Invalid terms period`）。
 
 payoffTypes STRING 矩阵/向量 类型。与报价值对齐的收益类型矩阵或向量。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`CALL`, `PUT`, `STRADDLE`, `STRANGLE`, `RISK_REVERSAL`, `BUTTERFLY`, `ATM_STRADDLE`。
 
-deltas DOUBLE 矩阵/向量 类型。Delta 行权价矩阵或向量。**有效性:** 所有元素必须有限且位于 `[-1,1]`，形状须与配对报价矩阵一致；包装器仅强制形状/类型。
+deltas DOUBLE 矩阵/向量 类型。Delta 行权价矩阵或向量。**有效性:** 所有元素必须有限且位于 `[-1,1]`，形状须与配对报价矩阵一致；函数仅强制形状/类型。
 
-quotes DOUBLE 矩阵/向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+quotes DOUBLE 矩阵/向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12266,17 +12274,17 @@ exerciseType STRING 类型。期权行权风格。**有效性:** 值必须是以
 
 underlyingType STRING 类型。标的类型枚举。**有效性:** 值必须是以下完整 protobuf 标签之一：`SPOT_UNDERLYING_TYPE`, `FUTURE_UNDERLYING_TYPE`。
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+termDates DATE 向量 类型。报价期限对应的到期日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
 payoffTypes STRING 矩阵/向量 类型。与报价值对齐的收益类型矩阵或向量。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`CALL`, `PUT`, `STRADDLE`, `STRANGLE`, `RISK_REVERSAL`, `BUTTERFLY`, `ATM_STRADDLE`。
 
-strikes DOUBLE 矩阵/向量 类型。行权价数组或矩阵。**有效性:** 必须有限；价格型标的通常要求非负，利率型标的可为负。包装器仅检查类型/形状。
+strikes DOUBLE 矩阵/向量 类型。行权价数组或矩阵。**有效性:** 必须有限；价格型标的通常要求非负，利率型标的可为负。函数仅检查类型/形状。
 
-prices DOUBLE 矩阵/向量 类型。期权价格矩阵或报价数组。**有效性:** 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；包装器主要检查类型/形状。
+prices DOUBLE 矩阵/向量 类型。期权价格矩阵或报价数组。**有效性:** 所有元素必须非负且有限，并与配对行权价/期限参数形状一致；函数主要检查类型/形状。
 
-underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+underlying STRING 类型。标的资产、指数、商品或货币对标识。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12322,11 +12330,11 @@ caplib::createCreditCurve(asOfDate, pillarDates, spreads, dayCountConvention, in
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；包装器不检查排序或日期先后关系。
+pillarDates DATE 向量 类型。曲线节点日期数组。**有效性:** 必须是不含空值的 DATE/INT 日期向量，长度须与配对参数一致。表示日程或期限序列时通常应严格递增；函数不检查排序或日期先后关系。
 
-spreads DOUBLE 向量 类型。信用利差或曲线利差数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外包装器不强制非空。
+spreads DOUBLE 向量 类型。信用利差或曲线利差数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限；除明确说明外函数不强制非空。
 
 dayCountConvention STRING 类型。计息惯例。**有效性:** 可接受值：`ACT_360`, `ACTUAL_360`, `ACT/360`, `ACT_365`, `ACT_365_FIXED`, `ACTUAL_365_FIXED`, `ACT/365`, `ACT_ACT`, `ACT_ACT_ISDA`, `ACTUAL_ACTUAL_ISDA`, `ACT_ACT_ICMA`, `ACTUAL_ACTUAL_ICMA`, `THIRTY_360`, `30_360`, `30/360`, `BOND_BASIS`。不区分大小写。
 
@@ -12334,7 +12342,7 @@ interp STRING 类型。插值方法。**有效性:** 可接受值：`LINEAR_INTE
 
 extrap STRING 类型。外推方法。**有效性:** 可接受值：`FLAT_EXTRAP`, `LINEAR_EXTRAP`。仅接受所示精确拼写。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12377,13 +12385,13 @@ delta BOOL 类型。是否计算 Delta 风险或 Delta 数值。**有效性:** �
 
 gamma BOOL 类型。是否计算 Gamma 风险。**有效性:** 必须是 BOOL 标量，仅可为 false 或 true。
 
-shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+shift DOUBLE 类型。风险或校准计算使用的扰动大小。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 method INT 类型。计算、校准或有限差分方法选择器。**有效性:** 映射：`value =2` 为 ONE_SIDE_UP。
 
 granularity INT 类型。风险桶或扰动粒度。**有效性:** 映射：`value =2` 为 TERM_STRIKE。
 
-scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；包装器仅检查 DOUBLE 类型。
+scaling DOUBLE 类型。风险扰动缩放因子。**有效性:** 必须严格为正且有限；函数仅检查 DOUBLE 类型。
 
 threading INT 类型。线程模式选择器。**有效性:** 仅 `1` 选择多线程；其他整数均为单线程。
 
@@ -12418,9 +12426,9 @@ caplib::buildBondCreditSpreadCurve(asOfDate, curveName, parCurveHandle, discount
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 parCurveHandle STRING 类型。平价曲线输入对象 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -12521,19 +12529,19 @@ caplib::createCreditParCurve(asOfDate, currency, curveName, instrumentNames, ins
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-instrumentNames STRING 向量 类型。市场工具名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+instrumentNames STRING 向量 类型。市场工具名称数组。**有效性:** 必须具有所列元素类型和形状；元素不得为空，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 instrumentTypes STRING 向量 类型。市场工具类型数组。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`DEPOSIT`, `FORWARD_RATE_AGREEMENT`, `IR_VANILLA_SWAP`, `OVERNIGHT_INDEX_SWAP`, `CROSS_CURRENCY_SWAP`, `MTM_CROSS_CURRENCY_SWAP`, `STD_CROSS_CURRENCY_SWAP`, `IR_BOND`, `NON_DELIVERABLE_SWAP`, `IR_EUROPEAN_SWAPTION`, `IR_CAP_FLOOR`, `IR_FUTURE`, `IR_FUTURE_IMM`, `IR_FUTURE_ASX`, `IR_VANILLA_BOND`, `IMM_FORWARD_RATE_AGREEMENT`, `IR_BOND_OPTION`, `IR_RANGEACCRUAL_SWAP`, `IR_STRUCTURED_SWAP`, `FX_SPOT`, `FX_FORWARD`, `FX_NON_DELIVERABLE_FORWARD`, `FX_SWAP`, `FX_SWAP_ON`, `FX_SWAP_TN`, `FX_EUROPEAN_OPTION`, `FX_TIME_OPTION`, `FX_DIGITAL_OPTION`, `FX_QUANTO_OPTION`, `FX_TOUCH_OPTION`, `FX_BARRIER_OPTION`, `FX_VANILLA_STRATEGY`, `FX_TOUCH_QUANTO_OPTION`, `FX_DIGITAL_QUANTO_OPTION`, `EQ_INDEX_FUTURE`, `EQ_EUROPEAN_OPTION`, `EQ_AMERICAN_OPTION`, `EQ_SPOT`, `EQ_VANILLA_OPTION`, `EQ_DIGITAL_OPTION`, `EQ_BARRIER_OPTION`, `EQ_RANGE_ACCRUAL_OPTION`, `EQ_TOUCH_OPTION`, `EQ_QUANTO_OPTION`, `CM_SPOT`, `CM_FUTURE`, `CM_EUROPEAN_OPTION`, `CM_AMERICAN_OPTION`, `CM_VANILLA_OPTION`, `CM_ASIAN_OPTION`, `CM_DIGITAL_OPTION`, `CM_SWAP`, `CM_DIGITAL_ASIAN_OPTION`, `PM_SPOT`, `PM_SWAP`, `CREDIT_DEFAULT_SWAP`, `SPOT`, `FUTURE`, `FORWARD`, `SWAP`, `EUROPEAN_OPTION`, `AMERICAN_OPTION`。
 
-maturities STRING 向量 类型。工具到期期限数组。**有效性:** 每个元素必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，字符串解析不保留负号。
+maturities STRING 向量 类型。工具到期期限数组。**有效性:** 每个元素必须使用正整数加 `Y/M/W/D`（或完整英文单位）；不支持小数，负号会在解析时被忽略（如 `-5Y` 会当作 `5Y` 处理），请务必使用正整数期限。
 
-quotes DOUBLE 向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外包装器不强制非空。
+quotes DOUBLE 向量 类型。市场报价值数组。**有效性:** 必须具有所列元素类型和形状；数值必须有限，长度/维度须与配对参数一致；除明确说明外函数不强制非空。
 
 startConventions STRING 向量 类型。工具起息日约定数组。**有效性:** 每个元素必须是以下完整 protobuf 标签之一：`SPOTSTART`, `TODAYSTART`, `TOMORROWSTART`。
 
@@ -12577,13 +12585,13 @@ caplib::buildCreditCurve(asOfDate, parCurveHandle, discountCurveHandle, curveNam
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 parCurveHandle STRING 类型。平价曲线输入对象 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
 discountCurveHandle STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+curveName STRING 类型。曲线业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 method STRING 类型。计算、校准或有限差分方法选择器。**有效性:** 必须为非空 STRING；值会原样传给信用曲线服务，插件未定义本地枚举。
 
@@ -12648,7 +12656,7 @@ caplib::priceCreditDefaultSwap(instrumentHandle, asOfDate, mktDataHandle, pricin
 
 instrumentHandle STRING 类型。被定价工具的 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
-asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。定价请求使用的估值日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 mktDataHandle STRING 类型。定价使用的市场数据集 ObjectCache 句柄。**有效性:** 必须是非空、已存在且 protobuf 类型匹配的 ObjectCache 键。
 
@@ -12743,19 +12751,19 @@ caplib::createCdsTemplate(instName, startDelay, settlementType, referencePrice, 
 
 参数
 
-instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+instName STRING 类型。工具或模板名称，通常也作为缓存句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-startDelay STRING 或 INT 类型。起息或交割延迟天数。**有效性:** INT 输入按天计，无需单位；STRING 输入为带可选正负号的整数和可选单位 `Y/M/W/D`（或完整英文单位），省略单位时按天计，负号会被保留。
+startDelay STRING 或 INT 类型。起息或交割延迟天数。**有效性:** INT 输入按天计，可为负、零或正；STRING 输入为「非负整数 + 单位」或省略单位的非负整数（按天计），负号或无法识别的单位会被拒绝，请直接传整数天数或使用不含负号的期限字符串。
 
 settlementType STRING 类型。结算类型。**有效性:** 可接受值：`PHYSICAL`, `PHYSICAL_SETTLEMENT`, `CASH`, `CASH_SETTLEMENT`, `CASH_ZERO_COUPON_SETTLEMENT`。不区分大小写。空字符串或 NAN 回退为 PHYSICAL_SETTLEMENT；其他未知值报错。
 
-referencePrice DOUBLE 类型。收益结构使用的参考价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+referencePrice DOUBLE 类型。收益结构使用的参考价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-leverage DOUBLE 类型。保护腿或收益结构杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+leverage DOUBLE 类型。保护腿或收益结构杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 creditProtectionType STRING 类型。信用保护类型。**有效性:** 可接受值：`PAY_PROTECTION_AT_DEFAULT`, `PAY_PROTECTION_AT_MATURITY`。不区分大小写。空字符串或 NAN 回退为 PAY_PROTECTION_AT_DEFAULT；其他未知值报错。
 
-recoveryRate DOUBLE 类型。回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；包装器仅检查类型。
+recoveryRate DOUBLE 类型。回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；函数仅检查类型。
 
 creditPremiumType STRING 类型。信用产品溢价支付类型。**有效性:** 可接受值：`PAY_PREMIUM_AT_DEFAULT`, `PAY_PREMIUM_UPTO_CURRENT_PERIOD`, `PAY_PREMIUM_UPTO_MATURITY`, `PAY_NOTHING_AFTER_DEFAULT`。不区分大小写。空字符串或 NAN 回退为 PAY_PREMIUM_AT_DEFAULT；其他未知值报错。
 
@@ -12802,27 +12810,27 @@ caplib::buildCreditDefaultSwap(nominal, currency, issueDate, maturity, protectio
 
 参数
 
-nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+nominal DOUBLE 类型。工具名义金额。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
 currency STRING 类型。币种代码。**有效性:** 必须是非空币种标识，通常为三个大写 ISO 字母。
 
-issueDate DATE 类型。发行日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+issueDate DATE 类型。发行日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-maturity DATE 类型。到期期限或到期日。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；包装器不检查此关系。
+maturity DATE 类型。到期期限或到期日。**有效性:** 必须是非空 DolphinDB DATE 标量。不得早于相关开始、发行或参考日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
 protectionLegPayReceive STRING 类型。保护腿支付或收取方向。**有效性:** 仅接受精确值 `PAY` 或 `RECEIVE`。
 
 protectionLegSettlementType STRING 类型。保护腿结算类型。**有效性:** 仅接受精确值 `PHYSICAL` 或 `CASH`。
 
-protectionLegReferencePrice DOUBLE 类型。保护腿参考价格。**有效性:** 必须严格为正且有限；包装器通常仅检查类型。
+protectionLegReferencePrice DOUBLE 类型。保护腿参考价格。**有效性:** 必须严格为正且有限；函数通常仅检查类型。
 
-protectionLegLeverage DOUBLE 类型。保护腿杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+protectionLegLeverage DOUBLE 类型。保护腿杠杆。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 creditProtectionType STRING 类型。信用保护类型。**有效性:** 精确值 `PAY_PROTECTION_AT_MATURITY` 选择到期赔付；任何其他 STRING（包括空值或未知值）均回退为 PAY_PROTECTION_AT_DEFAULT。
 
-protectionLegRecoveryRate DOUBLE 类型。保护腿回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；包装器仅检查类型。
+protectionLegRecoveryRate DOUBLE 类型。保护腿回收率。**有效性:** 必须有限且业务有效范围为 `[0,1]`；函数仅检查类型。
 
-couponRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+couponRate DOUBLE 类型。票息率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 creditPremiumType STRING 类型。信用产品溢价支付类型。**有效性:** 精确值 `PAY_PREMIUM_UPTO_CURRENT_PERIOD` 选择当前期间；`PAY_PREMIUM_UPTO_MATURITY` 及任何其他 STRING 均选择到期。
 
@@ -12834,11 +12842,11 @@ businessDayConvention STRING 类型。营业日调整约定。**有效性:** 识
 
 calendars STRING 类型。日期调整使用的业务日历名称。**有效性:** 每个名称必须是已注册的非空日历标识。
 
-upfrontRate DOUBLE 类型。前端费用率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，包装器不拒绝 NaN/无穷。
+upfrontRate DOUBLE 类型。前端费用率。**有效性:** 必须是有限 DOUBLE；除非另有说明，可为负、零或正，函数不拒绝 NaN/无穷。
 
 rebateAccrual INT 类型。是否返还应计利息。**有效性:** 必须是 INT 标量；0 为 false，非零为 true；传 BOOL 值会被插件拒绝。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12891,7 +12899,7 @@ accrualBias STRING 类型。应计利息偏差处理方式。**有效性:** 值�
 
 fwdsInCpnPeriod STRING 类型。控制票息期间内远期利率处理方式的约定。**有效性:** 值必须是以下完整 protobuf 标签之一：`FLAT`, `PIECEWISE`。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12927,13 +12935,13 @@ caplib::createCrMktDataSet(asOfDate, discountCurve, creditCurve, name, handle[, 
 
 参数
 
-asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。市场数据基准日或估值参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+discountCurve STRING 类型。贴现曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-creditCurve STRING 类型。信用曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+creditCurve STRING 类型。信用曲线 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -12997,13 +13005,13 @@ caplib::createCrRiskSettings(irCurveSettings, csCurveSettings, thetaSettings, na
 
 参数
 
-irCurveSettings STRING 类型。利率曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+irCurveSettings STRING 类型。利率曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-csCurveSettings STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+csCurveSettings STRING 类型。信用利差曲线风险设置 ObjectCache 句柄。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+thetaSettings STRING 类型。设置对象的缓存句柄或配置值。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
-name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；包装器不验证业务标识的字符集或成员资格。
+name STRING 类型。写入创建对象的业务名称。**有效性:** 必须是非空 STRING；函数不校验业务标识的字符格式及有效性，调用前请自行确保名称合法且真实存在。
 
 handle STRING 类型。用于后续获取创建对象的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -13042,9 +13050,9 @@ caplib::createFlatCreditCurve(asOfDate, hazardRate, handle[, returnJson])
 
 参数
 
-asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；包装器不检查此关系。
+asOfDate DATE 类型。曲线、曲面或构建请求的参考日期。**有效性:** 必须是非空 DolphinDB DATE 标量。不得晚于相关结束、到期、交割或结算日；函数不会自动校验该日期先后关系，传入不合理的日期可能导致计算结果异常。
 
-hazardRate DOUBLE 类型。平坦 CreditCurve 的常量风险率/利差。**有效性:** 业务有效值须有限且非负；包装器仅检查 DOUBLE 类型。
+hazardRate DOUBLE 类型。平坦 CreditCurve 的常量风险率/利差。**有效性:** 业务有效值须有限且非负；函数仅检查 DOUBLE 类型。
 
 handle STRING 类型。分配给创建对象并由函数返回的 ObjectCache 键。**有效性:** 必须是非空 ObjectCache 键。
 
@@ -13412,18 +13420,23 @@ print(vanillaBondPricingResult)
 | 服务失败 | 底层 CAPLIB 服务返回 `success=false`，其 `err_msg` 写入异常消息 | `RuntimeException` |
 | 解析 / 序列化 | protobuf 解析或序列化失败 | `RuntimeException` |
 
-仅包装器执行的操作不提供状态标量；所有错误都表现为异常。
+仅本地执行、不调用服务端的操作不提供状态标量；所有错误都表现为异常。
 
 
 ## 附录
 
 ### Docker 部署
 
-Docker 镜像构建、目录布局、启动、健康检查和故障排查见 [Docker 部署说明](https://github.com/CapRiskTech/caplib-plugin-dolphindb/blob/main/docker/README.md)。
+Docker 部署快速开始（对应发行仓 `docker/` 目录）：
 
 ```bash
-bash docker/build.sh --test
+bash docker/build.sh --test        # Linux/macOS/Git Bash：构建镜像 + 启动容器 + 运行冒烟测试
+docker\build.bat --test             # Windows：构建 + 启动 + 测试
+docker run -d -p 8848:8848 --name caplibdolphin caplibdolphin:latest   # 运行已构建的镜像
+docker logs -f caplibdolphin        # 健康检查：应看到插件加载与函数注册信息
 ```
+
+镜像构建、目录布局、启动、健康检查、离线构建与故障排查的完整说明见发行仓 [Docker 部署说明](https://github.com/CapRiskTech/caplib-plugin-dolphindb/blob/main/docker/README.md)（该文件就在发行仓本地，可直接查阅）。
 
 ### 编译说明
 

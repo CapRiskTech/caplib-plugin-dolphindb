@@ -206,7 +206,7 @@ assert 1, abs(presentValue(r1) - presentValue(r2)) <= 1.0e-9 * (abs(presentValue
 @testing:case="priceEqAsianOption rejects non-BOOL returnJson", exception=1
 caplib::priceEqAsianOption(xinst, asOfDate, mktData[0], bsmMcSettings, eqNoRisk[0], "", "", "true")
 
-// 用例目的：asOfDate 晚于到期日（2027.01.01），记录实际行为（包装器不检查日期先后）
+// 用例目的：asOfDate 晚于到期日（2027.01.01），记录实际行为（函数不检查日期先后）
 @testing:case="priceEqAsianOption asOfDate after expiry behavior record"
 r = caplib::priceEqAsianOption(xinst, 2027.01.01, mktData[0], bsmMcSettings, eqNoRisk[0], "", "", true)
 assert 1, true
